@@ -22,6 +22,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 .tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px #0003;display:none;z-index:9}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{font-size:22px;display:block}.kpi span{font-size:12px;color:var(--ink2)}
+.rngbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.rngbox input{width:74px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}.bar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
 .warn{border-left:3px solid var(--bad);padding:4px 10px;margin:6px 0;font-size:13px;color:var(--ink2)}
 footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:12px}
 </style>
@@ -33,13 +34,14 @@ footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-si
 <main>
 <section id="world">
  <div class="card"><h2 id="wtitle"></h2><div class="note" id="wnote"></div>
-  <div class="chips" id="indChips"></div><div class="chips" id="ctyChips"></div>
+  <div class="chips" id="indChips"></div><div class="chips" id="ctyChips"></div><div class="rngbox"></div>
   <div id="wchart"></div><div class="chips" id="legend"></div></div>
+ <div class="card"><h2>Thống kê trong khung thời gian đã chọn</h2><div class="note">Trung bình, thấp nhất, cao nhất của chỉ số đang xem, tính trên các năm có số liệu trong khung.</div><div id="stats"></div></div>
  <div class="card"><h2>Giá trị mới nhất theo từng nước</h2><div class="note">Mỗi ô là năm gần nhất World Bank đã công bố cho nước đó. "Chưa có" = chưa tìm thấy số liệu.</div><div id="rank"></div></div>
 </section>
 <section id="vn" style="display:none">
  <div class="card"><h2>Việt Nam so với thế giới (World Bank, cập nhật tự động)</h2>
-  <div class="note">Cùng một nguồn, cùng định nghĩa, nên so sánh được giữa các năm và các nước.</div>
+  <div class="note">Cùng một nguồn, cùng định nghĩa, nên so sánh được giữa các năm và các nước. Khung thời gian bên dưới áp dụng cho mọi biểu đồ ở tab này.</div><div class="rngbox"></div>
   <div class="kpi" id="vnkpi"></div></div>
  <div class="grid2">
   <div class="card"><h2>Tăng trưởng GDP: Việt Nam và thế giới</h2><div id="c1"></div></div>
@@ -85,7 +87,7 @@ async function loadWorld(){
  return out}
 
 function lineChart(el,series,{unit="",ref0=false}={}){
- const w=760,h=330,m={l:48,r:12,t:10,b:26};let xs=[],ys=[];
+ const w=760,h=330,m={l:52,r:26,t:10,b:28};let xs=[],ys=[];
  series.forEach(s=>s.pts.forEach(p=>{if(p[1]!=null){xs.push(p[0]);ys.push(p[1])}}));
  if(!xs.length){el.innerHTML='<div class="note">Chưa tìm thấy số liệu.</div>';return}
  let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys,ref0?0:Infinity),y1=Math.max(...ys,ref0?0:-Infinity);
@@ -105,8 +107,8 @@ function lineChart(el,series,{unit="",ref0=false}={}){
   tip.style.display="block";tip.style.left=Math.min(e.clientX+14,innerWidth-200)+"px";tip.style.top=(e.clientY+14)+"px"});
  svg.addEventListener("mouseleave",()=>{tip.style.display="none";cx.style.display="none"});
 }
-function barChart(el,data,{max=100}={}){
- const yrs=Array.from({length:11},(_,i)=>2016+i),w=360,h=190,m={l:30,b:22,t:8};
+function barChart(el,data,{max=100,F=2016,T=2026}={}){
+ const yrs=Array.from({length:Math.max(1,T-F+1)},(_,i)=>F+i),w=360,h=190,m={l:30,b:22,t:8};
  let s="";[0,50,100].forEach(v=>{const y=h-m.b-(v/max)*(h-m.b-m.t);s+=`<line class="grid" x1="${m.l}" x2="${w}" y1="${y}" y2="${y}"/><text class="ax" x="${m.l-4}" y="${y+4}" text-anchor="end">${v}</text>`});
  const bw=(w-m.l)/yrs.length;yrs.forEach((y,i)=>{const v=data[y],x=m.l+i*bw;
   s+=`<text class="ax" x="${x+bw/2}" y="${h-6}" text-anchor="middle">${String(y).slice(2)}</text>`;
@@ -114,37 +116,51 @@ function barChart(el,data,{max=100}={}){
   else{const bh=Math.max(1,v/max*(h-m.b-m.t));s+=`<path d="M${x+3},${h-m.b}V${h-m.b-bh+3}a3 3 0 0 1 3-3h${bw-12}a3 3 0 0 1 3 3V${h-m.b}Z" fill="${v>=60?"var(--good)":v>=30?"var(--acc)":"var(--bad)"}"><title>${y}: ${v}</title></path><text class="ax" x="${x+bw/2}" y="${h-m.b-bh-3}" text-anchor="middle">${Math.round(v)}</text>`}});
  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}">${s}</svg>`}
 
+let R={m:"all",from:2000,to:2030},IDX=false;
+function maxYear(){let m=2000;for(const k in W.indicators)for(const c in W.indicators[k])for(const y in W.indicators[k][c])m=Math.max(m,+y);return m}
+function rng(){const T=R.m=="custom"?R.to:maxYear();return [R.m=="custom"?R.from:R.m=="all"?2000:T-(+R.m)+1,T]}
+function renderRange(){const [F,T]=rng();const b=[["5","5 năm"],["10","10 năm"],["20","20 năm"],["all","Tất cả"]].map(([k,t])=>`<button class="chip ${R.m==k?"on":""}" data-r="${k}">${t}</button>`).join("");
+ document.querySelectorAll(".rngbox").forEach(el=>el.innerHTML=b+`<span class="note">Từ</span><input type="number" class="yf" value="${F}" min="1960" max="2030"><span class="note">đến</span><input type="number" class="yt" value="${T}" min="1960" max="2030">`+(el.closest("#world")?`<button class="chip ${IDX?"on":""}" data-idx="1">Chỉ số hóa (đầu kỳ = 100)</button>`:""))}
+function refresh(){renderRange();if(W){renderWorld();renderVN()}}
 function series(code,iso){const d=(W.indicators[code]||{})[iso]||{};return Object.keys(d).map(y=>[+y,d[y]]).sort((a,b)=>a[0]-b[0])}
 function renderWorld(){
  const I=IND[curInd];$("#wtitle").textContent=I.n;$("#wnote").textContent=I.d;
  $("#indChips").innerHTML=Object.keys(IND).map(k=>`<button class="chip ${k==curInd?"on":""}" data-k="${k}">${IND[k].n}</button>`).join("");
  $("#ctyChips").innerHTML=Object.keys(CTY).map(k=>`<button class="chip ${sel.has(k)?"on":""}" data-c="${k}">${CTY[k]}</button>`).join("");
- const ss=[...sel].map((k,i)=>({name:CTY[k],c:COL[i%8],thick:k=="VNM",dash:k=="WLD",pts:series(curInd,k).filter(p=>p[0]>=2000)}));
- lineChart($("#wchart"),ss,{unit:I.u,ref0:curInd!="EG.USE.ELEC.KH.PC"});
+ const [F,T]=rng();
+ const ss=[...sel].map((k,i)=>{let pts=series(curInd,k).filter(p=>p[0]>=F&&p[0]<=T);if(IDX){const b=pts.find(p=>p[1]!=null&&p[1]!==0);pts=b?pts.map(p=>[p[0],p[1]/b[1]*100]):[]}return {name:CTY[k],c:COL[i%8],thick:k=="VNM",dash:k=="WLD",pts}});
+ $("#wnote").textContent=I.d+(IDX?". Đang chỉ số hóa: năm đầu có số liệu của mỗi nước = 100, chỉ nên dùng cho chỉ số dạng mức (điện, tín dụng, đầu tư)":"");
+ lineChart($("#wchart"),ss,{unit:IDX?"":I.u,ref0:!IDX&&curInd!="EG.USE.ELEC.KH.PC"});
+ const mx=Math.max(1e-9,...Object.keys(CTY).map(k=>{const v=series(curInd,k).filter(p=>p[0]>=F&&p[0]<=T).map(p=>Math.abs(p[1]));return v.length?v.reduce((a,b)=>a+b)/v.length:0}));
+ $("#stats").innerHTML="<table><tr><th>Nước</th><th>Trung bình</th><th></th><th>Thấp nhất</th><th>Cao nhất</th><th>Số năm</th></tr>"+Object.keys(CTY).map(k=>{const v=series(curInd,k).filter(p=>p[0]>=F&&p[0]<=T);if(!v.length)return `<tr><td>${CTY[k]}</td><td colspan="5">Chưa có số liệu trong khung</td></tr>`;const m=v.reduce((a,p)=>a+p[1],0)/v.length,lo=v.reduce((a,p)=>p[1]<a[1]?p:a),hi=v.reduce((a,p)=>p[1]>a[1]?p:a);return `<tr><td>${CTY[k]}</td><td>${f(m,I.u,2)}</td><td style="width:22%"><div class="bar" style="width:${Math.abs(m)/mx*100}%;${m<0?"background:var(--bad)":""}"></div></td><td>${f(lo[1],I.u,2)} (${lo[0]})</td><td>${f(hi[1],I.u,2)} (${hi[0]})</td><td>${v.length}</td></tr>`}).join("")+`</table><div class="note">Khung: ${F}–${T}.</div>`;
  $("#legend").innerHTML=ss.map(s=>`<span class="note"><span class="sw" style="background:${s.c}"></span>${s.name}</span>`).join(" ");
  const rows=Object.keys(CTY).map(k=>{const p=series(curInd,k).slice(-1)[0];return {k,y:p&&p[0],v:p&&p[1]}}).sort((a,b)=>(b.v??-1e9)-(a.v??-1e9));
  $("#rank").innerHTML="<table><tr><th>Nước</th><th>Giá trị</th><th>Năm</th></tr>"+rows.map(r=>`<tr><td>${CTY[r.k]}</td><td>${f(r.v,I.u,2)}</td><td>${r.y??"Chưa có"}</td></tr>`).join("")+"</table>"}
 document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||!W)return;
- if(b.dataset.k)curInd=b.dataset.k;if(b.dataset.c){const c=b.dataset.c;sel.has(c)?sel.delete(c):(sel.size<8&&sel.add(c))}renderWorld()});
+ if(b.dataset.r){R.m=b.dataset.r;refresh();return}if(b.dataset.idx){IDX=!IDX;refresh();return}
+ if(b.dataset.k)curInd=b.dataset.k;if(b.dataset.c){const c=b.dataset.c;sel.has(c)?sel.delete(c):(sel.size<8&&sel.add(c))}refresh()});
 
 function renderVN(){
+ const [F,T]=rng(),lineChart0=lineChart,lcF=(el,ss,o)=>{ss.forEach(x=>x.pts=x.pts.filter(p=>p[0]>=F&&p[0]<=T));lineChart0(el,ss,o)};
+ const bF=R.m=="custom"?R.from:R.m=="all"?2016:2026-(+R.m)+1,bT=R.m=="custom"?R.to:2026;
  const g=series("NY.GDP.MKTP.KD.ZG","VNM"),gw=series("NY.GDP.MKTP.KD.ZG","WLD");
- lineChart($("#c1"),[{name:"Việt Nam",c:COL[5],thick:1,pts:g},{name:"Thế giới",c:COL[1],dash:1,pts:gw}],{unit:"%",ref0:1});
- lineChart($("#c2"),[{name:"Việt Nam",c:COL[5],thick:1,pts:series("FD.AST.PRVT.GD.ZS","VNM")},{name:"Thế giới",c:COL[1],dash:1,pts:series("FD.AST.PRVT.GD.ZS","WLD")}],{unit:"%"});
+ lcF($("#c1"),[{name:"Việt Nam",c:COL[5],thick:1,pts:g},{name:"Thế giới",c:COL[1],dash:1,pts:gw}],{unit:"%",ref0:1});
+ lcF($("#c2"),[{name:"Việt Nam",c:COL[5],thick:1,pts:series("FD.AST.PRVT.GD.ZS","VNM")},{name:"Thế giới",c:COL[1],dash:1,pts:series("FD.AST.PRVT.GD.ZS","WLD")}],{unit:"%"});
  const gr=iso=>{const p=series("EG.USE.ELEC.KH.PC",iso),o=[];for(let i=1;i<p.length;i++)if(p[i][0]==p[i-1][0]+1)o.push([p[i][0],(p[i][1]/p[i-1][1]-1)*100]);return o};
- lineChart($("#c3"),[{name:"Việt Nam",c:COL[5],thick:1,pts:gr("VNM")},{name:"Thế giới",c:COL[1],dash:1,pts:gr("WLD")}],{unit:"%",ref0:1});
+ lcF($("#c3"),[{name:"Việt Nam",c:COL[5],thick:1,pts:gr("VNM")},{name:"Thế giới",c:COL[1],dash:1,pts:gr("WLD")}],{unit:"%",ref0:1});
  const inv=series("NE.GDI.TOTL.ZS","VNM"),gm=Object.fromEntries(g),ic=[];
  inv.forEach(([y])=>{let a=0,b=0,n=0;for(let k=y-4;k<=y;k++){const i=inv.find(p=>p[0]==k);if(i&&gm[k]!=null){a+=i[1];b+=gm[k];n++}}if(n==5&&b>0)ic.push([y,a/b])});
- lineChart($("#c4"),[{name:"ICOR xấp xỉ",c:COL[5],thick:1,pts:ic}],{unit:"",ref0:0});
+ lcF($("#c4"),[{name:"ICOR xấp xỉ",c:COL[5],thick:1,pts:ic}],{unit:"",ref0:0});
  const last=s=>s.slice(-1)[0]||[],lg=last(g),lc=last(series("FD.AST.PRVT.GD.ZS","VNM")),li=last(ic),le=last(gr("VNM"));
  $("#vnkpi").innerHTML=[["GDP tăng",lg[1],"%",lg[0]],["Tín dụng/GDP",lc[1],"%",lc[0]],["Điện/người tăng",le[1],"%",le[0]],["ICOR xấp xỉ",li[1],"",li[0]]].map(([n,v,u,y])=>`<div><b>${f(v,u)}</b><span>${n} (${y??"Chưa có"})</span></div>`).join("");
- if(VN){barChart($("#s1"),VN.diem.dien);barChart($("#s2"),VN.diem.icor);barChart($("#s3"),VN.diem.tin_dung);
+ if(VN){const bo={F:Math.max(2016,bF),T:Math.min(2026,bT)};barChart($("#s1"),VN.diem.dien,bo);barChart($("#s2"),VN.diem.icor,bo);barChart($("#s3"),VN.diem.tin_dung,bo);
   $("#ben").innerHTML=`<div><b>${VN.ben.icor_ky_2021_25}</b><span>Điểm bền nếu dùng ICOR kỳ 2021–25 (6,43) → chưa bền</span></div><div><b>${VN.ben.icor_nam_2025}</b><span>Điểm bền nếu dùng ICOR năm 2025 (5,15) → bền</span></div>`;
   $("#warns").innerHTML=VN.luu_y.map(t=>`<div class="warn">${t}</div>`).join("");$("#vnsrc").textContent="Nguồn: "+VN.nguon+" Cập nhật: "+VN.cap_nhat}}
 
+document.addEventListener("change",e=>{if(!e.target.matches(".yf,.yt")||!W)return;const box=e.target.closest(".rngbox");let a=+box.querySelector(".yf").value,b=+box.querySelector(".yt").value;if(a>b)[a,b]=[b,a];R={m:"custom",from:a,to:b};refresh()});
 function tab(n){$("#world").style.display=n==1?"":"none";$("#vn").style.display=n==2?"":"none";$("#t1").classList.toggle("on",n==1);$("#t2").classList.toggle("on",n==2);if(n==2&&W)renderVN()}
 $("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
-(async()=>{try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN");renderWorld()}
+(async()=>{try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN");renderRange();renderWorld()}
  catch(e){$("#upd").textContent="Không tải được dữ liệu World Bank. Hãy thử tải lại trang."}
  try{VN=await (await fetch("data/vietnam.json")).json()}catch(e){}
  if(location.hash=="#vn")tab(2)})();
