@@ -122,6 +122,9 @@ footer{padding:0 0 30px;color:var(--mut);font-size:12px}
 <div class="card"><h2>3. Kiểm chứng ngược: bộ công cụ có báo trước được Việt Nam 2023 không?</h2>
   <div class="note">Phép thử trung thực nhất cho chính khung này. Mỗi hàng là điểm số của năm t (số chính thức Việt Nam) và tăng trưởng GDP năm t+1. Nếu điểm "bền" có ý nghĩa, điểm thấp phải đi trước giảm tốc, điểm cao đi trước giữ nhịp.</div>
   <div class="tw" id="vbt"></div><div id="vbtc"></div></div>
+<div class="card"><h2>4. Kiểm nghiệm 11 chỉ số ứng viên trên số liệu thật</h2>
+  <div class="note">Tiêu chí chọn ứng viên: số liệu công khai, do tổ chức uy tín công bố (IMF, World Bank, cơ quan thống kê quốc gia qua bộ WDI), cập nhật định kỳ, lấy được qua API miễn phí nên ai cũng kiểm lại được. Chạy bằng <code>backtest2.py</code> trên máy chủ GitHub, không phải trên trình duyệt.</div>
+  <div id="bt2"><div class="sk ln"></div><div class="sk ln"></div><div class="sk ln"></div></div></div>
 </section>
 </main>
 <div class="card" id="abstract"><h2>Tóm tắt logic của dự án (abstract)</h2>
@@ -254,7 +257,8 @@ function renderVN(){
  const bF=R.m=="custom"?R.from:R.m=="all"?2016:2026-(+R.m)+1,bT=R.m=="custom"?R.to:2026,bo={F:Math.max(2016,bF),T:Math.min(2026,bT)};
  if(bo.F>bo.T){["#s1","#s2","#s3"].forEach(i=>$(i).innerHTML='<div class="note">Khung đã chọn nằm ngoài 2016–2026.</div>')}
  else{barChart($("#s1"),VN.diem.dien,bo);barChart($("#s2"),VN.diem.icor,bo);barChart($("#s3"),VN.diem.tin_dung,bo)}
- $("#ben").innerHTML=`<div><div class="lab">v1 · ICOR kỳ 2021–25 (6,43), không dùng nữa</div><b>${f(VN.ben.icor_ky_2021_25,"",1)}</b><span>▼ Chưa bền (dưới 50)</span></div><div><div class="lab">v1 · ICOR năm 2025 (5,15), không dùng nữa</div><b>${f(VN.ben.icor_nam_2025,"",1)}</b><span>▲ Bền (từ 50 trở lên)</span></div>`+(()=>{const [t,r]=v2Latest();return r?`<div style="border-color:var(--acc)"><div class="lab">Độ bền v2 · kỳ ${t-2}–${t} (đang dùng)</div><b>${f(r.ben,"",1)}</b><span>${r.ben>=50?"▲ Bền":"▼ Chưa bền"} · ICOR kỳ ${f(r.ik,"",2)} (${f(r.si,"",0)} điểm) · tín dụng/GDP ${f(r.ck,"",2)} lần (${f(r.sc,"",0)} điểm)</span></div>`:""})();
+ $("#ben").innerHTML=`<div><div class="lab">v1 · ICOR kỳ 2021–25 (6,43), không dùng nữa</div><b>${f(VN.ben.icor_ky_2021_25,"",1)}</b><span>▼ Chưa bền (dưới 50)</span></div><div><div class="lab">v1 · ICOR năm 2025 (5,15), không dùng nữa</div><b>${f(VN.ben.icor_nam_2025,"",1)}</b><span>▲ Bền (từ 50 trở lên)</span></div>`+(()=>{const [t,r]=v2Latest();return r?`<div><div class="lab">Độ bền v2 · kỳ ${t-2}–${t}, thay bằng v3</div><b>${f(r.ben,"",1)}</b><span>${r.ben>=50?"▲ Bền":"▼ Chưa bền"} · ICOR kỳ ${f(r.ik,"",2)} (${f(r.si,"",0)} điểm) · tín dụng/GDP ${f(r.ck,"",2)} lần (${f(r.sc,"",0)} điểm)</span></div>`:""})();
+ {const x=v3();if(x)$("#ben").innerHTML+=`<div style="border-color:var(--acc)"><div class="lab">Độ bền v3 (đang dùng)</div><b>${f(x.ben,"",1)}</b><span>${x.ben>=50?"▲ An toàn hơn":"▼ Rủi ro hơn"} trung vị lịch sử thế giới · chi tiết ở mục 4 tab Kịch bản &amp; cảnh báo</span></div>`}
  $("#warns").innerHTML=VN.luu_y.map(t=>`<div class="warn">⚠ ${t}</div>`).join("");$("#vnsrc").textContent="Nguồn: "+VN.nguon+" Cập nhật: "+VN.cap_nhat}
 
 /* ---------- The tom tat ---------- */
@@ -269,7 +273,7 @@ function renderSummary(){
   th=[f(v,"/100",0),`Điểm điện so GDP, năm ${y}${y==2026?" (số 10 tháng)":""}`,p==y-1?`${v>=pv?"▲":"▼"} ${sgn(v-pv,0)} điểm so với ${p}`:""]}
  $("#sum").innerHTML=
   card("Độ thật",th[0],th[1],th[2])+
-  (()=>{const [t,r]=v2Latest();return card("Độ bền (v2)",r?f(r.ben,"/100",0):"Chưa có",r?`ICOR kỳ ${t-2}–${t}: ${f(r.ik,"",2)} · tín dụng/GDP kỳ: ${f(r.ck,"",2)} lần`:"",r?`${r.ben>=50?"▲ Bền":"▼ Chưa bền"} (mốc 50) · chưa kiểm định được trên Việt Nam`:"")})()+
+  (()=>{const x=v3();if(x)return card("Độ bền (v3)",f(x.ben,"/100",0),"Mức đệm rủi ro so với lịch sử hơn 180 nước: tín dụng, dự trữ, nợ ngắn hạn, lạm phát",`${x.ben>=50?"▲ An toàn hơn trung vị thế giới":"▼ Rủi ro hơn trung vị thế giới"} · không phải dự báo`);const [t,r]=v2Latest();return card("Độ bền (v2)",r?f(r.ben,"/100",0):"Chưa có",r?`ICOR kỳ ${t-2}–${t}: ${f(r.ik,"",2)} · tín dụng/GDP kỳ: ${f(r.ck,"",2)} lần`:"",r?`${r.ben>=50?"▲ Bền":"▼ Chưa bền"} (mốc 50) · chưa kiểm định được trên Việt Nam`:"")})()+
   card("Tăng trưởng GDP",gl?f(gl[1],"%"):"Chưa có",gl?`World Bank, năm ${gl[0]}`:"",gdl)+
   card("Tín hiệu tín dụng",cd==null?"Chưa có":`${sgn(cd)} điểm %`,cl?`Tín dụng/GDP thay đổi trong 3 năm đến ${cl[0]}: ${clab}`:"","",`<a href="#" data-go="3">Xem tần suất lịch sử →</a>`)}
 
@@ -369,6 +373,36 @@ async function ensureBT(force){
   catch(e2){$("#bstat").textContent="Chưa lấy được số liệu để tính. Thử tải lại trang.";$("#bres").innerHTML=""}}}
 document.addEventListener("input",e=>{if(e.target.id=="sg"||e.target.id=="si")renderScen()});
 
+/* ---------- Kiem nghiem 11 chi so (backtest2.json) & do ben v3 ---------- */
+let B2=null;
+const V3SET=["tin_dung_3n","du_tru","no_ngan_han_du_tru","lam_phat"];
+function v3(){if(!B2)return null;const ev=B2.toan_mau,vp=B2.vn_phan_vi;let ws=0,acc=0,parts=[];
+ V3SET.forEach(k=>{const e=ev[k],v=vp[k];if(!e||!v||e.auc_phan_tang==null)return;const w=Math.max(0,e.auc_phan_tang-0.5),sc=100*(1-v.phan_vi_rui_ro);ws+=w;acc+=w*sc;parts.push({k,w,sc,v})});
+ if(!ws)return null;parts.forEach(p=>p.w/=ws);return{ben:acc/ws,parts}}
+function verdict(e){const lo=e.ci90_phan_tang&&e.ci90_phan_tang[0],a=e.auc_phan_tang;if(a==null)return["–",""];
+ if(lo!=null&&lo>0.5)return[a>=0.55?"▲ Có thông tin":"● Có, nhưng yếu","var(--good)"];const hi=e.ci90_phan_tang[1];if(hi!=null&&hi<0.5)return["▼ Ngược chiều","var(--bad)"];return["▼ Không phân biệt được với may rủi","var(--mut)"]}
+function renderBT2(){if(!B2){$("#bt2").innerHTML='<div class="note">Chưa có data/backtest2.json.</div>';return}
+ const C=B2.chi_so,E=B2.toan_mau,F=B2.nuoc_tang_nhanh,V=B2.vn_phan_vi,cov=B2.phu_song,M=B2.ngoai_mau,T=B2.do_that;
+ const ks=Object.keys(C).filter(k=>k!="toc_do_qua_khu").sort((a,b)=>(E[b].auc_phan_tang||0)-(E[a].auc_phan_tang||0));
+ const ci=e=>e&&e[0]!=null?`${f(e[0],"",3)}–${f(e[1],"",3)}`:"–";
+ const row=k=>{const e=E[k],ff=F[k],v=V[k],cv=cov[C[k].ma_wb]||{},[vt,vc]=verdict(e);return `<tr${V3SET.includes(k)?' style="outline:2px solid var(--acc);outline-offset:-2px"':""}><td style="min-width:190px" title="Mã World Bank: ${C[k].ma_wb}">${C[k].mo_ta}<div style="font-size:11px;color:var(--mut)">${(cv.nguon||"").replace(" qua WB","")} · ${cv.so_nuoc||"?"} nước</div></td><td>${f(e.auc,"",3)}</td><td><b>${f(e.auc_phan_tang,"",3)}</b><div style="font-size:11px;color:var(--mut)">${ci(e.ci90_phan_tang)}</div></td><td class="hide-sm">${f(ff.auc_phan_tang,"",3)}<div style="font-size:11px;color:var(--mut)">${ci(ff.ci90_phan_tang)}</div></td><td style="text-align:left;color:${vc};white-space:normal;min-width:120px">${vt}</td><td>${v?f(v.gia_tri,"",2):"Chưa có"}<div style="font-size:11px;color:var(--mut)">${v?v.nam+(v.tre>1?` (trễ ${v.tre} năm)`:""):""}</div></td><td>${v?f(v.phan_vi_rui_ro*100,"",0):"–"}</td></tr>`};
+ const base=E.toc_do_qua_khu,o=M.kiem_tat_ca,of=M.kiem_nuoc_tang_nhanh,x=v3();
+ $("#bt2").innerHTML=`<div class="note">${B2.su_kien} Chạy lúc ${new Date(B2.tao_luc).toLocaleString("vi-VN")}.</div>
+ <div class="warn"><b>Phát hiện quan trọng nhất:</b> chỉ riêng tăng trưởng 3 năm qua đã đoán giảm tốc với AUC ${f(base.auc,"",3)}, vì kinh tế tăng nhanh thường quay về mức trung bình. Mọi chỉ số phải được xét <b>sau khi đã trừ hiệu ứng này</b>: cột "AUC phân tầng" so các nước có cùng tốc độ tăng trưởng quá khứ. 0,5 = không hơn tung đồng xu.</div>
+ <div class="tw"><table><tr><th>Chỉ số ứng viên</th><th>AUC thô</th><th>AUC phân tầng (KTC 90%)</th><th class="hide-sm">Nước tăng nhanh ≥5%</th><th style="text-align:left">Kết luận</th><th>Việt Nam mới nhất</th><th>Phân vị rủi ro VN (0–100)</th></tr>${ks.map(row).join("")}</table></div>
+ <div class="note">Viền xanh = 4 chỉ số được giữ cho độ bền v3 (cận dưới khoảng tin cậy phân tầng &gt; 0,5). Phân vị rủi ro: Việt Nam hiện ở mức rủi ro cao hơn bao nhiêu phần trăm số năm–nước trong lịch sử thế giới.</div>
+ <h2 style="margin-top:14px">Kiểm tra ngoài mẫu (phép thử khó nhất)</h2>
+ <div class="note">Chọn chỉ số và chiều chỉ bằng giai đoạn ${M.giai_doan_hoc}, rồi chấm điểm tổng hợp cho giai đoạn ${M.giai_doan_kiem} mà không nhìn trước kết quả. Chỉ số được chọn: ${M.chi_so_duoc_chon.map(k=>C[k].mo_ta).join("; ")||"không có"}.</div>
+ <div class="kpi"><div><div class="lab">Mọi nước · AUC phân tầng</div><b>${o.auc_phan_tang>0.5&&o.ci90_phan_tang[0]>0.5?"▲":"▼"} ${f(o.auc_phan_tang,"",3)}</b><span>KTC 90%: ${ci(o.ci90_phan_tang)} · ${o.n} quan sát. Mốc cơ sở (tăng trưởng quá khứ): ${f(o.auc_moc_co_so,"",3)}</span></div>
+ <div><div class="lab">Nước tăng nhanh · AUC phân tầng</div><b>▼ ${f(of.auc_phan_tang,"",3)}</b><span>KTC 90%: ${ci(of.ci90_phan_tang)} · ${of.n} quan sát</span></div>
+ <div><div class="lab">Tỷ lệ chậm lại theo ngũ phân vị điểm (mọi nước)</div><b>${Object.values(o.ty_le_theo_ngu_phan_vi).map(v=>f(v*100,"%",0)).join(" · ")}</b><span>Từ nhóm điểm rủi ro thấp nhất đến cao nhất</span></div></div>
+ <div class="warn" style="border-color:var(--bad)"><b>Kết luận ngoài mẫu:</b> điểm tổng hợp <b>không vượt qua</b> kiểm tra ngoài mẫu (khoảng tin cậy chứa 0,5); với nhóm nước tăng nhanh như Việt Nam còn hơi ngược chiều. Chỉ nhóm 20% rủi ro cao nhất có tỷ lệ chậm lại nhỉnh hơn rõ. Vậy các chỉ số này mô tả được <i>mức tích tụ rủi ro so với lịch sử</i>, nhưng <b>không đủ để dự báo</b> giảm tốc 2 năm tới.</div>
+ <h2 style="margin-top:14px">Độ thật: chỉ số vật lý nào theo sát GDP?</h2>
+ <div class="kpi"><div><div class="lab">Tăng điện/người ↔ tăng GDP/người</div><b>r = ${f(T.dien_nguoi.tuong_quan_voi_gdp,"",2)}</b><span>${T.dien_nguoi.n} năm–nước · VN mới nhất ${T.dien_nguoi.nam_moi_nhat_vn}</span></div>
+ <div><div class="lab">Tăng xuất khẩu thực ↔ tăng GDP</div><b>r = ${f(T.xuat_khau.tuong_quan_voi_gdp,"",2)}</b><span>Kiểm chéo được bằng số nhập khẩu của nước đối tác · VN mới nhất ${T.xuat_khau.nam_moi_nhat_vn}</span></div>
+ <div><div class="lab">Tăng công nghiệp thực ↔ tăng GDP</div><b>r = ${f(T.cong_nghiep.tuong_quan_voi_gdp,"",2)}</b><span>Cao nhưng không độc lập: cùng nằm trong tài khoản quốc gia</span></div></div>
+ ${x?`<h2 style="margin-top:14px">Độ bền v3 của Việt Nam (đang dùng)</h2><div class="tw"><table><tr><th>Chỉ số</th><th>Trọng số</th><th>Điểm an toàn = 100 − phân vị rủi ro</th></tr>${x.parts.map(p=>`<tr><td>${C[p.k].mo_ta} (${p.v.nam})</td><td>${f(p.w,"",2)}</td><td>${f(p.sc,"",1)}</td></tr>`).join("")}<tr><td><b>Độ bền v3</b></td><td>1</td><td><b>${f(x.ben,"",1)}</b></td></tr></table></div><div class="note">Trọng số tỷ lệ với (AUC phân tầng − 0,5), tức chỉ số nào chứa nhiều thông tin hơn thì nặng hơn.</div>`:""}`}
+
 /* ---------- Do ben v2: ICOR ky 3 nam + tin dung ky 3 nam ---------- */
 const lin=(x,b,g)=>Math.max(0,Math.min(1,(x-b)/(g-b)))*100;
 function v2(t){if(!VN)return null;const G=k=>VN.gdp[k],I=k=>VN.icor[k],C=k=>VN.tin_dung_tang[k];const ys=[t-2,t-1,t];
@@ -400,13 +434,13 @@ function renderVBT(){if(!VN)return;
  <div class="warn"><b>Kết luận v2:</b> v2 bỏ được lỗi cơ học: năm 2022 không còn điểm cao chỉ vì là năm phục hồi. Nhưng sau khi bỏ các kỳ chạm COVID chỉ còn ${u2.length} năm, nên <b>không kiểm được v2 trên riêng Việt Nam</b>. Bằng chứng cho v2 chỉ có thể đến từ kiểm nghiệm nhiều nước (mục 2).</div>`}
 function renderAbs(){
  const b=VN?VN.ben:{icor_ky_2021_25:"?",icor_nam_2025:"?"};
- const L=v2Latest();
+ const L=v2Latest(),X=v3(),V=B2?B2.vn_phan_vi:{},E=B2?B2.toan_mau:{};
  $("#abs").innerHTML=`<div class="note" style="font-size:14px;color:var(--ink);line-height:1.65">
 <p><b>Câu hỏi.</b> Tăng trưởng của Việt Nam (và các nước so sánh) có <i>thật</i> không, và có <i>bền</i> không? Hai câu hỏi tách riêng: tăng trưởng có thể thật mà không bền, ví dụ thật nhờ vay nợ.</p>
 <p><b>Giả thuyết.</b> (1) Tăng trưởng thật để lại dấu vết vật lý khó làm giả, trước hết là điện năng. (2) Tăng trưởng bền là tăng trưởng không đòi hỏi ngày càng nhiều vốn (ICOR thấp) và không chạy bằng tín dụng nhanh hơn GDP nhiều lần.</p>
 <p><b>Cách đo.</b> Ba chỉ số lõi, mỗi chỉ số chấm 0–100 tuyến tính giữa mốc xấu và mốc tốt: điện − GDP (mốc −4 và 0 điểm %), ICOR (6,77 và 4,5), tăng tín dụng ÷ tăng GDP (2,4 và 1,0). Trọng số 0,375 / 0,375 / 0,25, chọn theo mức quan trọng × khả năng kiểm chứng. Bán lẻ và dự trữ ngoại hối bị hạ xuống chỉ theo dõi vì bỏ đi gần như không đổi kết quả.</p>
 <p><b>Nguyên tắc dữ liệu.</b> Chỉ dùng số có nguồn; ô không tìm được ghi "Chưa tìm thấy", không ngoại suy. Ưu tiên một nguồn nhất quán (World Bank) khi so sánh giữa các nước. Số chính thức Việt Nam dùng cho phần chấm điểm, kèm ghi chú mọi chỗ các nguồn lệch nhau.</p>
-<p><b>Kết luận hiện tại.</b> Độ thật cao: điện tăng tương xứng GDP trong phần lớn các năm. Độ bền theo v2: <b>${L[1]?f(L[1].ben,"",1):"Chưa có"} điểm (kỳ ${L[0]?L[0]-2:""}–${L[0]??""})</b>, dưới mốc 50, tức chưa bền. Kết luận này không còn phụ thuộc vào việc chọn ICOR năm hay ICOR kỳ, nhưng v2 <b>chưa được kiểm định</b>.</p>
+<p><b>Kết luận hiện tại.</b> Độ thật cao: điện tăng tương xứng GDP trong phần lớn các năm. Độ bền theo v3: <b>${X?f(X.ben,"",1):"Chưa có"} điểm</b>, tức Việt Nam đang tích tụ rủi ro nhiều hơn phần lớn các năm–nước trong lịch sử thế giới, chủ yếu do tín dụng tăng nhanh (phân vị ${V.tin_dung_3n?f(V.tin_dung_3n.phan_vi_rui_ro*100,"",0):"?"}) và dự trữ mỏng (phân vị ${V.du_tru?f(V.du_tru.phan_vi_rui_ro*100,"",0):"?"}). Đây là mô tả mức rủi ro, <b>không phải dự báo</b> giảm tốc: kiểm tra ngoài mẫu chưa đạt.</p>
 <p><b>Về tương lai.</b> Không đưa dự báo điểm. Chỉ có (a) phép tính có điều kiện: muốn tăng X% với ICOR Y thì cần đầu tư X×Y % GDP; (b) tần suất lịch sử trên hơn 200 nền kinh tế: với tín hiệu như hiện nay, bao nhiêu phần trăm trường hợp tăng trưởng đã chậm lại.</p>
 <p><b>Tự kiểm.</b> Áp khung lên chính Việt Nam 2016–2025: điểm bền theo năm không báo trước giảm tốc 2023, thậm chí đi ngược. Đây là bằng chứng khung cần sửa, không phải chi tiết nhỏ (xem mục 3, tab Kịch bản & cảnh báo).</p>
 <div style="border:1px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0">
@@ -418,28 +452,43 @@ function renderAbs(){
 <tr><td>Mốc chấm điểm</td><td style="text-align:left;white-space:normal">Đặt tay, không kiểm</td><td style="text-align:left;white-space:normal">Vẫn đặt tay, nhưng tự động kiểm bằng hơn 200 nền kinh tế: trang báo mốc được số liệu "ủng hộ", "ngược chiều" hay "không rõ"</td><td style="text-align:left;white-space:normal">Mốc phải được dữ liệu xác nhận, không chỉ do chúng ta tin</td></tr>
 <tr><td>Nợ doanh nghiệp, bất động sản</td><td style="text-align:left;white-space:normal">Không có</td><td style="text-align:left;white-space:normal"><b>Chưa thêm được.</b> Chưa tìm thấy chuỗi số chính thức đủ dài và nhất quán (dư nợ trái phiếu doanh nghiệp, tín dụng bất động sản/GDP)</td><td style="text-align:left;white-space:normal">Không ngoại suy; ghi là lỗ hổng đã biết</td></tr></table>
 <p style="margin-bottom:0"><b>Kết quả sau điều chỉnh.</b> (1) Lỗi cơ học của năm 2022 đã được loại bỏ. (2) v2 <b>không kiểm được trên riêng Việt Nam</b>: các kỳ 3 năm chạm 2020–21 phải bỏ, chỉ còn 3 năm dùng được (2017, 2018, 2024), trong khi cần ít nhất 5 năm để tính tương quan. Vì vậy v2 là sửa đúng về <i>cấu trúc</i> nhưng chưa có <i>bằng chứng</i> rằng nó dự báo tốt hơn. (3) Bằng chứng duy nhất hiện có là bảng kiểm tra mốc nhiều nước (mục 2, tab Kịch bản & cảnh báo); kết quả của nó cần được đọc trên số thật trước khi tin v2.</p></div>
+<div style="border:1px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0">
+<p style="margin-top:0"><b>Điều chỉnh v3 (04/12/2026), sau kiểm nghiệm 11 chỉ số trên số liệu thật của World Bank</b></p>
+<p><b>Tiêu chí chọn chỉ số.</b> (1) Kiểm chứng được: số công khai, ai cũng tải lại được qua API miễn phí. (2) Nguồn uy tín: IMF, World Bank, cơ quan thống kê quốc gia. (3) Cập nhật định kỳ hằng năm. (4) Phủ nhiều nước và nhiều năm, để kiểm nghiệm được.</p>
+<p><b>Cách kiểm.</b> Với mỗi năm–nước từ 1995, hỏi: tín hiệu năm t có phân biệt được những trường hợp tăng trưởng 2 năm sau giảm từ 2 điểm % trở lên không? Đo bằng AUC (0,5 = may rủi), có khoảng tin cậy bootstrap theo nước. Vì tăng trưởng quá khứ tự nó đã đoán được giảm tốc (AUC ${E.toc_do_qua_khu?f(E.toc_do_qua_khu.auc,"",2):"?"}), mỗi chỉ số được xét lại <i>trong cùng nhóm tốc độ tăng trưởng</i> (AUC phân tầng). Cuối cùng chạy kiểm tra ngoài mẫu: học 1995–2007, kiểm 2010–2017.</p>
+<p><b>Kết quả.</b></p>
+<ul style="margin:0 0 8px 18px;padding:0">
+<li><b>ICOR không chứa thông tin về độ bền.</b> AUC thô ${E.icor_5n?f(E.icor_5n.auc,"",2):"?"} (ngược chiều) chỉ vì ICOR cao đi kèm tăng trưởng thấp; sau phân tầng còn ${E.icor_5n?f(E.icor_5n.auc_phan_tang,"",2):"?"}, tức như tung đồng xu. Giả thuyết "ICOR cao thì kém bền" <b>bị bác bỏ</b> với cách đo này. ICOR rời khỏi độ bền, chỉ giữ làm số mô tả hiệu quả đầu tư.</li>
+<li><b>Tín dụng tăng nhanh là tín hiệu mạnh nhất</b> (AUC phân tầng ${E.tin_dung_3n?f(E.tin_dung_3n.auc_phan_tang,"",2):"?"}), phù hợp với nghiên cứu của BIS và IMF, nhưng vẫn yếu về độ lớn.</li>
+<li><b>Có thông tin nhưng yếu:</b> dự trữ ngoại hối mỏng, nợ ngắn hạn/dự trữ cao, lạm phát cao.</li>
+<li><b>Không phân biệt được với may rủi:</b> M2, lãi suất thực, cán cân vãng lai, nợ nước ngoài/GNI, nợ xấu, tiết kiệm trừ đầu tư.</li>
+<li><b>Ngoài mẫu: không đạt.</b> Điểm tổng hợp không dự báo được giảm tốc 2010–2017 tốt hơn may rủi sau khi trừ hiệu ứng quay về trung bình.</li>
+<li><b>Độ thật:</b> tăng xuất khẩu thực theo sát GDP hơn điện (r ${f(B2?B2.do_that.xuat_khau.tuong_quan_voi_gdp:null,"",2)} so với ${f(B2?B2.do_that.dien_nguoi.tuong_quan_voi_gdp:null,"",2)}) và kiểm chéo được bằng số nhập khẩu của đối tác. Đề xuất thêm xuất khẩu làm thước đo độ thật thứ hai bên cạnh điện.</li>
+</ul>
+<p style="margin-bottom:0"><b>Độ bền v3.</b> Bốn chỉ số qua được phép thử phân tầng (tín dụng 3 năm, dự trữ, nợ ngắn hạn/dự trữ, lạm phát). Mỗi chỉ số chấm theo <b>phân vị so với lịch sử thế giới</b> thay cho mốc đặt tay: điểm = 100 − phân vị rủi ro. Trọng số tỷ lệ với lượng thông tin (AUC phân tầng − 0,5). Ý nghĩa: "Việt Nam đang ở đâu so với lịch sử thế giới", không phải "Việt Nam sắp giảm tốc". Hạn chế: số tín dụng/GDP của World Bank cho Việt Nam mới có đến ${V.tin_dung_3n?V.tin_dung_3n.nam:"?"}.</p></div>
 <p><b>Các giả định dễ sai nhất, cần bạn đánh giá:</b></p>
 <ol style="margin:0 0 6px 18px;padding:0">
 <li><b>Điện là thước đo sản lượng.</b> Đúng với công nghiệp, yếu dần khi kinh tế chuyển sang dịch vụ, tiết kiệm năng lượng, hoặc khi thiếu điện do thời tiết (như 2023).</li>
-<li><b>ICOR đo hiệu quả vốn.</b> ICOR năm nhạy chu kỳ, như tự kiểm đã cho thấy, nên v2 dùng ICOR kỳ 3 năm. Độ dài kỳ (3 năm) vẫn là lựa chọn chủ quan, và kỳ chứa cú sốc như COVID vẫn bị méo.</li>
-<li><b>Mốc và trọng số do chúng ta đặt.</b> v2 đã tự kiểm hướng của mốc bằng số liệu nhiều nước, nhưng chưa tối ưu vị trí mốc. Nếu bảng kiểm báo "ngược chiều", giả thuyết về ICOR hoặc tín dụng phải xem lại, không chỉ dời mốc.</li>
+<li><b>ICOR đo độ bền.</b> Đã bị số liệu nhiều nước bác bỏ (v3). Câu hỏi còn mở: ICOR có liên quan đến tăng trưởng dài hạn (5–10 năm) không? Phép thử hiện tại chỉ nhìn 2 năm.</li>
+<li><b>Sự kiện "chậm lại ≥2 điểm % trong 2 năm" là đúng thước đo của "kém bền".</b> Đây là lựa chọn của chúng ta. Khủng hoảng ngân hàng, mất giá tiền tệ hay tăng trưởng dài hạn có thể cho kết quả khác.</li>
 <li><b>"Số liệu thật đang tốt thì không thể tự xấu đi" là sai.</b> Thật khác bền. Sốc bên ngoài, rủi ro tích tụ (nợ), số liệu chậm, số tổng che từng mảng, và niềm tin đảo chiều đột ngột đều có thể làm kinh tế xấu đi khi số hiện tại còn đẹp.</li>
 <li><b>Ba chỉ số bỏ sót</b> nợ doanh nghiệp và trái phiếu, bất động sản, nợ ngoại tệ ngắn hạn, mức phụ thuộc FDI, năng suất và nhân khẩu. Rủi ro năm 2022 nằm đúng ở những chỗ này.</li>
 <li><b>Mẫu một nước quá nhỏ.</b> 10 năm, trừ COVID còn khoảng 6 năm, không đủ để kiểm định gì. Kết luận chắc chắn hơn chỉ đến từ kiểm nghiệm nhiều nước.</li>
 </ol>
-<p><b>Bước tiếp theo.</b> (1) Đọc bảng kiểm tra mốc trên số thật của World Bank. (2) Tìm chuỗi nợ doanh nghiệp hoặc tín dụng bất động sản có nguồn chính thức để thêm vào độ bền. (3) Nếu bảng kiểm "ủng hộ", có thể hiệu chỉnh vị trí mốc theo tỷ lệ chậm lại lịch sử thay vì đặt tay.</p></div>`}
+<p><b>Bước tiếp theo.</b> (1) Thêm xuất khẩu vào độ thật. (2) Thử sự kiện khác: khủng hoảng ngân hàng (cơ sở dữ liệu Laeven–Valencia của IMF) và tăng trưởng 5 năm, xem ICOR và tín dụng có ý nghĩa ở tầm xa hơn không. (3) Tìm chuỗi nợ doanh nghiệp hoặc tín dụng bất động sản có nguồn chính thức. (4) Dùng số tín dụng mới hơn của Ngân hàng Nhà nước để bù cho độ trễ 3 năm của World Bank.</p></div>`}
 
 /* ---------- Chuyen tab & khoi dong ---------- */
 function tab(n){TAB=n;["world","vn","scen"].forEach((id,i)=>{$("#"+id).style.display=n==i+1?"":"none";$("#t"+(i+1)).classList.toggle("on",n==i+1);$("#t"+(i+1)).setAttribute("aria-selected",n==i+1)});
- if(W){if(n==2)renderVN();if(n==3){renderScen();ensureBT();renderVBT()}}saveURL();scrollTo({top:0})}
+ if(W){if(n==2)renderVN();if(n==3){renderScen();ensureBT();renderVBT();renderBT2()}}saveURL();scrollTo({top:0})}
 $("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);$("#t3").onclick=()=>tab(3);
 loadURL();tab(TAB);
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(W)refresh()},250)});
 (async()=>{
  const pv=fetch("data/vietnam.json").then(r=>r.json()).then(j=>VN=j).catch(()=>{});
+ const pb2=fetch("data/backtest2.json?"+Date.now()).then(r=>r.json()).then(j=>B2=j).catch(()=>{});
  try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN")}
  catch(e){$("#upd").textContent="Không tải được dữ liệu World Bank. Hãy thử tải lại trang.";$("#sum").innerHTML='<div class="note">Chưa tải được dữ liệu.</div>'}
- await pv;renderAbs();renderVBT();if(W){refresh();tab(TAB)}})();
+ await pv;await pb2;renderAbs();renderVBT();if(W){refresh();tab(TAB)}})();
 </script>
 </body>
 </html>
