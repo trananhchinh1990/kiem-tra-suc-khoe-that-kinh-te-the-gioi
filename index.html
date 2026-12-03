@@ -254,7 +254,7 @@ function renderVN(){
  const bF=R.m=="custom"?R.from:R.m=="all"?2016:2026-(+R.m)+1,bT=R.m=="custom"?R.to:2026,bo={F:Math.max(2016,bF),T:Math.min(2026,bT)};
  if(bo.F>bo.T){["#s1","#s2","#s3"].forEach(i=>$(i).innerHTML='<div class="note">Khung đã chọn nằm ngoài 2016–2026.</div>')}
  else{barChart($("#s1"),VN.diem.dien,bo);barChart($("#s2"),VN.diem.icor,bo);barChart($("#s3"),VN.diem.tin_dung,bo)}
- $("#ben").innerHTML=`<div><div class="lab">Độ bền · ICOR kỳ 2021–25 (6,43)</div><b>${f(VN.ben.icor_ky_2021_25,"",1)}</b><span>▼ Chưa bền (dưới 50)</span></div><div><div class="lab">Độ bền · ICOR năm 2025 (5,15)</div><b>${f(VN.ben.icor_nam_2025,"",1)}</b><span>▲ Bền (từ 50 trở lên)</span></div>`;
+ $("#ben").innerHTML=`<div><div class="lab">v1 · ICOR kỳ 2021–25 (6,43), không dùng nữa</div><b>${f(VN.ben.icor_ky_2021_25,"",1)}</b><span>▼ Chưa bền (dưới 50)</span></div><div><div class="lab">v1 · ICOR năm 2025 (5,15), không dùng nữa</div><b>${f(VN.ben.icor_nam_2025,"",1)}</b><span>▲ Bền (từ 50 trở lên)</span></div>`+(()=>{const [t,r]=v2Latest();return r?`<div style="border-color:var(--acc)"><div class="lab">Độ bền v2 · kỳ ${t-2}–${t} (đang dùng)</div><b>${f(r.ben,"",1)}</b><span>${r.ben>=50?"▲ Bền":"▼ Chưa bền"} · ICOR kỳ ${f(r.ik,"",2)} (${f(r.si,"",0)} điểm) · tín dụng/GDP ${f(r.ck,"",2)} lần (${f(r.sc,"",0)} điểm)</span></div>`:""})();
  $("#warns").innerHTML=VN.luu_y.map(t=>`<div class="warn">⚠ ${t}</div>`).join("");$("#vnsrc").textContent="Nguồn: "+VN.nguon+" Cập nhật: "+VN.cap_nhat}
 
 /* ---------- The tom tat ---------- */
@@ -269,7 +269,7 @@ function renderSummary(){
   th=[f(v,"/100",0),`Điểm điện so GDP, năm ${y}${y==2026?" (số 10 tháng)":""}`,p==y-1?`${v>=pv?"▲":"▼"} ${sgn(v-pv,0)} điểm so với ${p}`:""]}
  $("#sum").innerHTML=
   card("Độ thật",th[0],th[1],th[2])+
-  card("Độ bền",VN?`${f(VN.ben.icor_ky_2021_25,"",0)}–${f(VN.ben.icor_nam_2025,"",0)}`:"Chưa có","Tùy cách tính ICOR (kỳ 2021–25 hay năm 2025)","Dưới 50 = chưa bền: kết luận chưa chắc chắn")+
+  (()=>{const [t,r]=v2Latest();return card("Độ bền (v2)",r?f(r.ben,"/100",0):"Chưa có",r?`ICOR kỳ ${t-2}–${t}: ${f(r.ik,"",2)} · tín dụng/GDP kỳ: ${f(r.ck,"",2)} lần`:"",r?`${r.ben>=50?"▲ Bền":"▼ Chưa bền"} (mốc 50) · chưa kiểm định được trên Việt Nam`:"")})()+
   card("Tăng trưởng GDP",gl?f(gl[1],"%"):"Chưa có",gl?`World Bank, năm ${gl[0]}`:"",gdl)+
   card("Tín hiệu tín dụng",cd==null?"Chưa có":`${sgn(cd)} điểm %`,cl?`Tín dụng/GDP thay đổi trong 3 năm đến ${cl[0]}: ${clab}`:"","",`<a href="#" data-go="3">Xem tần suất lịch sử →</a>`)}
 
@@ -310,6 +310,14 @@ function renderScen(){
  const gs=[6,7,8,9,10],is=[4.5,5.15,6.43,6.77];
  $("#smat").innerHTML="<table><tr><th>Đầu tư/GDP cần có</th>"+gs.map(x=>`<th>Tăng ${x}%</th>`).join("")+"</tr>"+is.map(x=>`<tr><td>ICOR ${x.toLocaleString("vi-VN")}</td>`+gs.map(y=>`<td>${f(x*y,"%")}</td>`).join("")+"</tr>").join("")+"</table>";
  if(BT)renderBT()}
+function calib(G){
+ const chk=(rows,want)=>{const v=rows.filter(r=>r.ty_le_cham!=null);if(v.length<2)return["Chưa đủ mẫu để kiểm",null];
+  const inc=v.every((r,i)=>i==0||r.ty_le_cham>=v[i-1].ty_le_cham),dec=v.every((r,i)=>i==0||r.ty_le_cham<=v[i-1].ty_le_cham);
+  const ok=want=="tang"?inc:dec;return[ok?"Ủng hộ":inc||dec?"Ngược chiều giả thuyết":"Không đơn điệu (không rõ)",ok]};
+ const [a,ao]=chk(G.credit,"tang"),[b,bo]=chk(G.icor,"tang");
+ const tag=o=>o==null?"●":o?"▲":"▼";
+ return `<h2 style="margin-top:14px">Kiểm tra mốc chấm điểm bằng số liệu nhiều nước</h2><div class="note">Nếu giả thuyết đúng, tỷ lệ chậm lại phải tăng dần khi tín dụng tăng nhanh hơn và khi ICOR cao hơn. Đây là phép thử cho mốc ICOR 4,5 / 6,77 của bộ chấm điểm (bảng ICOR ở trên dùng đúng hai mốc này).</div>
+ <div class="kpi"><div><div class="lab">Tín dụng tăng nhanh → chậm lại nhiều hơn?</div><b>${tag(ao)} ${a}</b></div><div><div class="lab">ICOR cao → chậm lại nhiều hơn?</div><b>${tag(bo)} ${b}</b><span>ICOR ở đây là xấp xỉ 5 năm từ World Bank</span></div></div>`}
 function renderBT(){
  const G=BT.nhom[BG],vn=BT.viet_nam||{};
  $("#bdef").textContent=BT.dinh_nghia+" Mẫu: "+BT.nguon+". Các cửa sổ chồng lấn và cú sốc toàn cầu (như 2008) làm số mẫu hiệu dụng nhỏ hơn số hiển thị.";
@@ -317,7 +325,7 @@ function renderBT(){
  const tb=(rows,cur,title)=>`<h2 style="margin-top:14px">${title}</h2><div class="tw"><table><tr><th>Mức tín hiệu</th><th>Số quan sát (số nước)</th><th>Tỷ lệ chậm lại ≥2 điểm %</th><th class="hide-sm"></th><th>Thay đổi trung vị</th></tr>`+rows.map(r=>{const hit=cur!=null&&r.nhan==cur;return `<tr style="${hit?"outline:2px solid var(--acc);outline-offset:-2px":""}"><td>${r.nhan}${hit?" <b>◀ Việt Nam hiện nay</b>":""}</td><td>${r.n} (${r.so_nuoc})</td><td>${r.ty_le_cham==null?"Chưa đủ mẫu (<30)":f(r.ty_le_cham*100,"%")}</td><td class="hide-sm" style="width:18%">${r.ty_le_cham==null?"":`<div class="bar" style="width:${r.ty_le_cham*100}%;background:var(--bad)"></div>`}</td><td>${r.trung_vi_thay_doi==null?"–":sgn(r.trung_vi_thay_doi,2)+" điểm %"}</td></tr>`}).join("")+"</table></div>";
  const pc=vn.credit?(G.credit.find((r,ix)=>vn.credit.gia_tri<[0,5,15,1e9][ix])||{}).nhan:null;
  const pi=vn.icor?(G.icor.find((r,ix)=>vn.icor.gia_tri<[4.5,6.77,1e9][ix])||{}).nhan:null;
- $("#bres").innerHTML=`<div class="note">Tỷ lệ chung của nhóm này: <b>${G.co_so.ty_le_cham==null?"Chưa có":f(G.co_so.ty_le_cham*100,"%")}</b> (${G.co_so.n} quan sát). So hàng của Việt Nam với tỷ lệ chung này để biết tín hiệu đáng lo hơn hay ít hơn bình thường.</div>`+tb(G.credit,pc,"Tín dụng tư nhân/GDP: mức tăng sau 3 năm")+tb(G.icor,pi,"ICOR xấp xỉ 5 năm (đầu tư/GDP ÷ tăng trưởng)");
+ $("#bres").innerHTML=`<div class="note">Tỷ lệ chung của nhóm này: <b>${G.co_so.ty_le_cham==null?"Chưa có":f(G.co_so.ty_le_cham*100,"%")}</b> (${G.co_so.n} quan sát). So hàng của Việt Nam với tỷ lệ chung này để biết tín hiệu đáng lo hơn hay ít hơn bình thường.</div>`+tb(G.credit,pc,"Tín dụng tư nhân/GDP: mức tăng sau 3 năm")+tb(G.icor,pi,"ICOR xấp xỉ 5 năm (đầu tư/GDP ÷ tăng trưởng)")+calib(G);
  $("#bvn").textContent=`Tín hiệu hiện nay của Việt Nam theo số World Bank: tín dụng/GDP ${vn.credit?`${sgn(vn.credit.gia_tri)} điểm % trong 3 năm đến ${vn.credit.nam}`:"Chưa tìm thấy"}; ICOR xấp xỉ ${vn.icor?f(vn.icor.gia_tri,"",2)+" (năm "+vn.icor.nam+")":"Chưa tìm thấy"}. Đây là tần suất lịch sử của nhóm nước có tín hiệu tương tự, không phải xác suất riêng cho Việt Nam.`}
 const BT_G="NY.GDP.MKTP.KD.ZG",BT_CR="FD.AST.PRVT.GD.ZS",BT_INV="NE.GDI.TOTL.ZS",BAD=[2020,2021],SLOW=-2;
 const CB=[["Giảm hoặc không đổi (<0 điểm %)",-1e9,0],["Tăng nhẹ (0–5 điểm %)",0,5],["Tăng vừa (5–15 điểm %)",5,15],["Tăng nhanh (≥15 điểm %)",15,1e9]];
@@ -361,41 +369,65 @@ async function ensureBT(force){
   catch(e2){$("#bstat").textContent="Chưa lấy được số liệu để tính. Thử tải lại trang.";$("#bres").innerHTML=""}}}
 document.addEventListener("input",e=>{if(e.target.id=="sg"||e.target.id=="si")renderScen()});
 
+/* ---------- Do ben v2: ICOR ky 3 nam + tin dung ky 3 nam ---------- */
+const lin=(x,b,g)=>Math.max(0,Math.min(1,(x-b)/(g-b)))*100;
+function v2(t){if(!VN)return null;const G=k=>VN.gdp[k],I=k=>VN.icor[k],C=k=>VN.tin_dung_tang[k];const ys=[t-2,t-1,t];
+ // ICOR ky = tong(ICOR_nam x tang truong) / tong(tang truong) = dau tu binh quan / tang truong binh quan
+ let ik=null;if(ys.every(y=>I(y)!=null&&G(y)!=null))ik=ys.reduce((a,y)=>a+I(y)*G(y),0)/ys.reduce((a,y)=>a+G(y),0);
+ const cy=ys.filter(y=>C(y)!=null&&G(y)!=null);let ck=null;if(cy.length>=2)ck=(cy.reduce((a,y)=>a+C(y),0)/cy.length)/(cy.reduce((a,y)=>a+G(y),0)/cy.length);
+ const si=ik==null?null:lin(ik,6.77,4.5),sc=ck==null?null:lin(ck,2.4,1.0),pt=[[si,.6],[sc,.4]].filter(x=>x[0]!=null);
+ return{ik,ck,si,sc,ben:pt.length?pt.reduce((a,x)=>a+x[0]*x[1],0)/pt.reduce((a,x)=>a+x[1],0):null,covid:ys.some(y=>y>=2020&&y<=2021),nC:cy.length}}
+function v2Latest(){for(let t=2025;t>=2016;t--){const r=v2(t);if(r&&r.ben!=null)return[t,r]}return[null,null]}
+
 /* ---------- Kiem chung nguoc Viet Nam ---------- */
 function renderVBT(){if(!VN)return;
  const G=Object.fromEntries(Object.entries(VN.gdp).map(([k,v])=>[+k,v])),D=k=>Object.fromEntries(Object.entries(VN.diem[k]).map(([y,v])=>[+y,v]));
  const de=D("dien"),di=D("icor"),dt=D("tin_dung"),wbI=Object.fromEntries(icorVN()),rows=[];
  for(let t=2016;t<=2025;t++){if(G[t+1]==null)continue;const b=[di[t],dt[t]].filter(v=>v!=null),ben=b.length?b.reduce((a,c)=>a+c)/b.length:null;
-  const covid=t>=2019&&t<=2021,partial=t+1==2026;rows.push({t,de:de[t],di:di[t],dt:dt[t],ben,g:G[t],g1:G[t+1],d:G[t+1]-G[t],covid,partial,wb:wbI[t]})}
+  const covid=t>=2019&&t<=2021,partial=t+1==2026;const w2=v2(t);rows.push({t,v2:w2&&w2.ben,v2c:w2&&w2.covid,de:de[t],di:di[t],dt:dt[t],ben,g:G[t],g1:G[t+1],d:G[t+1]-G[t],covid,partial,wb:wbI[t]})}
  const ic=v=>v==null?"–":`${v>=60?"▲":v>=30?"●":"▼"} ${f(v,"",0)}`;
- $("#vbt").innerHTML=`<table><tr><th>Năm t</th><th>Điện−GDP</th><th>ICOR (năm)</th><th>Tín dụng</th><th>Độ bền ≈ TB(ICOR, tín dụng)</th><th class="hide-sm">ICOR 5 năm (WB)</th><th>GDP t</th><th>GDP t+1</th><th>Thay đổi</th><th>Ghi chú</th></tr>`+rows.map(r=>`<tr style="${r.covid||r.partial?"color:var(--mut)":""}${r.t==2022?";outline:2px solid var(--acc);outline-offset:-2px":""}"><td>${r.t}</td><td>${ic(r.de)}</td><td>${ic(r.di)}</td><td>${ic(r.dt)}</td><td><b>${ic(r.ben)}</b></td><td class="hide-sm">${r.wb==null?"Chưa có":f(r.wb,"",2)}</td><td>${f(r.g,"%",2)}</td><td>${f(r.g1,"%",2)}</td><td>${sgn(r.d,2)}</td><td style="text-align:left;white-space:normal">${r.covid?"Loại: chạm 2020–21":r.partial?"Loại: 2026 chưa đủ năm":r.t==2022?"Năm cần kiểm":""}</td></tr>`).join("")+"</table>";
+ $("#vbt").innerHTML=`<table><tr><th>Năm t</th><th>Điện−GDP</th><th>ICOR (năm)</th><th>Tín dụng</th><th>Bền v1 (theo năm)</th><th>Bền v2 (kỳ 3 năm)</th><th class="hide-sm">ICOR 5 năm (WB)</th><th>GDP t</th><th>GDP t+1</th><th>Thay đổi</th><th>Ghi chú</th></tr>`+rows.map(r=>`<tr style="${r.covid||r.partial?"color:var(--mut)":""}${r.t==2022?";outline:2px solid var(--acc);outline-offset:-2px":""}"><td>${r.t}</td><td>${ic(r.de)}</td><td>${ic(r.di)}</td><td>${ic(r.dt)}</td><td><b>${ic(r.ben)}</b></td><td><b>${ic(r.v2)}</b>${r.v2c?" *":""}</td><td class="hide-sm">${r.wb==null?"Chưa có":f(r.wb,"",2)}</td><td>${f(r.g,"%",2)}</td><td>${f(r.g1,"%",2)}</td><td>${sgn(r.d,2)}</td><td style="text-align:left;white-space:normal">${r.covid?"Loại: chạm 2020–21":r.partial?"Loại: 2026 chưa đủ năm":r.t==2022?"Năm cần kiểm":""}</td></tr>`).join("")+"</table>";
  const u=rows.filter(r=>!r.covid&&!r.partial&&r.ben!=null),n=u.length;let rr=null;
  if(n>=3){const mx=u.reduce((a,r)=>a+r.ben,0)/n,my=u.reduce((a,r)=>a+r.d,0)/n,sxy=u.reduce((a,r)=>a+(r.ben-mx)*(r.d-my),0),sx=Math.sqrt(u.reduce((a,r)=>a+(r.ben-mx)**2,0)),sy=Math.sqrt(u.reduce((a,r)=>a+(r.d-my)**2,0));rr=sx&&sy?sxy/(sx*sy):null}
  const r22=rows.find(r=>r.t==2022);
+ const u2=rows.filter(r=>!r.covid&&!r.partial&&!r.v2c&&r.v2!=null);
  $("#vbtc").innerHTML=`<div class="kpi" style="margin-top:12px"><div><div class="lab">Năm 2022</div><b>${ic(r22&&r22.ben)}</b><span>Điểm bền cao nhất cả chuỗi, nhưng năm sau GDP ${r22?sgn(r22.d,2):""} điểm %: cú giảm tốc mạnh nhất ngoài COVID</span></div>
- <div><div class="lab">Tương quan điểm bền ↔ thay đổi tăng trưởng năm sau</div><b>${rr==null?"Chưa đủ":"r = "+f(rr,"",2)}</b><span>${n} năm dùng được (bỏ COVID và 2026). Muốn có ý nghĩa thì r phải dương</span></div></div>
- <div class="warn" style="border-color:var(--bad)"><b>Kết luận:</b> trên số thật Việt Nam, điểm bền tính theo từng năm <b>không báo trước</b> giảm tốc. Nó còn đi ngược: điểm cao đứng trước giảm tốc, điểm thấp đứng trước tăng tốc. Chỉ có ${n} năm nên không đủ để kết luận thống kê, nhưng đủ để thấy lỗi cấu trúc.</div>
- <div class="note"><b>Vì sao?</b> (1) ICOR năm = đầu tư/tăng trưởng của chính năm đó. Năm phục hồi như 2022 (sau 2021 tăng 2,55%) tăng trưởng cao làm ICOR thấp một cách cơ học, nên điểm cao. Nó đo vị trí trong chu kỳ chứ không đo hiệu quả bền. Đó là lý do Cục Thống kê khuyên tính ICOR theo kỳ, và ICOR 5 năm (cột WB) cho tín hiệu khác hẳn. (2) Tỷ số tín dụng/GDP phình to khi GDP gần như đứng yên (2020–21), nên báo động giả. (3) Rủi ro thật năm 2022 là trái phiếu doanh nghiệp và bất động sản, nằm ngoài cả ba chỉ số. Hướng sửa: dùng ICOR kỳ 3–5 năm, thêm chỉ số nợ doanh nghiệp/bất động sản, và dựa vào kiểm nghiệm nhiều nước ở mục 2 thay vì 10 năm của một nước.</div>`}
+ <div><div class="lab">Tương quan điểm bền ↔ thay đổi tăng trưởng năm sau</div><b>${rr==null?"Chưa đủ":"r = "+f(rr,"",2)}</b><span>Bền v1 · ${n} năm dùng được (bỏ COVID và 2026). Muốn có ý nghĩa thì r phải dương</span></div>
+ <div><div class="lab">Bền v2 dùng được để kiểm</div><b>${u2.length} năm</b><span>${u2.map(r=>r.t).join(", ")||"không có"}. Cần ≥5 năm mới tính tương quan; v2 không kiểm được trên riêng Việt Nam</span></div></div>
+ <div class="note">* Kỳ 3 năm chạm 2020–21 (ICOR năm 14–16), điểm v2 = 0 ở đây phần lớn do COVID, không phải bằng chứng.</div>
+ <div class="warn" style="border-color:var(--bad)"><b>Kết luận v1:</b> trên số thật Việt Nam, điểm bền tính theo từng năm <b>không báo trước</b> giảm tốc. Nó còn đi ngược: điểm cao đứng trước giảm tốc, điểm thấp đứng trước tăng tốc. Chỉ có ${n} năm nên không đủ để kết luận thống kê, nhưng đủ để thấy lỗi cấu trúc.</div>
+ <div class="note"><b>Vì sao?</b> (1) ICOR năm = đầu tư/tăng trưởng của chính năm đó. Năm phục hồi như 2022 (sau 2021 tăng 2,55%) tăng trưởng cao làm ICOR thấp một cách cơ học, nên điểm cao. Nó đo vị trí trong chu kỳ chứ không đo hiệu quả bền. Đó là lý do Cục Thống kê khuyên tính ICOR theo kỳ, và ICOR 5 năm (cột WB) cho tín hiệu khác hẳn. (2) Tỷ số tín dụng/GDP phình to khi GDP gần như đứng yên (2020–21), nên báo động giả. (3) Rủi ro thật năm 2022 là trái phiếu doanh nghiệp và bất động sản, nằm ngoài cả ba chỉ số. Đã sửa thành <b>bền v2</b> (xem phần tóm tắt logic cuối trang).</div>
+ <div class="warn"><b>Kết luận v2:</b> v2 bỏ được lỗi cơ học: năm 2022 không còn điểm cao chỉ vì là năm phục hồi. Nhưng sau khi bỏ các kỳ chạm COVID chỉ còn ${u2.length} năm, nên <b>không kiểm được v2 trên riêng Việt Nam</b>. Bằng chứng cho v2 chỉ có thể đến từ kiểm nghiệm nhiều nước (mục 2).</div>`}
 function renderAbs(){
  const b=VN?VN.ben:{icor_ky_2021_25:"?",icor_nam_2025:"?"};
+ const L=v2Latest();
  $("#abs").innerHTML=`<div class="note" style="font-size:14px;color:var(--ink);line-height:1.65">
 <p><b>Câu hỏi.</b> Tăng trưởng của Việt Nam (và các nước so sánh) có <i>thật</i> không, và có <i>bền</i> không? Hai câu hỏi tách riêng: tăng trưởng có thể thật mà không bền, ví dụ thật nhờ vay nợ.</p>
 <p><b>Giả thuyết.</b> (1) Tăng trưởng thật để lại dấu vết vật lý khó làm giả, trước hết là điện năng. (2) Tăng trưởng bền là tăng trưởng không đòi hỏi ngày càng nhiều vốn (ICOR thấp) và không chạy bằng tín dụng nhanh hơn GDP nhiều lần.</p>
 <p><b>Cách đo.</b> Ba chỉ số lõi, mỗi chỉ số chấm 0–100 tuyến tính giữa mốc xấu và mốc tốt: điện − GDP (mốc −4 và 0 điểm %), ICOR (6,77 và 4,5), tăng tín dụng ÷ tăng GDP (2,4 và 1,0). Trọng số 0,375 / 0,375 / 0,25, chọn theo mức quan trọng × khả năng kiểm chứng. Bán lẻ và dự trữ ngoại hối bị hạ xuống chỉ theo dõi vì bỏ đi gần như không đổi kết quả.</p>
 <p><b>Nguyên tắc dữ liệu.</b> Chỉ dùng số có nguồn; ô không tìm được ghi "Chưa tìm thấy", không ngoại suy. Ưu tiên một nguồn nhất quán (World Bank) khi so sánh giữa các nước. Số chính thức Việt Nam dùng cho phần chấm điểm, kèm ghi chú mọi chỗ các nguồn lệch nhau.</p>
-<p><b>Kết luận hiện tại.</b> Độ thật cao: điện tăng tương xứng GDP trong phần lớn các năm. Độ bền <b>chưa xác định</b>: ${f(b.icor_ky_2021_25,"",1)} điểm nếu dùng ICOR kỳ 2021–25, ${f(b.icor_nam_2025,"",1)} nếu dùng ICOR năm 2025. Nhãn "chưa bền" phụ thuộc vào lựa chọn đó.</p>
+<p><b>Kết luận hiện tại.</b> Độ thật cao: điện tăng tương xứng GDP trong phần lớn các năm. Độ bền theo v2: <b>${L[1]?f(L[1].ben,"",1):"Chưa có"} điểm (kỳ ${L[0]?L[0]-2:""}–${L[0]??""})</b>, dưới mốc 50, tức chưa bền. Kết luận này không còn phụ thuộc vào việc chọn ICOR năm hay ICOR kỳ, nhưng v2 <b>chưa được kiểm định</b>.</p>
 <p><b>Về tương lai.</b> Không đưa dự báo điểm. Chỉ có (a) phép tính có điều kiện: muốn tăng X% với ICOR Y thì cần đầu tư X×Y % GDP; (b) tần suất lịch sử trên hơn 200 nền kinh tế: với tín hiệu như hiện nay, bao nhiêu phần trăm trường hợp tăng trưởng đã chậm lại.</p>
 <p><b>Tự kiểm.</b> Áp khung lên chính Việt Nam 2016–2025: điểm bền theo năm không báo trước giảm tốc 2023, thậm chí đi ngược. Đây là bằng chứng khung cần sửa, không phải chi tiết nhỏ (xem mục 3, tab Kịch bản & cảnh báo).</p>
+<div style="border:1px solid var(--acc);border-radius:8px;padding:10px 14px;margin:10px 0">
+<p style="margin-top:0"><b>Điều chỉnh v2 (04/12/2026), sau khi tự kiểm thất bại</b></p>
+<table style="font-size:13px"><tr><th style="text-align:left">Thành phần</th><th style="text-align:left">v1 (cũ)</th><th style="text-align:left">v2 (đang dùng)</th><th style="text-align:left">Lý do</th></tr>
+<tr><td>ICOR</td><td style="text-align:left;white-space:normal">ICOR của từng năm</td><td style="text-align:left;white-space:normal">ICOR kỳ 3 năm = Σ(ICOR năm × tăng trưởng) ÷ Σ tăng trưởng, tức đầu tư bình quân ÷ tăng trưởng bình quân. Mốc giữ 6,77 / 4,5</td><td style="text-align:left;white-space:normal">ICOR năm thấp cơ học trong năm phục hồi (2022), đo chu kỳ chứ không đo hiệu quả. Cách tính kỳ khớp với số chính thức: kỳ 2021–25 ra 6,49 so với 6,43 Cục Thống kê công bố</td></tr>
+<tr><td>Tín dụng</td><td style="text-align:left;white-space:normal">Tăng tín dụng ÷ tăng GDP của từng năm</td><td style="text-align:left;white-space:normal">Trung bình 3 năm của tăng tín dụng ÷ trung bình 3 năm của tăng GDP, cần ít nhất 2 năm có số. Mốc giữ 2,4 / 1,0</td><td style="text-align:left;white-space:normal">Tỷ số theo năm phình to khi GDP gần như đứng yên (2020–21), gây báo động giả</td></tr>
+<tr><td>Trọng số độ bền</td><td style="text-align:left;white-space:normal">ICOR 0,375, tín dụng 0,25 (trong tổng 3 chỉ số)</td><td style="text-align:left;white-space:normal">Trong độ bền: ICOR 0,6, tín dụng 0,4, giữ nguyên tỷ lệ cũ 0,375 : 0,25</td><td style="text-align:left;white-space:normal">Không đổi ý nghĩa, chỉ tách độ bền ra tính riêng</td></tr>
+<tr><td>Mốc chấm điểm</td><td style="text-align:left;white-space:normal">Đặt tay, không kiểm</td><td style="text-align:left;white-space:normal">Vẫn đặt tay, nhưng tự động kiểm bằng hơn 200 nền kinh tế: trang báo mốc được số liệu "ủng hộ", "ngược chiều" hay "không rõ"</td><td style="text-align:left;white-space:normal">Mốc phải được dữ liệu xác nhận, không chỉ do chúng ta tin</td></tr>
+<tr><td>Nợ doanh nghiệp, bất động sản</td><td style="text-align:left;white-space:normal">Không có</td><td style="text-align:left;white-space:normal"><b>Chưa thêm được.</b> Chưa tìm thấy chuỗi số chính thức đủ dài và nhất quán (dư nợ trái phiếu doanh nghiệp, tín dụng bất động sản/GDP)</td><td style="text-align:left;white-space:normal">Không ngoại suy; ghi là lỗ hổng đã biết</td></tr></table>
+<p style="margin-bottom:0"><b>Kết quả sau điều chỉnh.</b> (1) Lỗi cơ học của năm 2022 đã được loại bỏ. (2) v2 <b>không kiểm được trên riêng Việt Nam</b>: các kỳ 3 năm chạm 2020–21 phải bỏ, chỉ còn 3 năm dùng được (2017, 2018, 2024), trong khi cần ít nhất 5 năm để tính tương quan. Vì vậy v2 là sửa đúng về <i>cấu trúc</i> nhưng chưa có <i>bằng chứng</i> rằng nó dự báo tốt hơn. (3) Bằng chứng duy nhất hiện có là bảng kiểm tra mốc nhiều nước (mục 2, tab Kịch bản & cảnh báo); kết quả của nó cần được đọc trên số thật trước khi tin v2.</p></div>
 <p><b>Các giả định dễ sai nhất, cần bạn đánh giá:</b></p>
 <ol style="margin:0 0 6px 18px;padding:0">
 <li><b>Điện là thước đo sản lượng.</b> Đúng với công nghiệp, yếu dần khi kinh tế chuyển sang dịch vụ, tiết kiệm năng lượng, hoặc khi thiếu điện do thời tiết (như 2023).</li>
-<li><b>ICOR đo hiệu quả vốn.</b> ICOR năm nhạy chu kỳ, như tự kiểm đã cho thấy. Nên dùng ICOR kỳ, nhưng chọn kỳ nào lại là một lựa chọn chủ quan.</li>
-<li><b>Mốc và trọng số do chúng ta đặt,</b> chưa hiệu chỉnh bằng số liệu nhiều nước. Phân tích độ nhạy cho thấy nhãn đổi theo mốc ICOR.</li>
+<li><b>ICOR đo hiệu quả vốn.</b> ICOR năm nhạy chu kỳ, như tự kiểm đã cho thấy, nên v2 dùng ICOR kỳ 3 năm. Độ dài kỳ (3 năm) vẫn là lựa chọn chủ quan, và kỳ chứa cú sốc như COVID vẫn bị méo.</li>
+<li><b>Mốc và trọng số do chúng ta đặt.</b> v2 đã tự kiểm hướng của mốc bằng số liệu nhiều nước, nhưng chưa tối ưu vị trí mốc. Nếu bảng kiểm báo "ngược chiều", giả thuyết về ICOR hoặc tín dụng phải xem lại, không chỉ dời mốc.</li>
 <li><b>"Số liệu thật đang tốt thì không thể tự xấu đi" là sai.</b> Thật khác bền. Sốc bên ngoài, rủi ro tích tụ (nợ), số liệu chậm, số tổng che từng mảng, và niềm tin đảo chiều đột ngột đều có thể làm kinh tế xấu đi khi số hiện tại còn đẹp.</li>
 <li><b>Ba chỉ số bỏ sót</b> nợ doanh nghiệp và trái phiếu, bất động sản, nợ ngoại tệ ngắn hạn, mức phụ thuộc FDI, năng suất và nhân khẩu. Rủi ro năm 2022 nằm đúng ở những chỗ này.</li>
 <li><b>Mẫu một nước quá nhỏ.</b> 10 năm, trừ COVID còn khoảng 6 năm, không đủ để kiểm định gì. Kết luận chắc chắn hơn chỉ đến từ kiểm nghiệm nhiều nước.</li>
 </ol>
-<p><b>Hướng đi đề xuất.</b> Giữ độ thật (điện) làm bộ lọc. Viết lại độ bền theo ICOR kỳ 3–5 năm, thêm một chỉ số nợ doanh nghiệp hoặc bất động sản, rồi hiệu chỉnh mốc bằng kiểm nghiệm nhiều nước thay vì đặt tay.</p></div>`}
+<p><b>Bước tiếp theo.</b> (1) Đọc bảng kiểm tra mốc trên số thật của World Bank. (2) Tìm chuỗi nợ doanh nghiệp hoặc tín dụng bất động sản có nguồn chính thức để thêm vào độ bền. (3) Nếu bảng kiểm "ủng hộ", có thể hiệu chỉnh vị trí mốc theo tỷ lệ chậm lại lịch sử thay vì đặt tay.</p></div>`}
 
 /* ---------- Chuyen tab & khoi dong ---------- */
 function tab(n){TAB=n;["world","vn","scen"].forEach((id,i)=>{$("#"+id).style.display=n==i+1?"":"none";$("#t"+(i+1)).classList.toggle("on",n==i+1);$("#t"+(i+1)).setAttribute("aria-selected",n==i+1)});
@@ -407,7 +439,7 @@ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(W)r
  const pv=fetch("data/vietnam.json").then(r=>r.json()).then(j=>VN=j).catch(()=>{});
  try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN")}
  catch(e){$("#upd").textContent="Không tải được dữ liệu World Bank. Hãy thử tải lại trang.";$("#sum").innerHTML='<div class="note">Chưa tải được dữ liệu.</div>'}
- await pv;renderAbs();if(W){refresh();tab(TAB)}})();
+ await pv;renderAbs();renderVBT();if(W){refresh();tab(TAB)}})();
 </script>
 </body>
 </html>
