@@ -7,6 +7,7 @@ Dashboard tĩnh, chạy miễn phí trên GitHub Pages.
 ## Chạy miễn phí
 1. Settings → Pages → Source: *Deploy from a branch*, branch `main`, thư mục `/ (root)`.
 2. Actions → "Cap nhat du lieu" → *Run workflow* (lần đầu). Sau đó tự chạy mỗi ngày, ghi `data/world.json`.
-3. Chưa có `data/world.json` thì trang tự gọi API World Bank trực tiếp từ trình duyệt.
+3. Mỗi lần mở trang hoặc bấm F5, trình duyệt tự gọi API World Bank để lấy số mới nhất. `data/world.json` và `data/backtest.json` chỉ là bản lưu dự phòng khi API không gọi được.
+4. Tab *Kịch bản & cảnh báo* tự tải bảng số liệu hơn 200 nền kinh tế và tính tần suất lịch sử ngay trong trình duyệt (lưu 24 giờ, có nút "Tính lại"). Logic giống hệt `backtest.py`.
 
 Số liệu Việt Nam chính thức nằm ở `data/vietnam.json` (sửa tay khi có số mới; ô trống = Chưa tìm thấy).

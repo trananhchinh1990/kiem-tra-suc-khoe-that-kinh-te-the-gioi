@@ -65,7 +65,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-si
   <div class="ctl"><button class="chip" data-i="4.5">4,5 (mốc tốt)</button><button class="chip" data-i="5.15">5,15 (năm 2025)</button><button class="chip" data-i="6.43">6,43 (kỳ 2021–25)</button><button class="chip" data-i="6.77">6,77 (mốc xấu)</button></div>
   <div class="kpi" id="skpi"></div><div id="smat"></div></div>
  <div class="card"><h2>2. Cảnh báo sớm: tần suất lịch sử trên nhiều nước</h2>
-  <div class="note" id="bdef"></div><div class="chips" id="bgrp"></div><div id="bres"></div><div class="note" id="bvn"></div></div>
+  <div class="note" id="bdef"></div><div class="note" id="bstat"></div><div class="chips" id="bgrp"></div><div id="bres"></div><div class="note" id="bvn"></div></div>
 </section>
 <footer>Dữ liệu: World Bank Open Data và số chính thức Việt Nam (xem ghi chú nguồn). Chỉ để tham khảo, không phải khuyến nghị đầu tư.</footer>
 <div class="tip" id="tip"></div>
@@ -84,18 +84,19 @@ const IND={
 const $=s=>document.querySelector(s);let W=null,VN=null,curInd="NY.GDP.MKTP.KD.ZG",sel=new Set(["VNM","WLD","CHN","IND","IDN","THA"]);
 const f=(v,u="",d=1)=>v==null||isNaN(v)?"Chưa có":v.toLocaleString("vi-VN",{maximumFractionDigits:d})+u;
 
-async function loadWorld(){
- try{const r=await fetch("data/world.json?"+Date.now());if(r.ok){const j=await r.json();if(j.indicators)return j}}catch(e){}
- const c=localStorage.getItem("wb_cache");if(c){try{const j=JSON.parse(c);if(Date.now()-j.t<432e5)return j.d}catch(e){}}
- const out={updated:new Date().toISOString(),source:"World Bank (tải trực tiếp)",indicators:{}};
+const WB="https://api.worldbank.org/v2/";
+const wbj=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error(r.status);return r.json()};
+async function liveWorld(){
+ const out={updated:new Date().toISOString(),source:"World Bank, tải trực tiếp lúc mở trang",indicators:{}};
  const cs=Object.keys(CTY).join(";");
  await Promise.all(Object.keys(IND).map(async k=>{
-  const r=await fetch(`https://api.worldbank.org/v2/country/${cs}/indicator/${k}?format=json&per_page=10000&date=2000:${new Date().getFullYear()}`);
-  const [,rows]=await r.json();const d={};
+  const [,rows]=await wbj(`${WB}country/${cs}/indicator/${k}?format=json&per_page=10000&date=2000:${new Date().getFullYear()}`);const d={};
   (rows||[]).forEach(x=>{if(x.value!=null)(d[x.countryiso3code]=d[x.countryiso3code]||{})[x.date]=x.value});
   out.indicators[k]=d}));
- try{localStorage.setItem("wb_cache",JSON.stringify({t:Date.now(),d:out}))}catch(e){}
  return out}
+async function loadWorld(){
+ try{return await liveWorld()}catch(e){}
+ const r=await fetch("data/world.json?"+Date.now());const j=await r.json();j.source+=" (bản lưu, không gọi được API trực tiếp)";return j}
 
 function lineChart(el,series,{unit="",ref0=false}={}){
  const w=760,h=330,m={l:52,r:26,t:10,b:28};let xs=[],ys=[];
@@ -180,17 +181,54 @@ function renderScen(){
 function renderBT(){
  const G=BT.nhom[BG],vn=BT.viet_nam||{};
  $("#bdef").textContent=BT.dinh_nghia+" Mẫu: "+BT.nguon+". Các cửa sổ chồng lấn và cú sốc toàn cầu (như 2008) làm số mẫu hiệu dụng nhỏ hơn số hiển thị.";
- $("#bgrp").innerHTML=[["tang_nhanh","Nước đang tăng trưởng nhanh (≥5%/năm)"],["tat_ca","Tất cả các nước"]].map(([k,t])=>`<button class="chip ${BG==k?"on":""}" data-b="${k}">${t}</button>`).join("");
+ $("#bgrp").innerHTML=[["tang_nhanh","Nước đang tăng trưởng nhanh (≥5%/năm)"],["tat_ca","Tất cả các nước"]].map(([k,t])=>`<button class="chip ${BG==k?"on":""}" data-b="${k}">${t}</button>`).join("")+`<button class="chip" data-bt="1">Tính lại bằng số liệu mới nhất</button>`;
  const tb=(rows,cur,title)=>`<h2 style="margin-top:14px">${title}</h2><table><tr><th>Mức tín hiệu</th><th>Số quan sát (số nước)</th><th>Tỷ lệ tăng trưởng chậm lại ≥2 điểm %</th><th></th><th>Thay đổi trung vị</th></tr>`+rows.map(r=>{const hit=cur!=null&&r.nhan==cur;return `<tr style="${hit?"outline:2px solid var(--acc)":""}"><td>${r.nhan}${hit?" ◀ Việt Nam hiện nay":""}</td><td>${r.n} (${r.so_nuoc})</td><td>${r.ty_le_cham==null?"Chưa đủ mẫu (<30)":f(r.ty_le_cham*100,"%")}</td><td style="width:20%">${r.ty_le_cham==null?"":`<div class="bar" style="width:${r.ty_le_cham*100}%;background:var(--bad)"></div>`}</td><td>${r.trung_vi_thay_doi==null?"–":f(r.trung_vi_thay_doi," điểm %")}</td></tr>`}).join("")+"</table>";
  const pick=(rows,v)=>v==null?null:(rows.find((r,ix)=>ix==rows.length-1||v<[0,5,15,1e9][ix]) ||{}).nhan;
  const pc=vn.credit?(G.credit.find((r,ix)=>vn.credit.gia_tri<[0,5,15,1e9][ix])||{}).nhan:null;
  const pi=vn.icor?(G.icor.find((r,ix)=>vn.icor.gia_tri<[4.5,6.77,1e9][ix])||{}).nhan:null;
  $("#bres").innerHTML=`<div class="note">Tỷ lệ chung của nhóm này: ${G.co_so.ty_le_cham==null?"Chưa có":f(G.co_so.ty_le_cham*100,"%")} (${G.co_so.n} quan sát).</div>`+tb(G.credit,pc,"Tín dụng tư nhân/GDP: mức tăng sau 3 năm")+tb(G.icor,pi,"ICOR xấp xỉ 5 năm (đầu tư/GDP ÷ tăng trưởng)");
  $("#bvn").textContent=`Tín hiệu hiện nay của Việt Nam theo số World Bank: tín dụng/GDP ${vn.credit?`+${f(vn.credit.gia_tri,"",1)} điểm % trong 3 năm đến ${vn.credit.nam}`:"Chưa tìm thấy"}; ICOR xấp xỉ ${vn.icor?f(vn.icor.gia_tri,"",2)+" (năm "+vn.icor.nam+")":"Chưa tìm thấy"}. Đây là tần suất lịch sử của nhóm nước có tín hiệu tương tự, không phải xác suất riêng cho Việt Nam.`}
+const BT_G="NY.GDP.MKTP.KD.ZG",BT_CR="FD.AST.PRVT.GD.ZS",BT_INV="NE.GDI.TOTL.ZS",BAD=[2020,2021],SLOW=-2;
+const CB=[["Giảm hoặc không đổi (<0 điểm %)",-1e9,0],["Tăng nhẹ (0–5 điểm %)",0,5],["Tăng vừa (5–15 điểm %)",5,15],["Tăng nhanh (≥15 điểm %)",15,1e9]];
+const IB=[["ICOR thấp (<4,5): hiệu quả tốt",0,4.5],["ICOR trung bình (4,5–6,77)",4.5,6.77],["ICOR cao (≥6,77): hiệu quả kém",6.77,1e9]];
+function btBuild(P,cs,last){
+ const gt=(i,c,y)=>{const v=(P[i][c]||{})[y];return v===undefined?null:v},wok=(a,b)=>!BAD.some(x=>x>=a&&x<=b);
+ const sig=(c,t)=>{const o={},a=gt(BT_CR,c,t),b=gt(BT_CR,c,t-3);if(a!=null&&b!=null)o.credit=a-b;
+  const iv=[],gv=[];for(let y=t-4;y<=t;y++){iv.push(gt(BT_INV,c,y));gv.push(gt(BT_G,c,y))}
+  if(!iv.includes(null)&&!gv.includes(null)){const m=gv.reduce((x,y)=>x+y)/5;if(m>0.5)o.icor=(iv.reduce((x,y)=>x+y)/5)/m}return o};
+ const out_=(c,t)=>{const pa=[],fu=[];for(let y=t-2;y<=t;y++)pa.push(gt(BT_G,c,y));for(const y of[t+1,t+2])fu.push(gt(BT_G,c,y));
+  if(pa.includes(null)||fu.includes(null)||!wok(t-2,t+2))return null;const mp=pa.reduce((x,y)=>x+y)/3;return[fu.reduce((x,y)=>x+y)/2-mp,mp]};
+ const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length,m=n>>1;return n%2?a[m]:(a[m-1]+a[m])/2};
+ const rd=(v,k)=>Math.round(v*k)/k;
+ const tab=(rows,bins)=>bins.map(([nhan,lo,hi])=>{const sel=rows.filter(r=>r[0]>=lo&&r[0]<hi),n=sel.length;
+  return{nhan,n,so_nuoc:new Set(sel.map(r=>r[3])).size,ty_le_cham:n>=30?rd(sel.filter(r=>r[1]<=SLOW).length/n,1000):null,trung_vi_thay_doi:n>=30?rd(med(sel.map(r=>r[1])),100):null}});
+ const rows={credit:[],icor:[]};
+ for(const c of cs)for(let t=1995;t<last;t++){const o=out_(c,t);if(!o)continue;const sg=sig(c,t);for(const k in sg)rows[k].push([sg[k],o[0],o[1],c])}
+ const all=new Set([...rows.credit,...rows.icor].map(r=>r[3]));
+ const res={dinh_nghia:"Chậm lại = tăng trưởng GDP 2 năm sau thấp hơn trung bình 3 năm trước từ 2 điểm % trở lên. Bỏ mọi cửa sổ chạm 2020–2021. Ngưỡng báo cáo: mỗi nhóm cần ≥30 quan sát.",so_nuoc:all.size,nhom:{}};
+ for(const[name,flt]of[["tat_ca",()=>true],["tang_nhanh",r=>r[2]>=5]]){const base=rows.credit.filter(flt);
+  res.nhom[name]={co_so:{n:base.length,ty_le_cham:base.length?rd(base.filter(r=>r[1]<=SLOW).length/base.length,1000):null},credit:tab(rows.credit.filter(flt),CB),icor:tab(rows.icor.filter(flt),IB)}}
+ res.viet_nam={};for(const k of["credit","icor"])for(let t=last+1;t>1995;t--){const sg=sig("VNM",t);if(k in sg){res.viet_nam[k]={nam:t,gia_tri:rd(sg[k],100)};break}}
+ return res}
+async function fetchPanel(){
+ const meta=(await wbj(WB+"country?format=json&per_page=400"))[1],econ=new Set(meta.filter(c=>c.region.value!="Aggregates").map(c=>c.id)),P={};
+ await Promise.all([BT_G,BT_CR,BT_INV].map(async ind=>{const d={};let page=1,pages=1;
+  do{const [m,rows]=await wbj(`${WB}country/all/indicator/${ind}?format=json&per_page=10000&page=${page}&date=1990:${new Date().getFullYear()}`);pages=m.pages;
+   (rows||[]).forEach(r=>{if(r.value!=null&&econ.has(r.countryiso3code))(d[r.countryiso3code]=d[r.countryiso3code]||{})[r.date]=r.value});page++}while(page<=pages);P[ind]=d}));
+ return{P,cs:[...econ].sort()}}
+async function ensureBT(force){
+ if(BT&&!force)return renderBT();
+ let c=null;try{c=JSON.parse(localStorage.getItem("bt_cache"))}catch(e){}
+ if(!force&&c&&Date.now()-c.t<864e5){BT=c.d;$("#bstat").textContent="Tính lúc "+new Date(c.t).toLocaleString("vi-VN")+" từ số liệu World Bank (lưu 24 giờ; bấm \"Tính lại\" để lấy mới).";return renderBT()}
+ $("#bstat").textContent="Đang tải bảng số liệu các nước từ World Bank (vài giây)…";
+ try{const {P,cs}=await fetchPanel();BT=btBuild(P,cs,new Date().getFullYear());BT.nguon="World Bank, "+BT.so_nuoc+" nền kinh tế";
+  try{localStorage.setItem("bt_cache",JSON.stringify({t:Date.now(),d:BT}))}catch(e){}
+  $("#bstat").textContent="Vừa tính lúc "+new Date().toLocaleString("vi-VN")+" từ số liệu World Bank.";renderBT()}
+ catch(e){try{BT=await (await fetch("data/backtest.json")).json();$("#bstat").textContent="Không gọi được API trực tiếp, đang dùng bản lưu "+new Date(BT.updated).toLocaleString("vi-VN")+".";renderBT()}
+  catch(e2){$("#bstat").textContent="Chưa lấy được số liệu để tính. Thử tải lại trang."}}}
 document.addEventListener("input",e=>{if(e.target.id=="sg"||e.target.id=="si")renderScen()});
-document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.i){$("#si").value=b.dataset.i;renderScen()}if(b.dataset.b){BG=b.dataset.b;renderBT()}});
-fetch("data/backtest.json").then(r=>r.ok?r.json():null).then(j=>{BT=j;if(!j)$("#bres").innerHTML='<div class="note">Chưa có data/backtest.json. Vào Actions, chạy workflow "Cap nhat du lieu" để tạo.</div>'}).catch(()=>{});
-function tab(n){$("#world").style.display=n==1?"":"none";$("#vn").style.display=n==2?"":"none";$("#scen").style.display=n==3?"":"none";$("#t3").classList.toggle("on",n==3);if(n==3&&W)renderScen();$("#t1").classList.toggle("on",n==1);$("#t2").classList.toggle("on",n==2);if(n==2&&W)renderVN()}
+document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.i){$("#si").value=b.dataset.i;renderScen()}if(b.dataset.b){BG=b.dataset.b;renderBT()}if(b.dataset.bt)ensureBT(true)});
+function tab(n){$("#world").style.display=n==1?"":"none";$("#vn").style.display=n==2?"":"none";$("#scen").style.display=n==3?"":"none";$("#t3").classList.toggle("on",n==3);if(n==3&&W){renderScen();ensureBT()}$("#t1").classList.toggle("on",n==1);$("#t2").classList.toggle("on",n==2);if(n==2&&W)renderVN()}
 $("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);$("#t3").onclick=()=>tab(3);
 (async()=>{try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN");renderRange();renderWorld()}
  catch(e){$("#upd").textContent="Không tải được dữ liệu World Bank. Hãy thử tải lại trang."}
