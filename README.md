@@ -11,3 +11,10 @@ Dashboard tĩnh, chạy miễn phí trên GitHub Pages.
 4. Tab *Kịch bản & cảnh báo* tự tải bảng số liệu hơn 200 nền kinh tế và tính tần suất lịch sử ngay trong trình duyệt (lưu 24 giờ, có nút "Tính lại"). Logic giống hệt `backtest.py`.
 
 Số liệu Việt Nam chính thức nằm ở `data/vietnam.json` (sửa tay khi có số mới; ô trống = Chưa tìm thấy).
+
+## Giao diện
+- Thẻ tóm tắt Việt Nam ở đầu trang (độ thật, độ bền, tăng trưởng GDP, tín hiệu tín dụng).
+- Chọn chỉ số bằng menu, nước chia nhóm ASEAN / Châu Á lớn / Tham chiếu; mỗi nước giữ màu cố định.
+- Mỗi biểu đồ ghi năm số mới nhất, có chú thích màu, nút tải CSV.
+- Nút **Chia sẻ** sao chép đường dẫn giữ nguyên tab, chỉ số, nước, khung thời gian.
+- Nút sáng/tối/tự động; giao diện điện thoại.
