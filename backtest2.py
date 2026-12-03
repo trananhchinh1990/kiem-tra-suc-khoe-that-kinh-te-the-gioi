@@ -17,6 +17,7 @@ Ba phep thu:
 import json, math, random, sys, datetime, urllib.request
 
 WB = "https://api.worldbank.org/v2/"
+BC = "GFDD.OI.19"
 Y1 = datetime.date.today().year
 BAD = (2020, 2021)
 SLOW = -2.0
@@ -73,6 +74,23 @@ def fetch():
             page += 1
         P[ind] = d
         print(ind, len(d), "nuoc", file=sys.stderr)
+    # Bien gia khung hoang ngan hang: Global Financial Development Database (nguon 32), lay tu Laeven & Valencia (IMF)
+    try:
+        d, page = {}, 1
+        while True:
+            m, rows = get(f"{WB}country/all/indicator/{BC}?source=32&format=json&per_page=20000&page={page}&date=1985:{Y1}")
+            upd[BC] = m.get("lastupdated")
+            for r in rows or []:
+                if r["value"] is not None and r["countryiso3code"] in econ:
+                    d.setdefault(r["countryiso3code"], {})[int(r["date"])] = r["value"]
+            if page >= m["pages"]:
+                break
+            page += 1
+        P[BC] = d
+        print(BC, len(d), "nuoc", file=sys.stderr)
+    except Exception as e:
+        print("Khong tai duoc bien khung hoang:", e, file=sys.stderr)
+        P[BC] = {}
     return P, sorted(econ), upd
 
 
@@ -125,6 +143,29 @@ def outcome(P, c, t):
     if past is None or fut is None or any(t - 2 <= b <= t + 2 for b in BAD):
         return None
     return 1 if fut - past <= SLOW else 0, past
+
+
+def outcome5(P, c, t):
+    past, fut = avg(P, "NY.GDP.MKTP.KD.ZG", c, range(t - 2, t + 1)), avg(P, "NY.GDP.MKTP.KD.ZG", c, range(t + 1, t + 6))
+    if past is None or fut is None or any(t - 2 <= b <= t + 5 for b in BAD):
+        return None
+    return 1 if fut - past <= SLOW else 0, past
+
+
+def outcome_bc(P, c, t):
+    d = P.get(BC, {}).get(c, {})
+    if any(d.get(y) is None for y in range(t, t + 4)) or d.get(t) == 1:
+        return None
+    past = avg(P, "NY.GDP.MKTP.KD.ZG", c, range(t - 2, t + 1))
+    if past is None:
+        return None
+    start = any(d.get(y) == 1 and d.get(y - 1) == 0 for y in range(t + 1, t + 4))
+    return (1 if start else 0), past
+
+
+EVENTS = {"cham_2n": (outcome, "Tăng trưởng 2 năm sau giảm ≥2 điểm % so với 3 năm trước"),
+          "cham_5n": (outcome5, "Tăng trưởng bình quân 5 năm sau giảm ≥2 điểm % so với 3 năm trước"),
+          "khung_hoang_nh": (outcome_bc, "Khủng hoảng ngân hàng hệ thống bắt đầu trong 3 năm tới (Laeven–Valencia, IMF)")}
 
 
 def auc(pairs):
@@ -197,11 +238,12 @@ def boot(rows, B=300):
     return vals[int(.05 * len(vals))], vals[int(.95 * len(vals)) - 1]
 
 
-def collect(P, cs, t0, t1, fast=False):
+def collect(P, cs, t0, t1, fast=False, outf=None):
+    outf = outf or outcome
     out = {k: [] for k in SIG}
     for c in cs:
         for t in range(t0, t1 + 1):
-            o = outcome(P, c, t)
+            o = outf(P, c, t)
             if o is None or (fast and o[1] < 5):
                 continue
             for k, (fn, d, _, _) in SIG.items():
@@ -329,6 +371,16 @@ def coverage(P):
     return out
 
 
+def quantiles(P, cs):
+    allr = collect(P, cs, 1995, Y1)
+    out = {}
+    for k, (fn, d, _, _) in SIG.items():
+        ref = sorted(r[0] for r in allr[k])
+        if ref:
+            out[k] = {"chieu": d, "q": [round(ref[min(len(ref) - 1, int(i / 100 * len(ref)))], 3) for i in range(101)]}
+    return out
+
+
 def vn_percentiles(P, cs):
     """Phan vi rui ro hien tai cua Viet Nam so voi phan phoi lich su moi nuoc 1995-nay (chieu da quy ve: cao = rui ro hon)."""
     allr = collect(P, cs, 1995, Y1)
@@ -352,6 +404,8 @@ if __name__ == "__main__":
            "chi_so": {k: {"mo_ta": v[2], "chieu": v[1], "ma_wb": v[3]} for k, v in SIG.items()},
            "toan_mau": evaluate(collect(P, cs, 1995, Y1)),
            "nuoc_tang_nhanh": evaluate(collect(P, cs, 1995, Y1, fast=True)),
-           "ngoai_mau": out_of_sample(P, cs), "vn_phan_vi": vn_percentiles(P, cs), "do_that": realness(P, cs)}
+           "ngoai_mau": out_of_sample(P, cs), "vn_phan_vi": vn_percentiles(P, cs), "phan_phoi": quantiles(P, cs),
+           "theo_su_kien": {k: {"mo_ta": m, "toan_mau": evaluate(collect(P, cs, 1995, Y1, outf=f)),
+                                "nuoc_tang_nhanh": evaluate(collect(P, cs, 1995, Y1, fast=True, outf=f))} for k, (f, m) in EVENTS.items()}, "do_that": realness(P, cs)}
     json.dump(res, open("data/backtest2.json", "w"), ensure_ascii=False, indent=1)
     print(json.dumps(res["ngoai_mau"], ensure_ascii=False, indent=1))

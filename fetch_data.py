@@ -3,7 +3,7 @@
 import json, urllib.request, datetime, sys
 COUNTRIES = ["WLD","VNM","CHN","IND","IDN","THA","MYS","PHL","KOR","JPN","USA"]
 INDICATORS = ["NY.GDP.MKTP.KD.ZG","EG.USE.ELEC.KH.PC","NE.GDI.TOTL.ZS",
-              "FD.AST.PRVT.GD.ZS","FP.CPI.TOTL.ZG","FI.RES.TOTL.MO","BN.CAB.XOKA.GD.ZS"]
+              "FD.AST.PRVT.GD.ZS","FP.CPI.TOTL.ZG","FI.RES.TOTL.MO","BN.CAB.XOKA.GD.ZS","NE.EXP.GNFS.KD.ZG"]
 out = {"updated": datetime.datetime.utcnow().isoformat(timespec="seconds")+"Z",
        "source": "World Bank Open Data (api.worldbank.org)", "indicators": {}}
 for ind in INDICATORS:

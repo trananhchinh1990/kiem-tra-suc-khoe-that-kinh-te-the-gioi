@@ -91,5 +91,13 @@
   "Điện 2026 là số 10 tháng (sản xuất + nhập khẩu, +9,8%).",
   "Tín dụng 2026 là số lũy kế một phần năm, không so được với cả năm.",
   "ICOR 2019: 6,08 vs 5,76; ICOR 2023: 7,86 vs ~8; tín dụng 2023: 13,71 vs 13,78 vs 14,55 (nguồn lệch)."
- ]
+ ],
+ "tin_dung_gdp_nhnn": {
+  "2020": 114.3,
+  "2021": 113.2,
+  "2022": 125.3,
+  "2024": 134,
+  "2025": 146
+ },
+ "tin_dung_gdp_nhnn_nguon": "Tổng tín dụng/GDP theo định nghĩa NHNN (gồm cả doanh nghiệp nhà nước), khác định nghĩa 'tín dụng tư nhân' của World Bank. 2020–2022: Kiểm toán Nhà nước qua VietNamNet (vietnamnet.vn/en/credit-growth-sparks-concerns-2156264.html); 2024: WB qua VCCI; 2025: NHNN qua The Investor. 2023: Chưa tìm thấy."
 }
