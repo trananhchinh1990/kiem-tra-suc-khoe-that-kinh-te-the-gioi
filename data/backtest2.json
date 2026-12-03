@@ -1,0 +1,536 @@
+{
+ "tao_luc": "2026-12-03T20:10:13Z",
+ "su_kien": "Chậm lại = tăng trưởng GDP thực bình quân t+1,t+2 thấp hơn bình quân t−2..t từ 2 điểm % trở lên; bỏ mọi cửa sổ chạm 2020–2021.",
+ "wb_cap_nhat": {
+  "NY.GDP.MKTP.KD.ZG": "2026-11-11",
+  "NE.GDI.TOTL.ZS": "2026-11-11",
+  "FD.AST.PRVT.GD.ZS": "2026-11-11",
+  "FM.LBL.BMNY.ZG": "2026-11-11",
+  "FR.INR.RINR": "2026-11-11",
+  "FP.CPI.TOTL.ZG": "2026-11-11",
+  "FI.RES.TOTL.MO": "2026-11-11",
+  "BN.CAB.XOKA.GD.ZS": "2026-11-11",
+  "DT.DOD.DSTC.IR.ZS": "2026-11-11",
+  "DT.DOD.DECT.GN.ZS": "2026-11-11",
+  "FB.AST.NPER.ZS": "2026-11-11",
+  "NY.GNS.ICTR.ZS": "2026-11-11",
+  "NE.EXP.GNFS.KD.ZG": "2026-11-11",
+  "NV.IND.TOTL.KD.ZG": "2026-11-11",
+  "EG.USE.ELEC.KH.PC": "2026-11-11",
+  "NY.GDP.PCAP.KD.ZG": "2026-11-11"
+ },
+ "phu_song": {
+  "NY.GDP.MKTP.KD.ZG": {
+   "ten": "Tăng trưởng GDP thực",
+   "nguon": "Tài khoản quốc gia qua WB",
+   "so_nuoc": 214,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 41,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "NE.GDI.TOTL.ZS": {
+   "ten": "Tổng đầu tư / GDP",
+   "nguon": "Tài khoản quốc gia qua WB",
+   "so_nuoc": 185,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 31,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "FD.AST.PRVT.GD.ZS": {
+   "ten": "Tín dụng tư nhân / GDP",
+   "nguon": "IMF IFS qua WB",
+   "so_nuoc": 186,
+   "vn_nam_moi_nhat": 2022,
+   "vn_so_nam": 30,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "FM.LBL.BMNY.ZG": {
+   "ten": "Tăng cung tiền M2",
+   "nguon": "IMF IFS qua WB",
+   "so_nuoc": 166,
+   "vn_nam_moi_nhat": 2022,
+   "vn_so_nam": 28,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "FR.INR.RINR": {
+   "ten": "Lãi suất thực",
+   "nguon": "IMF IFS qua WB",
+   "so_nuoc": 148,
+   "vn_nam_moi_nhat": 2023,
+   "vn_so_nam": 29,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "FP.CPI.TOTL.ZG": {
+   "ten": "Lạm phát CPI",
+   "nguon": "IMF IFS qua WB",
+   "so_nuoc": 193,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 30,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "FI.RES.TOTL.MO": {
+   "ten": "Dự trữ (tháng nhập khẩu)",
+   "nguon": "IMF IFS qua WB",
+   "so_nuoc": 178,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 30,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "BN.CAB.XOKA.GD.ZS": {
+   "ten": "Cán cân vãng lai / GDP",
+   "nguon": "IMF BOP qua WB",
+   "so_nuoc": 200,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 30,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "DT.DOD.DSTC.IR.ZS": {
+   "ten": "Nợ ngắn hạn / dự trữ",
+   "nguon": "WB International Debt Statistics",
+   "so_nuoc": 112,
+   "vn_nam_moi_nhat": 2024,
+   "vn_so_nam": 30,
+   "nam_moi_nhat_pho_bien": 2024
+  },
+  "DT.DOD.DECT.GN.ZS": {
+   "ten": "Nợ nước ngoài / GNI",
+   "nguon": "WB International Debt Statistics",
+   "so_nuoc": 122,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 37,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "FB.AST.NPER.ZS": {
+   "ten": "Nợ xấu ngân hàng",
+   "nguon": "IMF Financial Soundness Indicators qua WB",
+   "so_nuoc": 154,
+   "vn_nam_moi_nhat": 2024,
+   "vn_so_nam": 17,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "NY.GNS.ICTR.ZS": {
+   "ten": "Tiết kiệm / GDP",
+   "nguon": "Tài khoản quốc gia qua WB",
+   "so_nuoc": 180,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 30,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "NE.EXP.GNFS.KD.ZG": {
+   "ten": "Tăng xuất khẩu thực",
+   "nguon": "Tài khoản quốc gia qua WB",
+   "so_nuoc": 178,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 36,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "NV.IND.TOTL.KD.ZG": {
+   "ten": "Tăng công nghiệp thực",
+   "nguon": "Tài khoản quốc gia qua WB",
+   "so_nuoc": 199,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 40,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "EG.USE.ELEC.KH.PC": {
+   "ten": "Điện / người",
+   "nguon": "IEA qua WB",
+   "so_nuoc": 150,
+   "vn_nam_moi_nhat": 2024,
+   "vn_so_nam": 35,
+   "nam_moi_nhat_pho_bien": 2024
+  },
+  "NY.GDP.PCAP.KD.ZG": {
+   "ten": "Tăng GDP/người thực",
+   "nguon": "Tài khoản quốc gia qua WB",
+   "so_nuoc": 214,
+   "vn_nam_moi_nhat": 2025,
+   "vn_so_nam": 41,
+   "nam_moi_nhat_pho_bien": 2025
+  }
+ },
+ "chi_so": {
+  "toc_do_qua_khu": {
+   "mo_ta": "Mốc cơ sở: tăng trưởng 3 năm qua",
+   "chieu": 1,
+   "ma_wb": "NY.GDP.MKTP.KD.ZG"
+  },
+  "tin_dung_3n": {
+   "mo_ta": "Tín dụng tư nhân/GDP tăng trong 3 năm (điểm %)",
+   "chieu": 1,
+   "ma_wb": "FD.AST.PRVT.GD.ZS"
+  },
+  "icor_5n": {
+   "mo_ta": "ICOR xấp xỉ 5 năm",
+   "chieu": 1,
+   "ma_wb": "NE.GDI.TOTL.ZS"
+  },
+  "m2_3n": {
+   "mo_ta": "Tăng M2 bình quân 3 năm (%)",
+   "chieu": 1,
+   "ma_wb": "FM.LBL.BMNY.ZG"
+  },
+  "lai_thuc": {
+   "mo_ta": "Lãi suất thực (%)",
+   "chieu": -1,
+   "ma_wb": "FR.INR.RINR"
+  },
+  "lam_phat": {
+   "mo_ta": "Lạm phát (%)",
+   "chieu": 1,
+   "ma_wb": "FP.CPI.TOTL.ZG"
+  },
+  "du_tru": {
+   "mo_ta": "Dự trữ (tháng nhập khẩu)",
+   "chieu": -1,
+   "ma_wb": "FI.RES.TOTL.MO"
+  },
+  "vang_lai_3n": {
+   "mo_ta": "Cán cân vãng lai/GDP bình quân 3 năm (%)",
+   "chieu": -1,
+   "ma_wb": "BN.CAB.XOKA.GD.ZS"
+  },
+  "no_ngan_han_du_tru": {
+   "mo_ta": "Nợ nước ngoài ngắn hạn / dự trữ (%)",
+   "chieu": 1,
+   "ma_wb": "DT.DOD.DSTC.IR.ZS"
+  },
+  "no_nuoc_ngoai": {
+   "mo_ta": "Nợ nước ngoài / GNI (%)",
+   "chieu": 1,
+   "ma_wb": "DT.DOD.DECT.GN.ZS"
+  },
+  "no_xau": {
+   "mo_ta": "Nợ xấu ngân hàng (% dư nợ)",
+   "chieu": 1,
+   "ma_wb": "FB.AST.NPER.ZS"
+  },
+  "tiet_kiem_tru_dau_tu": {
+   "mo_ta": "Tiết kiệm − đầu tư (% GDP, bình quân 3 năm)",
+   "chieu": -1,
+   "ma_wb": "NY.GNS.ICTR.ZS"
+  }
+ },
+ "toan_mau": {
+  "toc_do_qua_khu": {
+   "auc": 0.733,
+   "ci90": [
+    0.715,
+    0.751
+   ],
+   "n": 4655,
+   "so_nuoc": 214,
+   "ty_le_su_kien": 0.23
+  },
+  "tin_dung_3n": {
+   "auc": 0.582,
+   "ci90": [
+    0.559,
+    0.606
+   ],
+   "n": 3756,
+   "so_nuoc": 184,
+   "ty_le_su_kien": 0.231
+  },
+  "icor_5n": {
+   "auc": 0.351,
+   "ci90": [
+    0.327,
+    0.373
+   ],
+   "n": 3252,
+   "so_nuoc": 177,
+   "ty_le_su_kien": 0.235
+  },
+  "m2_3n": {
+   "auc": 0.591,
+   "ci90": [
+    0.565,
+    0.615
+   ],
+   "n": 3497,
+   "so_nuoc": 164,
+   "ty_le_su_kien": 0.234
+  },
+  "lai_thuc": {
+   "auc": 0.496,
+   "ci90": [
+    0.472,
+    0.522
+   ],
+   "n": 2836,
+   "so_nuoc": 147,
+   "ty_le_su_kien": 0.227
+  },
+  "lam_phat": {
+   "auc": 0.573,
+   "ci90": [
+    0.551,
+    0.597
+   ],
+   "n": 4013,
+   "so_nuoc": 191,
+   "ty_le_su_kien": 0.225
+  },
+  "du_tru": {
+   "auc": 0.515,
+   "ci90": [
+    0.495,
+    0.543
+   ],
+   "n": 3533,
+   "so_nuoc": 173,
+   "ty_le_su_kien": 0.222
+  },
+  "vang_lai_3n": {
+   "auc": 0.524,
+   "ci90": [
+    0.496,
+    0.55
+   ],
+   "n": 3709,
+   "so_nuoc": 192,
+   "ty_le_su_kien": 0.22
+  },
+  "no_ngan_han_du_tru": {
+   "auc": 0.509,
+   "ci90": [
+    0.478,
+    0.543
+   ],
+   "n": 2353,
+   "so_nuoc": 111,
+   "ty_le_su_kien": 0.224
+  },
+  "no_nuoc_ngoai": {
+   "auc": 0.472,
+   "ci90": [
+    0.444,
+    0.5
+   ],
+   "n": 2625,
+   "so_nuoc": 121,
+   "ty_le_su_kien": 0.22
+  },
+  "no_xau": {
+   "auc": 0.472,
+   "ci90": [
+    0.429,
+    0.514
+   ],
+   "n": 1266,
+   "so_nuoc": 145,
+   "ty_le_su_kien": 0.203
+  },
+  "tiet_kiem_tru_dau_tu": {
+   "auc": 0.527,
+   "ci90": [
+    0.488,
+    0.558
+   ],
+   "n": 3129,
+   "so_nuoc": 170,
+   "ty_le_su_kien": 0.214
+  }
+ },
+ "nuoc_tang_nhanh": {
+  "toc_do_qua_khu": {
+   "auc": 0.663,
+   "ci90": [
+    0.633,
+    0.691
+   ],
+   "n": 1465,
+   "so_nuoc": 175,
+   "ty_le_su_kien": 0.419
+  },
+  "tin_dung_3n": {
+   "auc": 0.528,
+   "ci90": [
+    0.491,
+    0.57
+   ],
+   "n": 1218,
+   "so_nuoc": 151,
+   "ty_le_su_kien": 0.414
+  },
+  "icor_5n": {
+   "auc": 0.433,
+   "ci90": [
+    0.392,
+    0.477
+   ],
+   "n": 1116,
+   "so_nuoc": 142,
+   "ty_le_su_kien": 0.404
+  },
+  "m2_3n": {
+   "auc": 0.503,
+   "ci90": [
+    0.463,
+    0.542
+   ],
+   "n": 1190,
+   "so_nuoc": 144,
+   "ty_le_su_kien": 0.412
+  },
+  "lai_thuc": {
+   "auc": 0.494,
+   "ci90": [
+    0.446,
+    0.533
+   ],
+   "n": 971,
+   "so_nuoc": 121,
+   "ty_le_su_kien": 0.396
+  },
+  "lam_phat": {
+   "auc": 0.52,
+   "ci90": [
+    0.486,
+    0.552
+   ],
+   "n": 1285,
+   "so_nuoc": 155,
+   "ty_le_su_kien": 0.405
+  },
+  "du_tru": {
+   "auc": 0.519,
+   "ci90": [
+    0.479,
+    0.559
+   ],
+   "n": 1113,
+   "so_nuoc": 141,
+   "ty_le_su_kien": 0.411
+  },
+  "vang_lai_3n": {
+   "auc": 0.491,
+   "ci90": [
+    0.441,
+    0.538
+   ],
+   "n": 1157,
+   "so_nuoc": 150,
+   "ty_le_su_kien": 0.404
+  },
+  "no_ngan_han_du_tru": {
+   "auc": 0.535,
+   "ci90": [
+    0.493,
+    0.576
+   ],
+   "n": 885,
+   "so_nuoc": 102,
+   "ty_le_su_kien": 0.379
+  },
+  "no_nuoc_ngoai": {
+   "auc": 0.491,
+   "ci90": [
+    0.44,
+    0.534
+   ],
+   "n": 1006,
+   "so_nuoc": 113,
+   "ty_le_su_kien": 0.364
+  },
+  "no_xau": {
+   "auc": 0.509,
+   "ci90": [
+    0.44,
+    0.579
+   ],
+   "n": 372,
+   "so_nuoc": 86,
+   "ty_le_su_kien": 0.395
+  },
+  "tiet_kiem_tru_dau_tu": {
+   "auc": 0.489,
+   "ci90": [
+    0.448,
+    0.531
+   ],
+   "n": 950,
+   "so_nuoc": 131,
+   "ty_le_su_kien": 0.4
+  }
+ },
+ "ngoai_mau": {
+  "giai_doan_hoc": "t = 1995–2007",
+  "giai_doan_kiem": "t = 2010–2017 (sự kiện đến 2019; sau đó vướng COVID)",
+  "auc_moc_co_so_giai_doan_hoc": 0.731,
+  "chi_so_duoc_chon": [
+   "tin_dung_3n"
+  ],
+  "kiem_tat_ca": {
+   "auc": 0.557,
+   "ci90": [
+    0.515,
+    0.591
+   ],
+   "auc_moc_co_so": 0.748,
+   "n": 1390,
+   "so_nuoc": 181,
+   "ty_le_theo_ngu_phan_vi": {
+    "1": 0.133,
+    "2": 0.192,
+    "3": 0.196,
+    "4": 0.202,
+    "5": 0.232
+   }
+  },
+  "kiem_nuoc_tang_nhanh": {
+   "auc": 0.427,
+   "ci90": [
+    0.368,
+    0.498
+   ],
+   "auc_moc_co_so": 0.698,
+   "n": 365,
+   "so_nuoc": 94,
+   "ty_le_theo_ngu_phan_vi": {
+    "1": 0.471,
+    "2": 0.522,
+    "3": 0.36,
+    "4": 0.362,
+    "5": 0.284
+   }
+  },
+  "viet_nam": {
+   "tin_dung_3n": {
+    "nam": 2022,
+    "gia_tri": 16.93,
+    "phan_vi_rui_ro": 0.933
+   },
+   "toc_do_qua_khu": {
+    "nam": 2025,
+    "gia_tri": 6.68,
+    "phan_vi_rui_ro": 0.818
+   }
+  },
+  "viet_nam_tong_hop": {
+   "nam": 2022,
+   "diem_rui_ro": 0.933
+  }
+ },
+ "do_that": {
+  "dien_nguoi": {
+   "tuong_quan_voi_gdp": 0.314,
+   "n": 4632,
+   "nam_moi_nhat_vn": 2024,
+   "nam_moi_nhat_pho_bien": 2024
+  },
+  "xuat_khau": {
+   "tuong_quan_voi_gdp": 0.463,
+   "n": 4835,
+   "nam_moi_nhat_vn": 2025,
+   "nam_moi_nhat_pho_bien": 2025
+  },
+  "cong_nghiep": {
+   "tuong_quan_voi_gdp": 0.677,
+   "n": 5626,
+   "nam_moi_nhat_vn": 2025,
+   "nam_moi_nhat_pho_bien": 2025
+  }
+ }
+}
