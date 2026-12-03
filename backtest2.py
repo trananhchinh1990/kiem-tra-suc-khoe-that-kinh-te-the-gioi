@@ -271,8 +271,9 @@ def pct_rank(sorted_ref, v):
     return bisect.bisect_left(sorted_ref, v) / len(sorted_ref) if sorted_ref else None
 
 
-def out_of_sample(P, cs):
-    train = collect(P, cs, 1995, 2007)
+def out_of_sample(P, cs, outf=None, tr=(1995, 2007), te=(2010, 2017), label=None):
+    outf = outf or outcome
+    train = collect(P, cs, tr[0], tr[1], outf=outf)
     ev = evaluate(train)
     base = ev["toc_do_qua_khu"]["auc"] or 0.5
     chosen = [k for k, v in ev.items() if k != "toc_do_qua_khu" and v["auc_phan_tang"] and v["auc_phan_tang"] >= 0.53
@@ -292,7 +293,7 @@ def out_of_sample(P, cs):
         pr, pb = [], []
         for c in cs:
             for t in range(t0, t1 + 1):
-                o = outcome(P, c, t)
+                o = outf(P, c, t)
                 if o is None or (fast and o[1] < 5):
                     continue
                 v = comp(c, t)
@@ -325,9 +326,9 @@ def out_of_sample(P, cs):
         if v is not None:
             vc = {"nam": t, "diem_rui_ro": round(v, 3)}
             break
-    return {"giai_doan_hoc": "t = 1995–2007", "giai_doan_kiem": "t = 2010–2017 (sự kiện đến 2019; sau đó vướng COVID)",
-            "auc_moc_co_so_giai_doan_hoc": base, "tieu_chi_chon": "AUC phân tầng giai đoạn học ≥ 0,53, cận dưới khoảng tin cậy 90% > 0,5, ≥ 40 nước", "chi_so_duoc_chon": chosen, "kiem_tat_ca": test(2010, 2017),
-            "kiem_nuoc_tang_nhanh": test(2010, 2017, True), "viet_nam": vn, "viet_nam_tong_hop": vc}
+    return {"giai_doan_hoc": f"t = {tr[0]}–{tr[1]}", "giai_doan_kiem": label or f"t = {te[0]}–{te[1]}",
+            "auc_moc_co_so_giai_doan_hoc": base, "tieu_chi_chon": "AUC phân tầng giai đoạn học ≥ 0,53, cận dưới khoảng tin cậy 90% > 0,5, ≥ 40 nước", "chi_so_duoc_chon": chosen, "kiem_tat_ca": test(*te),
+            "kiem_nuoc_tang_nhanh": test(te[0], te[1], True), "viet_nam": vn, "viet_nam_tong_hop": vc}
 
 
 def realness(P, cs):
@@ -404,7 +405,8 @@ if __name__ == "__main__":
            "chi_so": {k: {"mo_ta": v[2], "chieu": v[1], "ma_wb": v[3]} for k, v in SIG.items()},
            "toan_mau": evaluate(collect(P, cs, 1995, Y1)),
            "nuoc_tang_nhanh": evaluate(collect(P, cs, 1995, Y1, fast=True)),
-           "ngoai_mau": out_of_sample(P, cs), "vn_phan_vi": vn_percentiles(P, cs), "phan_phoi": quantiles(P, cs),
+           "ngoai_mau": out_of_sample(P, cs, label="t = 2010–2017 (sự kiện đến 2019; sau đó vướng COVID)"),
+           "ngoai_mau_khung_hoang": out_of_sample(P, cs, outcome_bc, (1990, 2003), (2004, 2014), "t = 2004–2014 (gồm làn sóng khủng hoảng 2007–2009)"), "vn_phan_vi": vn_percentiles(P, cs), "phan_phoi": quantiles(P, cs),
            "theo_su_kien": {k: {"mo_ta": m, "toan_mau": evaluate(collect(P, cs, 1995, Y1, outf=f)),
                                 "nuoc_tang_nhanh": evaluate(collect(P, cs, 1995, Y1, fast=True, outf=f))} for k, (f, m) in EVENTS.items()}, "do_that": realness(P, cs)}
     json.dump(res, open("data/backtest2.json", "w"), ensure_ascii=False, indent=1)
