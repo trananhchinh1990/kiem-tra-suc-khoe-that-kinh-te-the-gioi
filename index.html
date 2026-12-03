@@ -22,7 +22,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 .tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px #0003;display:none;z-index:9}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
 .kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{font-size:22px;display:block}.kpi span{font-size:12px;color:var(--ink2)}
-.rngbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.rngbox input{width:74px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}.bar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
+.rngbox,.ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.rngbox input,.ctl input[type=number]{width:74px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:13px}.bar{height:8px;border-radius:4px;background:var(--acc);min-width:2px}
 .warn{border-left:3px solid var(--bad);padding:4px 10px;margin:6px 0;font-size:13px;color:var(--ink2)}
 footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:12px}
 </style>
@@ -30,7 +30,7 @@ footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-si
 <body>
 <header><h1>Sức mạnh kinh tế thực</h1>
 <div class="sub" id="upd">Đang tải dữ liệu…</div></header>
-<nav><button id="t1" class="on">Thế giới</button><button id="t2">Việt Nam</button></nav>
+<nav><button id="t1" class="on">Thế giới</button><button id="t2">Việt Nam</button><button id="t3">Kịch bản &amp; cảnh báo</button></nav>
 <main>
 <section id="world">
  <div class="card"><h2 id="wtitle"></h2><div class="note" id="wnote"></div>
@@ -56,6 +56,17 @@ footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-si
   <div id="warns"></div><div class="note" id="vnsrc"></div></div>
 </section>
 </main>
+<section id="scen" style="display:none;max-width:1100px;margin:auto;padding:16px 20px 0">
+ <div class="card" style="border-left:4px solid var(--bad)"><b>Đây không phải dữ liệu.</b> Mục này gồm (1) phép tính kịch bản có điều kiện và (2) tần suất lịch sử tính trên số liệu thật của nhiều nước. Không có con số nào ở đây là dự báo điểm cho Việt Nam.</div>
+ <div class="card"><h2>1. Cần đầu tư bao nhiêu để đạt tăng trưởng mục tiêu?</h2>
+  <div class="note">Đồng nhất thức: tăng trưởng ≈ đầu tư/GDP ÷ ICOR, nên đầu tư/GDP cần có = tăng trưởng × ICOR. Chọn mục tiêu và ICOR giả định.</div>
+  <div class="ctl">Tăng trưởng mục tiêu <input type="range" id="sg" min="3" max="12" step="0.5" value="8" style="width:160px"> <b id="sgv"></b>
+   &nbsp;ICOR <input type="range" id="si" min="3" max="9" step="0.05" value="5.15" style="width:160px"> <b id="siv"></b></div>
+  <div class="ctl"><button class="chip" data-i="4.5">4,5 (mốc tốt)</button><button class="chip" data-i="5.15">5,15 (năm 2025)</button><button class="chip" data-i="6.43">6,43 (kỳ 2021–25)</button><button class="chip" data-i="6.77">6,77 (mốc xấu)</button></div>
+  <div class="kpi" id="skpi"></div><div id="smat"></div></div>
+ <div class="card"><h2>2. Cảnh báo sớm: tần suất lịch sử trên nhiều nước</h2>
+  <div class="note" id="bdef"></div><div class="chips" id="bgrp"></div><div id="bres"></div><div class="note" id="bvn"></div></div>
+</section>
 <footer>Dữ liệu: World Bank Open Data và số chính thức Việt Nam (xem ghi chú nguồn). Chỉ để tham khảo, không phải khuyến nghị đầu tư.</footer>
 <div class="tip" id="tip"></div>
 <script>
@@ -158,8 +169,29 @@ function renderVN(){
   $("#warns").innerHTML=VN.luu_y.map(t=>`<div class="warn">${t}</div>`).join("");$("#vnsrc").textContent="Nguồn: "+VN.nguon+" Cập nhật: "+VN.cap_nhat}}
 
 document.addEventListener("change",e=>{if(!e.target.matches(".yf,.yt")||!W)return;const box=e.target.closest(".rngbox");let a=+box.querySelector(".yf").value,b=+box.querySelector(".yt").value;if(a>b)[a,b]=[b,a];R={m:"custom",from:a,to:b};refresh()});
-function tab(n){$("#world").style.display=n==1?"":"none";$("#vn").style.display=n==2?"":"none";$("#t1").classList.toggle("on",n==1);$("#t2").classList.toggle("on",n==2);if(n==2&&W)renderVN()}
-$("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
+let BT=null,BG="tang_nhanh";
+function renderScen(){
+ const g=+$("#sg").value,i=+$("#si").value;$("#sgv").textContent=g.toLocaleString("vi-VN")+"%";$("#siv").textContent=i.toLocaleString("vi-VN");
+ const sv=series("NE.GDI.TOTL.ZS","VNM").slice(-1)[0]||[];
+ $("#skpi").innerHTML=`<div><b>${f(g*i,"% GDP")}</b><span>Đầu tư cần có để tăng ${f(g,"%")} nếu ICOR = ${f(i,"",2)}</span></div><div><b>${f(sv[1],"% GDP")}</b><span>Đầu tư/GDP thực tế của Việt Nam (World Bank, ${sv[0]??"Chưa có"})</span></div><div><b>${sv[1]!=null?f(g*i-sv[1]," điểm %"):"Chưa có"}</b><span>Chênh lệch cần lấp (dương = thiếu vốn)</span></div>`;
+ const gs=[6,7,8,9,10],is=[4.5,5.15,6.43,6.77];
+ $("#smat").innerHTML="<table><tr><th>Đầu tư/GDP cần có</th>"+gs.map(x=>`<th>Tăng ${x}%</th>`).join("")+"</tr>"+is.map(x=>`<tr><td>ICOR ${x.toLocaleString("vi-VN")}</td>`+gs.map(y=>`<td>${f(x*y,"%")}</td>`).join("")+"</tr>").join("")+"</table>";
+ if(BT)renderBT()}
+function renderBT(){
+ const G=BT.nhom[BG],vn=BT.viet_nam||{};
+ $("#bdef").textContent=BT.dinh_nghia+" Mẫu: "+BT.nguon+". Các cửa sổ chồng lấn và cú sốc toàn cầu (như 2008) làm số mẫu hiệu dụng nhỏ hơn số hiển thị.";
+ $("#bgrp").innerHTML=[["tang_nhanh","Nước đang tăng trưởng nhanh (≥5%/năm)"],["tat_ca","Tất cả các nước"]].map(([k,t])=>`<button class="chip ${BG==k?"on":""}" data-b="${k}">${t}</button>`).join("");
+ const tb=(rows,cur,title)=>`<h2 style="margin-top:14px">${title}</h2><table><tr><th>Mức tín hiệu</th><th>Số quan sát (số nước)</th><th>Tỷ lệ tăng trưởng chậm lại ≥2 điểm %</th><th></th><th>Thay đổi trung vị</th></tr>`+rows.map(r=>{const hit=cur!=null&&r.nhan==cur;return `<tr style="${hit?"outline:2px solid var(--acc)":""}"><td>${r.nhan}${hit?" ◀ Việt Nam hiện nay":""}</td><td>${r.n} (${r.so_nuoc})</td><td>${r.ty_le_cham==null?"Chưa đủ mẫu (<30)":f(r.ty_le_cham*100,"%")}</td><td style="width:20%">${r.ty_le_cham==null?"":`<div class="bar" style="width:${r.ty_le_cham*100}%;background:var(--bad)"></div>`}</td><td>${r.trung_vi_thay_doi==null?"–":f(r.trung_vi_thay_doi," điểm %")}</td></tr>`}).join("")+"</table>";
+ const pick=(rows,v)=>v==null?null:(rows.find((r,ix)=>ix==rows.length-1||v<[0,5,15,1e9][ix]) ||{}).nhan;
+ const pc=vn.credit?(G.credit.find((r,ix)=>vn.credit.gia_tri<[0,5,15,1e9][ix])||{}).nhan:null;
+ const pi=vn.icor?(G.icor.find((r,ix)=>vn.icor.gia_tri<[4.5,6.77,1e9][ix])||{}).nhan:null;
+ $("#bres").innerHTML=`<div class="note">Tỷ lệ chung của nhóm này: ${G.co_so.ty_le_cham==null?"Chưa có":f(G.co_so.ty_le_cham*100,"%")} (${G.co_so.n} quan sát).</div>`+tb(G.credit,pc,"Tín dụng tư nhân/GDP: mức tăng sau 3 năm")+tb(G.icor,pi,"ICOR xấp xỉ 5 năm (đầu tư/GDP ÷ tăng trưởng)");
+ $("#bvn").textContent=`Tín hiệu hiện nay của Việt Nam theo số World Bank: tín dụng/GDP ${vn.credit?`+${f(vn.credit.gia_tri,"",1)} điểm % trong 3 năm đến ${vn.credit.nam}`:"Chưa tìm thấy"}; ICOR xấp xỉ ${vn.icor?f(vn.icor.gia_tri,"",2)+" (năm "+vn.icor.nam+")":"Chưa tìm thấy"}. Đây là tần suất lịch sử của nhóm nước có tín hiệu tương tự, không phải xác suất riêng cho Việt Nam.`}
+document.addEventListener("input",e=>{if(e.target.id=="sg"||e.target.id=="si")renderScen()});
+document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.i){$("#si").value=b.dataset.i;renderScen()}if(b.dataset.b){BG=b.dataset.b;renderBT()}});
+fetch("data/backtest.json").then(r=>r.ok?r.json():null).then(j=>{BT=j;if(!j)$("#bres").innerHTML='<div class="note">Chưa có data/backtest.json. Vào Actions, chạy workflow "Cap nhat du lieu" để tạo.</div>'}).catch(()=>{});
+function tab(n){$("#world").style.display=n==1?"":"none";$("#vn").style.display=n==2?"":"none";$("#scen").style.display=n==3?"":"none";$("#t3").classList.toggle("on",n==3);if(n==3&&W)renderScen();$("#t1").classList.toggle("on",n==1);$("#t2").classList.toggle("on",n==2);if(n==2&&W)renderVN()}
+$("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);$("#t3").onclick=()=>tab(3);
 (async()=>{try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN");renderRange();renderWorld()}
  catch(e){$("#upd").textContent="Không tải được dữ liệu World Bank. Hãy thử tải lại trang."}
  try{VN=await (await fetch("data/vietnam.json")).json()}catch(e){}
