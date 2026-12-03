@@ -1,5 +1,5 @@
 {
- "tao_luc": "2026-12-03T20:11:47Z",
+ "tao_luc": "2026-12-03T20:13:11Z",
  "su_kien": "Chậm lại = tăng trưởng GDP thực bình quân t+1,t+2 thấp hơn bình quân t−2..t từ 2 điểm % trở lên; bỏ mọi cửa sổ chạm 2020–2021.",
  "wb_cap_nhat": {
   "NY.GDP.MKTP.KD.ZG": "2026-11-11",
@@ -647,6 +647,80 @@
   "viet_nam_tong_hop": {
    "nam": 2025,
    "diem_rui_ro": 0.706
+  }
+ },
+ "vn_phan_vi": {
+  "toc_do_qua_khu": {
+   "nam": 2025,
+   "gia_tri": 6.68,
+   "phan_vi_rui_ro": 0.841,
+   "tre": 0
+  },
+  "tin_dung_3n": {
+   "nam": 2022,
+   "gia_tri": 16.93,
+   "phan_vi_rui_ro": 0.938,
+   "tre": 3
+  },
+  "icor_5n": {
+   "nam": 2025,
+   "gia_tri": 5.08,
+   "phan_vi_rui_ro": 0.4,
+   "tre": 0
+  },
+  "m2_3n": {
+   "nam": 2022,
+   "gia_tri": 9.66,
+   "phan_vi_rui_ro": 0.341,
+   "tre": 3
+  },
+  "lai_thuc": {
+   "nam": 2023,
+   "gia_tri": 7.01,
+   "phan_vi_rui_ro": 0.438,
+   "tre": 2
+  },
+  "lam_phat": {
+   "nam": 2025,
+   "gia_tri": 3.31,
+   "phan_vi_rui_ro": 0.451,
+   "tre": 0
+  },
+  "du_tru": {
+   "nam": 2025,
+   "gia_tri": 2.08,
+   "phan_vi_rui_ro": 0.747,
+   "tre": 0
+  },
+  "vang_lai_3n": {
+   "nam": 2025,
+   "gia_tri": 6.24,
+   "phan_vi_rui_ro": 0.108,
+   "tre": 0
+  },
+  "no_ngan_han_du_tru": {
+   "nam": 2024,
+   "gia_tri": 44.64,
+   "phan_vi_rui_ro": 0.617,
+   "tre": 1
+  },
+  "no_nuoc_ngoai": {
+   "nam": 2025,
+   "gia_tri": 26.34,
+   "phan_vi_rui_ro": 0.245,
+   "tre": 0
+  },
+  "no_xau": {
+   "nam": 2024,
+   "gia_tri": 4.85,
+   "phan_vi_rui_ro": 0.553,
+   "tre": 1
+  },
+  "tiet_kiem_tru_dau_tu": {
+   "nam": 2025,
+   "gia_tri": 5.56,
+   "phan_vi_rui_ro": 0.169,
+   "tre": 0
   }
  },
  "do_that": {
