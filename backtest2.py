@@ -329,6 +329,21 @@ def coverage(P):
     return out
 
 
+def vn_percentiles(P, cs):
+    """Phan vi rui ro hien tai cua Viet Nam so voi phan phoi lich su moi nuoc 1995-nay (chieu da quy ve: cao = rui ro hon)."""
+    allr = collect(P, cs, 1995, Y1)
+    out = {}
+    for k, (fn, d, _, ind) in SIG.items():
+        ref = sorted(r[0] for r in allr[k])
+        for t in range(Y1, 1995, -1):
+            v = fn(P, "VNM", t)
+            if v is not None and math.isfinite(v):
+                out[k] = {"nam": t, "gia_tri": round(v, 2), "phan_vi_rui_ro": round(pct_rank(ref, d * v), 3),
+                          "tre": Y1 - 1 - t}
+                break
+    return out
+
+
 if __name__ == "__main__":
     P, cs, upd = fetch()
     res = {"tao_luc": datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z",
@@ -337,6 +352,6 @@ if __name__ == "__main__":
            "chi_so": {k: {"mo_ta": v[2], "chieu": v[1], "ma_wb": v[3]} for k, v in SIG.items()},
            "toan_mau": evaluate(collect(P, cs, 1995, Y1)),
            "nuoc_tang_nhanh": evaluate(collect(P, cs, 1995, Y1, fast=True)),
-           "ngoai_mau": out_of_sample(P, cs), "do_that": realness(P, cs)}
+           "ngoai_mau": out_of_sample(P, cs), "vn_phan_vi": vn_percentiles(P, cs), "do_that": realness(P, cs)}
     json.dump(res, open("data/backtest2.json", "w"), ensure_ascii=False, indent=1)
     print(json.dumps(res["ngoai_mau"], ensure_ascii=False, indent=1))
