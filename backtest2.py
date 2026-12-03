@@ -146,6 +146,39 @@ def auc(pairs):
     return (rp - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg))
 
 
+def strat_auc(rows):
+    """rows: (score, label, country, past_growth). AUC trong tung nhom ngu phan vi tang truong qua khu, gop co trong so."""
+    if len(rows) < 100:
+        return None
+    ps = sorted(r[3] for r in rows); cut = [ps[int(len(ps) * q / 5)] for q in range(1, 5)]
+    import bisect
+    grp = {}
+    for r in rows:
+        grp.setdefault(bisect.bisect_right(cut, r[3]), []).append((r[0], r[1]))
+    num = den = 0.0
+    for g_ in grp.values():
+        npos = sum(y for _, y in g_); nneg = len(g_) - npos
+        a = auc(g_)
+        if a is not None:
+            num += a * npos * nneg; den += npos * nneg
+    return num / den if den else None
+
+
+def boot_fn(rows, fn, B=200):
+    by = {}
+    for r in rows:
+        by.setdefault(r[2], []).append(r)
+    cs = list(by); vals = []
+    for _ in range(B):
+        a = fn([r for c in (random.choice(cs) for _ in cs) for r in by[c]])
+        if a is not None:
+            vals.append(a)
+    vals.sort()
+    if len(vals) < 50:
+        return None, None
+    return vals[int(.05 * len(vals))], vals[int(.95 * len(vals)) - 1]
+
+
 def boot(rows, B=300):
     """rows: (score, label, country). Cum bootstrap theo nuoc -> khoang 5%-95%."""
     by = {}
@@ -174,16 +207,19 @@ def collect(P, cs, t0, t1, fast=False):
             for k, (fn, d, _, _) in SIG.items():
                 v = fn(P, c, t)
                 if v is not None and math.isfinite(v):
-                    out[k].append((d * v, o[0], c, t))
+                    out[k].append((d * v, o[0], c, t, o[1]))
     return out
 
 
 def evaluate(rows):
     res = {}
     for k, rr in rows.items():
-        a = auc([(s, y) for s, y, _, _ in rr])
-        lo, hi = boot([(s, y, c) for s, y, c, _ in rr]) if a is not None else (None, None)
+        a = auc([(s, y) for s, y, _, _, _ in rr])
+        lo, hi = boot([(s, y, c) for s, y, c, _, _ in rr]) if a is not None else (None, None)
+        sa = strat_auc([(s, y, c, pg) for s, y, c, _, pg in rr]) if k != "toc_do_qua_khu" else None
+        slo, shi = boot_fn([(s, y, c, pg) for s, y, c, _, pg in rr], strat_auc) if sa is not None else (None, None)
         res[k] = {"auc": None if a is None else round(a, 3), "ci90": [None if lo is None else round(lo, 3), None if hi is None else round(hi, 3)],
+                  "auc_phan_tang": None if sa is None else round(sa, 3), "ci90_phan_tang": [None if slo is None else round(slo, 3), None if shi is None else round(shi, 3)],
                   "n": len(rr), "so_nuoc": len({r[2] for r in rr}), "ty_le_su_kien": round(sum(r[1] for r in rr) / len(rr), 3) if rr else None}
     return res
 
@@ -197,9 +233,9 @@ def out_of_sample(P, cs):
     train = collect(P, cs, 1995, 2007)
     ev = evaluate(train)
     base = ev["toc_do_qua_khu"]["auc"] or 0.5
-    chosen = [k for k, v in ev.items() if k != "toc_do_qua_khu" and v["auc"] and v["auc"] >= 0.55
-              and v["ci90"][0] and v["ci90"][0] > 0.5 and v["so_nuoc"] >= 40]
-    ref = {k: sorted(s for s, _, _, _ in train[k]) for k in chosen}
+    chosen = [k for k, v in ev.items() if k != "toc_do_qua_khu" and v["auc_phan_tang"] and v["auc_phan_tang"] >= 0.53
+              and v["ci90_phan_tang"][0] and v["ci90_phan_tang"][0] > 0.5 and v["so_nuoc"] >= 40]
+    ref = {k: sorted(r[0] for r in train[k]) for k in chosen}
 
     def comp(c, t):
         sc = []
@@ -220,14 +256,15 @@ def out_of_sample(P, cs):
                 v = comp(c, t)
                 b = s_pastg(P, c, t)
                 if v is not None and b is not None:
-                    pr.append((v, o[0], c)); pb.append((b, o[0], c))
-        a, ab = auc([(s, y) for s, y, _ in pr]), auc([(s, y) for s, y, _ in pb])
-        lo, hi = boot(pr) if a is not None else (None, None)
+                    pr.append((v, o[0], c, o[1])); pb.append((b, o[0], c))
+        a, ab = auc([(r[0], r[1]) for r in pr]), auc([(s, y) for s, y, _ in pb])
+        sa = strat_auc(pr); slo, shi = boot_fn(pr, strat_auc) if sa is not None else (None, None)
+        lo, hi = boot([(r[0], r[1], r[2]) for r in pr]) if a is not None else (None, None)
         # tinh rieng: ty le cham lai theo nhom diem
         qs = {}
-        for s, y, _ in pr:
+        for s, y, _, _ in pr:
             q = min(4, int(s * 5)); qs.setdefault(q, []).append(y)
-        return {"auc": a and round(a, 3), "ci90": [lo and round(lo, 3), hi and round(hi, 3)], "auc_moc_co_so": ab and round(ab, 3),
+        return {"auc": a and round(a, 3), "ci90": [lo and round(lo, 3), hi and round(hi, 3)], "auc_moc_co_so": ab and round(ab, 3), "auc_phan_tang": sa and round(sa, 3), "ci90_phan_tang": [slo and round(slo, 3), shi and round(shi, 3)],
                 "n": len(pr), "so_nuoc": len({r[2] for r in pr}),
                 "ty_le_theo_ngu_phan_vi": {str(q + 1): round(sum(v) / len(v), 3) for q, v in sorted(qs.items()) if len(v) >= 20}}
 
@@ -238,7 +275,7 @@ def out_of_sample(P, cs):
         for t in range(Y1, 1995, -1):
             v = fn(P, "VNM", t)
             if v is not None:
-                vn[k] = {"nam": t, "gia_tri": round(v, 2), "phan_vi_rui_ro": round(pct_rank(ref.get(k, sorted(s for s, _, _, _ in train[k])), d * v), 3)}
+                vn[k] = {"nam": t, "gia_tri": round(v, 2), "phan_vi_rui_ro": round(pct_rank(ref.get(k, sorted(r[0] for r in train[k])), d * v), 3)}
                 break
     vc = {}
     for t in range(Y1, 2015, -1):
@@ -247,7 +284,7 @@ def out_of_sample(P, cs):
             vc = {"nam": t, "diem_rui_ro": round(v, 3)}
             break
     return {"giai_doan_hoc": "t = 1995–2007", "giai_doan_kiem": "t = 2010–2017 (sự kiện đến 2019; sau đó vướng COVID)",
-            "auc_moc_co_so_giai_doan_hoc": base, "chi_so_duoc_chon": chosen, "kiem_tat_ca": test(2010, 2017),
+            "auc_moc_co_so_giai_doan_hoc": base, "tieu_chi_chon": "AUC phân tầng giai đoạn học ≥ 0,53, cận dưới khoảng tin cậy 90% > 0,5, ≥ 40 nước", "chi_so_duoc_chon": chosen, "kiem_tat_ca": test(2010, 2017),
             "kiem_nuoc_tang_nhanh": test(2010, 2017, True), "viet_nam": vn, "viet_nam_tong_hop": vc}
 
 
