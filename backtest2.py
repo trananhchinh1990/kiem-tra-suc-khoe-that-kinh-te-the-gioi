@@ -406,6 +406,8 @@ if __name__ == "__main__":
            "toan_mau": evaluate(collect(P, cs, 1995, Y1)),
            "nuoc_tang_nhanh": evaluate(collect(P, cs, 1995, Y1, fast=True)),
            "ngoai_mau": out_of_sample(P, cs, label="t = 2010–2017 (sự kiện đến 2019; sau đó vướng COVID)"),
+           "khung_hoang_theo_giai_doan": {"1990–2003": evaluate(collect(P, cs, 1990, 2003, outf=outcome_bc)),
+                                          "2004–2014": evaluate(collect(P, cs, 2004, 2014, outf=outcome_bc))},
            "ngoai_mau_khung_hoang": out_of_sample(P, cs, outcome_bc, (1990, 2003), (2004, 2014), "t = 2004–2014 (gồm làn sóng khủng hoảng 2007–2009)"), "vn_phan_vi": vn_percentiles(P, cs), "phan_phoi": quantiles(P, cs),
            "theo_su_kien": {k: {"mo_ta": m, "toan_mau": evaluate(collect(P, cs, 1995, Y1, outf=f)),
                                 "nuoc_tang_nhanh": evaluate(collect(P, cs, 1995, Y1, fast=True, outf=f))} for k, (f, m) in EVENTS.items()}, "do_that": realness(P, cs)}
