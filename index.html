@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sức mạnh kinh tế thực – Thế giới & Việt Nam</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1c1a;--ink2:#555;--mut:#8a8a85;--line:#e3e3df;--acc:#0b5cab;--bad:#b3261e;--good:#1b7a43}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecece8;--ink2:#b5b5b0;--mut:#80807b;--line:#33332f;--acc:#6aa9ee;--bad:#ff8a80;--good:#6fcf97}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:20px 20px 0;max-width:1100px;margin:auto}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--ink2);font-size:13px}
+nav{max-width:1100px;margin:14px auto 0;padding:0 20px;display:flex;gap:6px;border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;padding:10px 16px;font:inherit;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--ink);border-color:var(--acc);font-weight:600}
+main{max-width:1100px;margin:auto;padding:16px 20px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 4px}.note{color:var(--ink2);font-size:13px;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 10px;border-radius:99px;cursor:pointer;font:inherit;font-size:13px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+svg{width:100%;height:auto;display:block}.ax{fill:var(--mut);font-size:15px}.grid{stroke:var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+.tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 4px 14px #0003;display:none;z-index:9}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:8px;padding:10px}.kpi b{font-size:22px;display:block}.kpi span{font-size:12px;color:var(--ink2)}
+.warn{border-left:3px solid var(--bad);padding:4px 10px;margin:6px 0;font-size:13px;color:var(--ink2)}
+footer{max-width:1100px;margin:auto;padding:0 20px 30px;color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>Sức mạnh kinh tế thực</h1>
+<div class="sub" id="upd">Đang tải dữ liệu…</div></header>
+<nav><button id="t1" class="on">Thế giới</button><button id="t2">Việt Nam</button></nav>
+<main>
+<section id="world">
+ <div class="card"><h2 id="wtitle"></h2><div class="note" id="wnote"></div>
+  <div class="chips" id="indChips"></div><div class="chips" id="ctyChips"></div>
+  <div id="wchart"></div><div class="chips" id="legend"></div></div>
+ <div class="card"><h2>Giá trị mới nhất theo từng nước</h2><div class="note">Mỗi ô là năm gần nhất World Bank đã công bố cho nước đó. "Chưa có" = chưa tìm thấy số liệu.</div><div id="rank"></div></div>
+</section>
+<section id="vn" style="display:none">
+ <div class="card"><h2>Việt Nam so với thế giới (World Bank, cập nhật tự động)</h2>
+  <div class="note">Cùng một nguồn, cùng định nghĩa, nên so sánh được giữa các năm và các nước.</div>
+  <div class="kpi" id="vnkpi"></div></div>
+ <div class="grid2">
+  <div class="card"><h2>Tăng trưởng GDP: Việt Nam và thế giới</h2><div id="c1"></div></div>
+  <div class="card"><h2>Tín dụng khu vực tư nhân / GDP</h2><div id="c2"></div></div>
+  <div class="card"><h2>Tiêu thụ điện bình quân đầu người (tăng %/năm)</h2><div class="note">Tính từ số kWh/người của WB. WB công bố chậm 1–2 năm.</div><div id="c3"></div></div>
+  <div class="card"><h2>ICOR xấp xỉ (trung bình 5 năm)</h2><div class="note">= đầu tư/GDP bình quân 5 năm ÷ tăng trưởng GDP bình quân 5 năm. Xấp xỉ từ số WB, khác ICOR chính thức của Cục Thống kê.</div><div id="c4"></div></div>
+ </div>
+ <div class="card"><h2>Bộ 3 chỉ số lõi theo số chính thức Việt Nam, 2016–2026</h2>
+  <div class="note">Điểm 0–100 theo mốc xấu/tốt. Điện so GDP đo độ thật; ICOR và tín dụng/GDP đo độ bền. Ô trống = Chưa tìm thấy, không ngoại suy.</div>
+  <div class="grid2"><div><b>Điện − GDP (điểm)</b><div id="s1"></div></div><div><b>ICOR (điểm)</b><div id="s2"></div></div><div><b>Tín dụng / GDP (điểm)</b><div id="s3"></div></div></div>
+  <div class="kpi" id="ben" style="margin-top:12px"></div>
+  <div id="warns"></div><div class="note" id="vnsrc"></div></div>
+</section>
+</main>
+<footer>Dữ liệu: World Bank Open Data và số chính thức Việt Nam (xem ghi chú nguồn). Chỉ để tham khảo, không phải khuyến nghị đầu tư.</footer>
+<div class="tip" id="tip"></div>
+<script>
+const CTY={WLD:"Thế giới",VNM:"Việt Nam",CHN:"Trung Quốc",IND:"Ấn Độ",IDN:"Indonesia",THA:"Thái Lan",MYS:"Malaysia",PHL:"Philippines",KOR:"Hàn Quốc",JPN:"Nhật Bản",USA:"Mỹ"};
+const COL=["#000000","#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7"];
+const IND={
+ "NY.GDP.MKTP.KD.ZG":{n:"Tăng trưởng GDP thực",u:"%",d:"GDP thực, % thay đổi so với năm trước"},
+ "EG.USE.ELEC.KH.PC":{n:"Tiêu thụ điện / người",u:" kWh",d:"Vật lý, khó làm giả: đo sản lượng thật của nền kinh tế"},
+ "NE.GDI.TOTL.ZS":{n:"Tổng đầu tư / GDP",u:"%",d:"Tỷ lệ tích lũy tài sản cố định + tồn kho"},
+ "FD.AST.PRVT.GD.ZS":{n:"Tín dụng tư nhân / GDP",u:"%",d:"Độ sâu tín dụng; tăng quá nhanh là dấu hiệu kém bền"},
+ "FP.CPI.TOTL.ZG":{n:"Lạm phát (CPI)",u:"%",d:"Thay đổi giá tiêu dùng hằng năm"},
+ "FI.RES.TOTL.MO":{n:"Dự trữ ngoại hối (tháng nhập khẩu)",u:" tháng",d:"Khả năng chịu cú sốc bên ngoài"},
+ "BN.CAB.XOKA.GD.ZS":{n:"Cán cân vãng lai / GDP",u:"%",d:"Dương = nước này cho phần còn lại của thế giới vay"}
+};
+const $=s=>document.querySelector(s);let W=null,VN=null,curInd="NY.GDP.MKTP.KD.ZG",sel=new Set(["VNM","WLD","CHN","IND","IDN","THA"]);
+const f=(v,u="",d=1)=>v==null||isNaN(v)?"Chưa có":v.toLocaleString("vi-VN",{maximumFractionDigits:d})+u;
+
+async function loadWorld(){
+ try{const r=await fetch("data/world.json?"+Date.now());if(r.ok){const j=await r.json();if(j.indicators)return j}}catch(e){}
+ const c=localStorage.getItem("wb_cache");if(c){try{const j=JSON.parse(c);if(Date.now()-j.t<432e5)return j.d}catch(e){}}
+ const out={updated:new Date().toISOString(),source:"World Bank (tải trực tiếp)",indicators:{}};
+ const cs=Object.keys(CTY).join(";");
+ await Promise.all(Object.keys(IND).map(async k=>{
+  const r=await fetch(`https://api.worldbank.org/v2/country/${cs}/indicator/${k}?format=json&per_page=10000&date=2000:${new Date().getFullYear()}`);
+  const [,rows]=await r.json();const d={};
+  (rows||[]).forEach(x=>{if(x.value!=null)(d[x.countryiso3code]=d[x.countryiso3code]||{})[x.date]=x.value});
+  out.indicators[k]=d}));
+ try{localStorage.setItem("wb_cache",JSON.stringify({t:Date.now(),d:out}))}catch(e){}
+ return out}
+
+function lineChart(el,series,{unit="",ref0=false}={}){
+ const w=760,h=330,m={l:48,r:12,t:10,b:26};let xs=[],ys=[];
+ series.forEach(s=>s.pts.forEach(p=>{if(p[1]!=null){xs.push(p[0]);ys.push(p[1])}}));
+ if(!xs.length){el.innerHTML='<div class="note">Chưa tìm thấy số liệu.</div>';return}
+ let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys,ref0?0:Infinity),y1=Math.max(...ys,ref0?0:-Infinity);
+ const pad=(y1-y0||1)*.08;y0-=pad;y1+=pad;
+ const X=x=>m.l+(x-x0)/(x1-x0||1)*(w-m.l-m.r),Y=y=>h-m.b-(y-y0)/(y1-y0)*(h-m.t-m.b);
+ let g="";for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);g+=`<line class="grid" x1="${m.l}" x2="${w-m.r}" y1="${y}" y2="${y}"/><text class="ax" x="${m.l-6}" y="${y+4}" text-anchor="end">${v.toLocaleString("vi-VN",{maximumFractionDigits:Math.abs(v)<20?1:0})}</text>`}
+ const step=Math.max(1,Math.round((x1-x0)/8));for(let x=x0;x<=x1;x+=step)g+=`<text class="ax" x="${X(x)}" y="${h-8}" text-anchor="middle">${x}</text>`;
+ if(y0<0&&y1>0)g+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)" stroke-dasharray="3 3"/>`;
+ let paths="";series.forEach(s=>{let d="",pen=false;s.pts.forEach(([x,y])=>{if(y==null){pen=false;return}d+=(pen?"L":"M")+X(x).toFixed(1)+","+Y(y).toFixed(1);pen=true});
+  paths+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.thick?3:2}" ${s.dash?'stroke-dasharray="5 4"':""} stroke-linecap="round" stroke-linejoin="round"/>`;
+  s.pts.forEach(([x,y])=>{if(y!=null)paths+=`<circle cx="${X(x)}" cy="${Y(y)}" r="2.5" fill="${s.c}" stroke="var(--card)" stroke-width="1.5"/>`})});
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}">${g}${paths}<line id="cx" y1="${m.t}" y2="${h-m.b}" stroke="var(--mut)" style="display:none"/><rect x="${m.l}" y="0" width="${w-m.l-m.r}" height="${h}" fill="transparent"/></svg>`;
+ const svg=el.querySelector("svg"),cx=svg.querySelector("#cx"),tip=$("#tip");
+ svg.addEventListener("mousemove",e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*w;let yr=Math.round(x0+(px-m.l)/(w-m.l-m.r)*(x1-x0));yr=Math.max(x0,Math.min(x1,yr));
+  cx.setAttribute("x1",X(yr));cx.setAttribute("x2",X(yr));cx.style.display="";
+  tip.innerHTML=`<b>${yr}</b><br>`+series.map(s=>{const p=s.pts.find(p=>p[0]===yr);return `<span class="sw" style="background:${s.c}"></span>${s.name}: ${f(p&&p[1],unit,2)}`}).join("<br>");
+  tip.style.display="block";tip.style.left=Math.min(e.clientX+14,innerWidth-200)+"px";tip.style.top=(e.clientY+14)+"px"});
+ svg.addEventListener("mouseleave",()=>{tip.style.display="none";cx.style.display="none"});
+}
+function barChart(el,data,{max=100}={}){
+ const yrs=Array.from({length:11},(_,i)=>2016+i),w=360,h=190,m={l:30,b:22,t:8};
+ let s="";[0,50,100].forEach(v=>{const y=h-m.b-(v/max)*(h-m.b-m.t);s+=`<line class="grid" x1="${m.l}" x2="${w}" y1="${y}" y2="${y}"/><text class="ax" x="${m.l-4}" y="${y+4}" text-anchor="end">${v}</text>`});
+ const bw=(w-m.l)/yrs.length;yrs.forEach((y,i)=>{const v=data[y],x=m.l+i*bw;
+  s+=`<text class="ax" x="${x+bw/2}" y="${h-6}" text-anchor="middle">${String(y).slice(2)}</text>`;
+  if(v==null)s+=`<text class="ax" x="${x+bw/2}" y="${h-m.b-6}" text-anchor="middle">–</text>`;
+  else{const bh=Math.max(1,v/max*(h-m.b-m.t));s+=`<path d="M${x+3},${h-m.b}V${h-m.b-bh+3}a3 3 0 0 1 3-3h${bw-12}a3 3 0 0 1 3 3V${h-m.b}Z" fill="${v>=60?"var(--good)":v>=30?"var(--acc)":"var(--bad)"}"><title>${y}: ${v}</title></path><text class="ax" x="${x+bw/2}" y="${h-m.b-bh-3}" text-anchor="middle">${Math.round(v)}</text>`}});
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}">${s}</svg>`}
+
+function series(code,iso){const d=(W.indicators[code]||{})[iso]||{};return Object.keys(d).map(y=>[+y,d[y]]).sort((a,b)=>a[0]-b[0])}
+function renderWorld(){
+ const I=IND[curInd];$("#wtitle").textContent=I.n;$("#wnote").textContent=I.d;
+ $("#indChips").innerHTML=Object.keys(IND).map(k=>`<button class="chip ${k==curInd?"on":""}" data-k="${k}">${IND[k].n}</button>`).join("");
+ $("#ctyChips").innerHTML=Object.keys(CTY).map(k=>`<button class="chip ${sel.has(k)?"on":""}" data-c="${k}">${CTY[k]}</button>`).join("");
+ const ss=[...sel].map((k,i)=>({name:CTY[k],c:COL[i%8],thick:k=="VNM",dash:k=="WLD",pts:series(curInd,k).filter(p=>p[0]>=2000)}));
+ lineChart($("#wchart"),ss,{unit:I.u,ref0:curInd!="EG.USE.ELEC.KH.PC"});
+ $("#legend").innerHTML=ss.map(s=>`<span class="note"><span class="sw" style="background:${s.c}"></span>${s.name}</span>`).join(" ");
+ const rows=Object.keys(CTY).map(k=>{const p=series(curInd,k).slice(-1)[0];return {k,y:p&&p[0],v:p&&p[1]}}).sort((a,b)=>(b.v??-1e9)-(a.v??-1e9));
+ $("#rank").innerHTML="<table><tr><th>Nước</th><th>Giá trị</th><th>Năm</th></tr>"+rows.map(r=>`<tr><td>${CTY[r.k]}</td><td>${f(r.v,I.u,2)}</td><td>${r.y??"Chưa có"}</td></tr>`).join("")+"</table>"}
+document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||!W)return;
+ if(b.dataset.k)curInd=b.dataset.k;if(b.dataset.c){const c=b.dataset.c;sel.has(c)?sel.delete(c):(sel.size<8&&sel.add(c))}renderWorld()});
+
+function renderVN(){
+ const g=series("NY.GDP.MKTP.KD.ZG","VNM"),gw=series("NY.GDP.MKTP.KD.ZG","WLD");
+ lineChart($("#c1"),[{name:"Việt Nam",c:COL[5],thick:1,pts:g},{name:"Thế giới",c:COL[1],dash:1,pts:gw}],{unit:"%",ref0:1});
+ lineChart($("#c2"),[{name:"Việt Nam",c:COL[5],thick:1,pts:series("FD.AST.PRVT.GD.ZS","VNM")},{name:"Thế giới",c:COL[1],dash:1,pts:series("FD.AST.PRVT.GD.ZS","WLD")}],{unit:"%"});
+ const gr=iso=>{const p=series("EG.USE.ELEC.KH.PC",iso),o=[];for(let i=1;i<p.length;i++)if(p[i][0]==p[i-1][0]+1)o.push([p[i][0],(p[i][1]/p[i-1][1]-1)*100]);return o};
+ lineChart($("#c3"),[{name:"Việt Nam",c:COL[5],thick:1,pts:gr("VNM")},{name:"Thế giới",c:COL[1],dash:1,pts:gr("WLD")}],{unit:"%",ref0:1});
+ const inv=series("NE.GDI.TOTL.ZS","VNM"),gm=Object.fromEntries(g),ic=[];
+ inv.forEach(([y])=>{let a=0,b=0,n=0;for(let k=y-4;k<=y;k++){const i=inv.find(p=>p[0]==k);if(i&&gm[k]!=null){a+=i[1];b+=gm[k];n++}}if(n==5&&b>0)ic.push([y,a/b])});
+ lineChart($("#c4"),[{name:"ICOR xấp xỉ",c:COL[5],thick:1,pts:ic}],{unit:"",ref0:0});
+ const last=s=>s.slice(-1)[0]||[],lg=last(g),lc=last(series("FD.AST.PRVT.GD.ZS","VNM")),li=last(ic),le=last(gr("VNM"));
+ $("#vnkpi").innerHTML=[["GDP tăng",lg[1],"%",lg[0]],["Tín dụng/GDP",lc[1],"%",lc[0]],["Điện/người tăng",le[1],"%",le[0]],["ICOR xấp xỉ",li[1],"",li[0]]].map(([n,v,u,y])=>`<div><b>${f(v,u)}</b><span>${n} (${y??"Chưa có"})</span></div>`).join("");
+ if(VN){barChart($("#s1"),VN.diem.dien);barChart($("#s2"),VN.diem.icor);barChart($("#s3"),VN.diem.tin_dung);
+  $("#ben").innerHTML=`<div><b>${VN.ben.icor_ky_2021_25}</b><span>Điểm bền nếu dùng ICOR kỳ 2021–25 (6,43) → chưa bền</span></div><div><b>${VN.ben.icor_nam_2025}</b><span>Điểm bền nếu dùng ICOR năm 2025 (5,15) → bền</span></div>`;
+  $("#warns").innerHTML=VN.luu_y.map(t=>`<div class="warn">${t}</div>`).join("");$("#vnsrc").textContent="Nguồn: "+VN.nguon+" Cập nhật: "+VN.cap_nhat}}
+
+function tab(n){$("#world").style.display=n==1?"":"none";$("#vn").style.display=n==2?"":"none";$("#t1").classList.toggle("on",n==1);$("#t2").classList.toggle("on",n==2);if(n==2&&W)renderVN()}
+$("#t1").onclick=()=>tab(1);$("#t2").onclick=()=>tab(2);
+(async()=>{try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN");renderWorld()}
+ catch(e){$("#upd").textContent="Không tải được dữ liệu World Bank. Hãy thử tải lại trang."}
+ try{VN=await (await fetch("data/vietnam.json")).json()}catch(e){}
+ if(location.hash=="#vn")tab(2)})();
+</script>
+</body>
+</html>
