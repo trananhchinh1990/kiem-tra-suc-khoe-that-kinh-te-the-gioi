@@ -98,7 +98,7 @@ def scan():
         posts = []
         for pg in (1, 2, 3):
             try:
-                posts += wp("thông cáo báo chí tình hình kinh tế xã hội quý", pg)
+                posts += wp("GDP quý", pg)
             except Exception as e:
                 out["loi_trang_" + str(pg)] = str(e)[:80]; break
             time.sleep(1)
@@ -117,7 +117,9 @@ def scan():
     return out
 
 
-probes = {"NSO_wp_json": scan}
+probes = {"NSO_wp_json": scan,
+    "NSO_danh_muc": lambda: [(c["id"], H.unescape(c["name"]), c["count"]) for c in json.loads(fetch("https://www.nso.gov.vn/wp-json/wp/v2/categories?per_page=100&_fields=id,name,count"))],
+    "NSO_bai_moi": lambda: [(p["date"][:10], H.unescape(p["title"]["rendered"])[:90]) for p in json.loads(fetch("https://www.nso.gov.vn/wp-json/wp/v2/posts?per_page=20&_fields=date,title"))]}
 out = {"tao_luc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 for k, f in probes.items():
     try:
