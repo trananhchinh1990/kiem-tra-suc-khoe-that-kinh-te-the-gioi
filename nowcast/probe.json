@@ -1,25 +1,16 @@
 {
- "tao_luc": "2026-12-04T16:34:10Z",
- "PX_Cong_nghiep": {
+ "tao_luc": "2026-12-04T16:35:28Z",
+ "NSO_trich_GDP_quy": {
   "ok": true,
-  "ket_qua": [
-   "Công nghiệp/V07.01.px | Chỉ số sản xuất công nghiệp phân theo ngành công nghiệp*",
-   "Công nghiệp/V07.02.px | Chỉ số sản xuất công nghiệp phân theo địa phương (*)",
-   "Công nghiệp/V07.03.px | Chỉ số tiêu thụ ngành công nghiệp chế biến, chế tạo phân theo ngành công nghiệp",
-   "Công nghiệp/V07.04.px | Chỉ số tồn kho ngành công nghiệp chế biến, chế tạo tại thời điểm 31/12 hàng năm phân theo ngành công nghiệp",
-   "Công nghiệp/V07.05.px | Một số sản phẩm công nghiệp chủ yếu",
-   "Công nghiệp/V07.06.px | Một số sản phẩm công nghiệp chủ yếu phân theo loại hình kinh tế",
-   "Công nghiệp/V07.07.px | Một số sản phẩm công nghiệp chủ yếu bình quân đầu người",
-   "Công nghiệp/V07.08.px | Bảng cân đối năng lượng Việt Nam",
-   "Công nghiệp/V07.09.px | Một số chỉ tiêu cơ bản về tiêu dùng năng lượng bình quân"
-  ]
- },
- "PX_Dau_tu": {
-  "ok": false,
-  "loi": "HTTPError: HTTP Error 404: Not Found"
- },
- "PX_Industry_en": {
-  "ok": false,
-  "loi": "HTTPError: HTTP Error 404: Not Found"
+  "ket_qua": {
+   "so_link": 4,
+   "mau_link": [
+    "LOI HTTP Error 404: Not Found",
+    "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2019/12/tinh-hinh-kinh-te-xa-hoi-thang-muoi-hai-va-nam-2012/",
+    "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/11/tong-kim-ngach-xuat-nhap-khau-vuot-moc-1-000-ty-usd-dau-moc-lich-su-va-dong-luc-tang-truong-moi/",
+    "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/11/nganh-nong-nghiep-viet-nam-ket-qua-dat-duoc-sau-gan-40-nam-doi-moi-va-phat-trien/"
+   ],
+   "trich": []
+  }
  }
 }
