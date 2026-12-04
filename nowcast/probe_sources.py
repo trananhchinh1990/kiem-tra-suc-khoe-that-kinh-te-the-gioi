@@ -57,7 +57,7 @@ def comtrade_slow(reporter, period):
 
 
 def px(path=""):
-    return json.loads(fetch("https://pxweb.nso.gov.vn/api/v1/vi/" + path))
+    return json.loads(fetch("https://pxweb.nso.gov.vn/api/v1/vi/" + urllib.parse.quote(path)))
 
 
 def px_walk(path, depth=0, acc=None):
@@ -74,8 +74,9 @@ def px_walk(path, depth=0, acc=None):
 
 
 probes = {
-    "PX_goc": lambda: px(),
-    "PX_cay_bang": lambda: [x for x in px_walk("") if any(k in x.lower() for k in ("tổng sản phẩm", "gdp", "công nghiệp", "iip", "điện", "quý"))][:120],
+    "PX_Cong_nghiep": lambda: px_walk("Công nghiệp"),
+    "PX_Dau_tu": lambda: px_walk("Đầu tư")[:40],
+    "PX_Industry_en": lambda: json.loads(fetch("https://pxweb.nso.gov.vn/api/v1/en/Industry"))[:40],
 }
 out = {"tao_luc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 for k, f in probes.items():
