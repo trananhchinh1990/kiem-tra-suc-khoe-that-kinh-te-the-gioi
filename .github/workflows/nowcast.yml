@@ -1,18 +1,19 @@
-name: Nowcast - tham do va cap nhat
+name: Nowcast - GDP quy VN co bi lam muot?
 on:
   push:
     paths: ["nowcast/*.py", ".github/workflows/nowcast.yml"]
+  schedule: [{cron: "0 3 * * 1"}]
   workflow_dispatch: {}
 permissions: {contents: write}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - run: pip install numpy scipy
-      - run: python3 nowcast/probe_sources.py
+      - run: python3 nowcast/build_vn.py
       - run: |
           git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
           git add nowcast/*.json
-          git diff --cached --quiet || (git commit -m "Nowcast: ket qua" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "Nowcast: ket qua theta VN" && git pull --rebase && git push)
