@@ -1,15 +1,10 @@
 {
- "tao_luc": "2026-12-04T16:35:28Z",
- "NSO_trich_GDP_quy": {
+ "tao_luc": "2026-12-04T16:37:06Z",
+ "NSO_wp_json": {
   "ok": true,
   "ket_qua": {
-   "so_link": 4,
-   "mau_link": [
-    "LOI HTTP Error 404: Not Found",
-    "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2019/12/tinh-hinh-kinh-te-xa-hoi-thang-muoi-hai-va-nam-2012/",
-    "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/11/tong-kim-ngach-xuat-nhap-khau-vuot-moc-1-000-ty-usd-dau-moc-lich-su-va-dong-luc-tang-truong-moi/",
-    "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/11/nganh-nong-nghiep-viet-nam-ket-qua-dat-duoc-sau-gan-40-nam-doi-moi-va-phat-trien/"
-   ],
+   "so_bai": 0,
+   "mau": [],
    "trich": []
   }
  }
