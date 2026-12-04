@@ -1,115 +1,44 @@
 {
- "tao_luc": "2026-12-04T16:31:59Z",
- "IFS_moi_nhat": {
-  "ok": true,
-  "ket_qua": {
-   "Q.VN.AIP_IX": {
-    "ten": "Quarterly – Viet Nam – Economic Activity, Industrial Production, Index",
-    "diem": 69,
-    "dau": "2008-Q1",
-    "cuoi": "2025-Q1",
-    "gia_tri_cuoi": 101.832599234289
-   },
-   "Q.VN.AIPEE_IX": {
-    "ten": "Quarterly – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Index",
-    "diem": 28,
-    "dau": "2008-Q1",
-    "cuoi": "2016-Q4",
-    "gia_tri_cuoi": 85.9970755015907
-   },
-   "M.VN.AIP_IX": {
-    "ten": "Monthly – Viet Nam – Economic Activity, Industrial Production, Index",
-    "diem": 207,
-    "dau": "2008-01",
-    "cuoi": "2025-03",
-    "gia_tri_cuoi": 108.811295003704
-   },
-   "M.VN.AIPEE_IX": {
-    "ten": "Monthly – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Index",
-    "diem": 60,
-    "dau": "2008-01",
-    "cuoi": "2012-12",
-    "gia_tri_cuoi": 126.048953844021
-   },
-   "M.VN.PCPI_IX": {
-    "ten": "Monthly – Viet Nam – Prices, Consumer Price Index, All items, Index",
-    "diem": 363,
-    "dau": "1995-01",
-    "cuoi": "2025-03",
-    "gia_tri_cuoi": 194.46723474394
-   },
-   "M.VN.TXG_FOB_USD": {
-    "ten": "Monthly – Viet Nam – External Trade, Goods, Value of Exports, Free on Board (FOB), US Dollars, Millions",
-    "diem": 232,
-    "dau": "2006-01",
-    "cuoi": "2025-04",
-    "gia_tri_cuoi": 37445.0
-   },
-   "Q.VN.TXG_FOB_USD": {
-    "ten": "Quarterly – Viet Nam – External Trade, Goods, Value of Exports, Free on Board (FOB), US Dollars, Millions",
-    "diem": 81,
-    "dau": "2005-Q1",
-    "cuoi": "2025-Q1",
-    "gia_tri_cuoi": 102808.0
-   },
-   "Q.TH.NGDP_R_SA_XDC": {
-    "ten": "Quarterly – Thailand – Gross Domestic Product, Real, Seasonally Adjusted, Domestic Currency, Millions",
-    "diem": 90,
-    "dau": "2003-Q1",
-    "cuoi": "2025-Q2",
-    "gia_tri_cuoi": 2861933.0
-   },
-   "Q.MY.NGDP_R_XDC": "HTTP Error 404: NOT FOUND"
-  }
- },
- "NSO_pxweb": {
-  "ok": true,
-  "ket_qua": {
-   "https://pxweb.nso.gov.vn/pxweb/vi/": 30273,
-   "https://www.nso.gov.vn/so-lieu-thong-ke/": 267704
-  }
- },
- "NSO_tin_GDP_quy": {
-  "ok": true,
-  "ket_qua": [
-   [
-    "https://www.nso.gov.vn/du-lieu-dac-ta/2023/11/htcttkqg-quy-mo-thi-truong-trai-phieu-so-voi-tong-san-pham-trong-nuoc/",
-    "HTCTTKQG &#8211; Quy mô thị trường trái phiếu so với tổng sản phẩm trong nước"
-   ],
-   [
-    "https://www.nso.gov.vn/su-kien/2020/12/de-an-doi-moi-quy-trinh-bien-soan-so-lieu-tong-san-pham-tren-dia-ban-tinh-thanh-pho-truc-thuoc-trung-uong/",
-    "Video đề án “Đổi mới quy trình biên soạn số liệu tổng sản phẩm trên địa bàn tỉnh, thành phố trực thuộc Trung ương”"
-   ],
-   [
-    "https://www.nso.gov.vn/su-kien/2020/12/hoi-nghi-tong-ket-5-nam-thuc-hien-de-an-doi-moi-quy-trinh-bien-soan-so-lieu-tong-san-pham-tren-dia-ban-tinh-thanh-pho-truc-thuoc-trung-uong/",
-    "Hội nghị Tổng kết 5 năm thực hiện Đề án Đổi mới quy trình biên soạn số liệu tổng sản phẩm trên địa bàn tỉnh, thành phố trực thuộc Trung ương"
-   ],
-   [
-    "https://www.nso.gov.vn/su-kien/2019/12/thong-cao-bao-chi-danh-gia-lai-quy-mo-tong-san-pham-trong-nuoc/",
-    "Thông cáo báo chí Đánh giá lại quy mô tổng sản phẩm trong nước"
-   ]
-  ]
- },
- "Comtrade_TQ_nhap_tu_VN_2025-12": {
-  "ok": true,
-  "ket_qua": "rong"
- },
- "Comtrade_Nhat_nhap_tu_VN_2025-12": {
+ "tao_luc": "2026-12-04T16:33:34Z",
+ "PX_goc": {
   "ok": true,
   "ket_qua": [
    {
-    "ky": "202512",
-    "gia_tri_usd": 2686709438.207
+    "dbid": "Công nghiệp",
+    "text": "Công nghiệp"
+   },
+   {
+    "dbid": "Đầu tư",
+    "text": "Đầu tư"
+   },
+   {
+    "dbid": "Doanh nghiệp",
+    "text": "Doanh nghiệp"
+   },
+   {
+    "dbid": "Dân số và lao động",
+    "text": "Dân số và lao động"
+   },
+   {
+    "dbid": "Education",
+    "text": "Education"
+   },
+   {
+    "dbid": "Enterprise",
+    "text": "Enterprise"
+   },
+   {
+    "dbid": "Giáo dục",
+    "text": "Giáo dục"
+   },
+   {
+    "dbid": "Industry",
+    "text": "Industry"
    }
   ]
  },
- "Comtrade_HanQuoc_nhap_tu_VN_2025-12": {
-  "ok": true,
-  "ket_qua": [
-   {
-    "ky": "202512",
-    "gia_tri_usd": 2948980420.0
-   }
-  ]
+ "PX_cay_bang": {
+  "ok": false,
+  "loi": "KeyError: 'id'"
  }
 }
