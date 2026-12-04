@@ -56,7 +56,7 @@ def text_of(html):
     return re.sub(r"\s+", " ", t)
 
 
-BAD = re.compile(r"tiêu dùng|khu vực|ngành|xuất khẩu|nhập khẩu|vốn|tích lũy|nông|công nghiệp|dịch vụ|thuế|đóng góp|thế giới|bình quân|GRDP|tỉnh|thành phố", re.I)
+BAD = re.compile(r"tiêu dùng|khu vực|ngành|xuất khẩu|nhập khẩu|vốn|tích lũy|nông|công nghiệp|dịch vụ|thuế|đóng góp|thế giới|bình quân|GRDP|tỉnh|thành phố|nghìn|triệu|tỷ|tấn|đồng|đạt|sản lượng|diện tích", re.I)
 
 
 def extract_gdp(text, y, q):
@@ -68,11 +68,15 @@ def extract_gdp(text, y, q):
     sub = text[m0.start():m0.start() + 5000]
     R = ROM[q]
     pat = (r"quý\s*" + R + r"(?![IVXivx])(?:\s*(?:/|năm)\s*" + str(y) + r")?"
-           r"([^%.;]{0,70}?)(tăng|giảm)\s*(?:cao\s*|mạnh\s*|khoảng\s*|ở mức\s*|tới\s*|đến\s*)?(\d{1,2}[,.]\d{1,2})\s*%")
+           r"([^%.;]{0,70}?)(tăng|giảm)\s*([^\d%.;]{0,15}?)(\d{1,2}[,.]\d{1,2})\s*%")
     for m in re.finditer(pat, sub, flags=re.I):
-        if BAD.search(m.group(1)) or BAD.search(sub[max(0, m.start() - 25):m.start()]):
+        if BAD.search(m.group(1)) or BAD.search(m.group(3)) or BAD.search(sub[max(0, m.start() - 25):m.start()]):
             continue
-        v = float(m.group(3).replace(",", "."))
+        before = sub[max(0, m.start() - 300):m.start()]
+        g = [x.end() for x in re.finditer(r"GDP|Tổng sản phẩm trong nước", before, flags=re.I)]
+        if not g or BAD.search(before[g[-1]:]):
+            continue  # phai co GDP ngay truoc, va khong co cum thanh phan xen giua
+        v = float(m.group(4).replace(",", "."))
         if m.group(2).lower() == "giảm":
             v = -v
         a = max(0, m.start() - 60)
@@ -97,7 +101,7 @@ def wp_search(q, maxpage=12):
     return out
 
 
-def nso_gdp():
+def nso_posts():
     posts = {}
     for q in ["Thông cáo báo chí tình hình kinh tế xã hội", "Báo cáo tình hình kinh tế xã hội quý",
               "tình hình kinh tế xã hội quý", "tình hình kinh tế xã hội 6 tháng", "tình hình kinh tế xã hội 9 tháng",
@@ -105,6 +109,25 @@ def nso_gdp():
         for p in wp_search(q):
             posts[p["id"]] = p
     LOG.append(f"NSO: {len(posts)} bai khac nhau")
+    return posts
+
+
+def nso_gdp():
+    posts = nso_posts()
+    rows = pick(posts)
+    have = {r["quy"] for r in rows}
+    now = datetime.date.today()
+    miss = [(y, q) for y in range(START, now.year + 1) for q in (1, 2, 3, 4)
+            if f"{y}Q{q}" not in have and (y, q) < (now.year, (now.month - 1) // 3 + 1)]
+    LOG.append("thieu sau luot 1: " + ",".join(f"{y}Q{q}" for y, q in miss))
+    for y, q in miss:
+        for qq in (f"tình hình kinh tế xã hội quý {ROM[q]} {y}", f"GDP quý {ROM[q]}/{y}"):
+            for p in wp_search(qq, maxpage=1):
+                posts[p["id"]] = p
+    return pick(posts)
+
+
+def pick(posts):
     cand = {}
     for p in posts.values():
         tt = H.unescape(p["title"]["rendered"])
@@ -335,9 +358,10 @@ def main():
         for k, v in g[1].items():
             y, m = int(k[:4]), int(k[5:7]); lvq[(y, (m - 1) // 3 + 1)] = v
         yg = yoy(lvq)
-        r = run_pair(yg, yoy(quarterly(mo, 1)), f"{nm}, lệch 1 tháng")
-        r["nguon_gdp"] = g[0]; r["nguon_chi_bao"] = imp
-        res["gia_duoc"].append(r)
+        for sh in (0, 1):
+            r = run_pair(yg, yoy(quarterly(mo, sh)), f"{nm}, lệch {sh} tháng")
+            r["nguon_gdp"] = g[0]; r["nguon_chi_bao"] = imp; r["lech"] = sh
+            res["gia_duoc"].append(r)
         time.sleep(1)
 
     have = {r["quy"] for r in gdp}
