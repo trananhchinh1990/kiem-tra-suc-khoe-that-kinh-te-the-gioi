@@ -1,0 +1,18 @@
+name: Nowcast - tham do va cap nhat
+on:
+  push:
+    paths: ["nowcast/*.py", ".github/workflows/nowcast.yml"]
+  workflow_dispatch: {}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install numpy scipy
+      - run: python3 nowcast/probe_sources.py
+      - run: |
+          git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
+          git add nowcast/*.json
+          git diff --cached --quiet || (git commit -m "Nowcast: ket qua" && git pull --rebase && git push)
