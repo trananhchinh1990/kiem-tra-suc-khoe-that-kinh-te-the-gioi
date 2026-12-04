@@ -87,27 +87,37 @@ def gdp_from(url):
     return m[:3]
 
 
+def wp(q, page=1, per=50):
+    u = f"https://www.nso.gov.vn/wp-json/wp/v2/posts?search={urllib.parse.quote(q)}&per_page={per}&page={page}&_fields=id,date,link,title"
+    return json.loads(fetch(u))
+
+
 def scan():
-    links = []
-    for q in ("thông cáo báo chí tình hình kinh tế xã hội quý", "Thông cáo báo chí kinh tế xã hội quý IV", "Báo cáo tình hình kinh tế xã hội quý"):
-        for pg in (1, 2):
+    out = {}
+    try:
+        posts = []
+        for pg in (1, 2, 3):
             try:
-                links += nso_search(q, pg)
+                posts += wp("thông cáo báo chí tình hình kinh tế xã hội quý", pg)
             except Exception as e:
-                links.append("LOI " + str(e)[:60])
+                out["loi_trang_" + str(pg)] = str(e)[:80]; break
             time.sleep(1)
-    links = list(dict.fromkeys(links))
-    res = []
-    for u in [l for l in links if l.startswith("http") and ("quy" in l or "thong-cao" in l)][:14]:
-        try:
-            res.append({"url": u, "gdp": gdp_from(u)})
-        except Exception as e:
-            res.append({"url": u, "loi": str(e)[:80]})
-        time.sleep(1)
-    return {"so_link": len(links), "mau_link": links[:12], "trich": res}
+        out["so_bai"] = len(posts)
+        out["mau"] = [(p["date"][:10], H.unescape(p["title"]["rendered"])[:100]) for p in posts[:40]]
+        tr = []
+        for p in [p for p in posts if "quý" in H.unescape(p["title"]["rendered"]).lower()][:10]:
+            try:
+                tr.append({"ngay": p["date"][:10], "tieu_de": H.unescape(p["title"]["rendered"])[:90], "gdp": gdp_from(p["link"])})
+            except Exception as e:
+                tr.append({"link": p["link"], "loi": str(e)[:80]})
+            time.sleep(1)
+        out["trich"] = tr
+    except Exception as e:
+        out["loi"] = str(e)[:200]
+    return out
 
 
-probes = {"NSO_trich_GDP_quy": scan}
+probes = {"NSO_wp_json": scan}
 out = {"tao_luc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 for k, f in probes.items():
     try:
