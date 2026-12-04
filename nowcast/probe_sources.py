@@ -31,18 +31,27 @@ def dbn_search(provider_dataset, q):
 
 
 import urllib.parse
+def dbn_dims(dataset, dims, limit=500):
+    q = urllib.parse.quote(json.dumps(dims))
+    j = json.loads(fetch(f"https://api.db.nomics.world/v22/series/{dataset}?dimensions={q}&limit={limit}&observations=0&format=json"))
+    return {"so_chuoi": j["series"]["num_found"], "mau": [d["series_code"] + " | " + d.get("series_name", "")[:90] for d in j["series"]["docs"]][:limit]}
+
+
+def comtrade(reporter, period):
+    j = json.loads(fetch(f"https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode={reporter}&partnerCode=704&period={period}&flowCode=M&cmdCode=TOTAL"))
+    d = j.get("data") or []
+    return [{"ky": r.get("period"), "gia_tri_usd": r.get("primaryValue")} for r in d][:3] or j.get("error") or "rong"
+
+
 probes = {
-    # Nhap khau cua doi tac tu Viet Nam (so lieu doi xung, kiem cheo xuat khau)
-    "My_nhap_tu_VN_thang_FRED_IMP5520": lambda: fred("IMP5520"),
-    # GDP quy Viet Nam qua DBnomics (IMF IFS)
-    "IMF_IFS_tim_GDP_quy_VN": lambda: dbn_search("IMF/IFS", "Viet Nam Gross Domestic Product Real quarterly"),
-    "IMF_IFS_tim_CN_VN": lambda: dbn_search("IMF/IFS", "Viet Nam industrial production"),
-    "IMF_IMTS_tim_xuat_khau_VN": lambda: dbn_search("IMF/IMTS", "Viet Nam exports World monthly"),
-    "IMF_DOT_tim_xuat_khau_VN": lambda: dbn_search("IMF/DOT", "Viet Nam exports goods world monthly"),
-    "Eurostat_nhap_tu_VN": lambda: json.loads(fetch("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?format=JSON&lang=EN&partner=VN&sitc06=TOTAL&stk_flow=IMP&indic_et=TRD_VAL&freq=M&sinceTimePeriod=2024-01"))["size"],
-    "GSO_trang_chu": lambda: {"bytes": len(fetch("https://www.gso.gov.vn/"))},
-    "NHNN_trang_chu": lambda: {"bytes": len(fetch("https://www.sbv.gov.vn/"))},
-    "DBnomics_tim_Viet_Nam_GDP_quy": lambda: [d for d in json.loads(fetch("https://api.db.nomics.world/v22/search?q=Viet%20Nam%20quarterly%20GDP&limit=20"))["results"]["docs"]][:12],
+    "IFS_VN_quy": lambda: dbn_dims("IMF/IFS", {"REF_AREA": ["VN"], "FREQ": ["Q"]}),
+    "IFS_VN_thang": lambda: dbn_dims("IMF/IFS", {"REF_AREA": ["VN"], "FREQ": ["M"]}),
+    "Comtrade_TQ_nhap_tu_VN_2026-06": lambda: comtrade(156, "202606"),
+    "Comtrade_Nhat_nhap_tu_VN_2026-06": lambda: comtrade(392, "202606"),
+    "Comtrade_HanQuoc_nhap_tu_VN_2026-06": lambda: comtrade(410, "202606"),
+    "NSO_nso.gov.vn": lambda: {"bytes": len(fetch("https://www.nso.gov.vn/"))},
+    "NSO_gso.gov.vn_khong_www": lambda: {"bytes": len(fetch("https://gso.gov.vn/"))},
+    "Eurostat_nhap_tu_VN_chuoi": lambda: (lambda j: {"ky": sorted(j["dimension"]["time"]["category"]["index"], key=lambda k: j["dimension"]["time"]["category"]["index"][k])[-3:], "so_ky": len(j["value"])})(json.loads(fetch("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?format=JSON&lang=EN&partner=VN&sitc06=TOTAL&stk_flow=IMP&indic_et=TRD_VAL&freq=M&geo=EU27_2020&sinceTimePeriod=2010-01"))),
 }
 out = {"tao_luc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 for k, f in probes.items():
