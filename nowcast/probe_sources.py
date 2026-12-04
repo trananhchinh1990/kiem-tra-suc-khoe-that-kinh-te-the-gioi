@@ -56,13 +56,26 @@ def comtrade_slow(reporter, period):
     return comtrade(reporter, period)
 
 
+def px(path=""):
+    return json.loads(fetch("https://pxweb.nso.gov.vn/api/v1/vi/" + path))
+
+
+def px_walk(path, depth=0, acc=None):
+    acc = [] if acc is None else acc
+    if depth > 3 or len(acc) > 400:
+        return acc
+    for it in px(path):
+        p = (path + "/" if path else "") + it["id"]
+        if it.get("type") == "t":
+            acc.append(p + " | " + it.get("text", "")[:110])
+        elif it.get("type") == "l":
+            time.sleep(0.3); px_walk(p, depth + 1, acc)
+    return acc
+
+
 probes = {
-    "IFS_moi_nhat": lambda: {k: last("IMF/IFS/" + k) for k in ("Q.VN.AIP_IX", "Q.VN.AIPEE_IX", "M.VN.AIP_IX", "M.VN.AIPEE_IX", "M.VN.PCPI_IX", "M.VN.TXG_FOB_USD", "Q.VN.TXG_FOB_USD", "Q.TH.NGDP_R_SA_XDC", "Q.MY.NGDP_R_XDC")},
-    "NSO_pxweb": lambda: {u: (lambda b: len(b))(fetch(u)) for u in ("https://pxweb.nso.gov.vn/pxweb/vi/", "https://www.nso.gov.vn/so-lieu-thong-ke/")},
-    "NSO_tin_GDP_quy": lambda: (lambda h: [m for m in __import__("re").findall(r'href="([^"]+)"[^>]*>([^<]{0,140}(?:GDP|tổng sản phẩm|TỔNG SẢN PHẨM)[^<]{0,80})<', h)][:15])(fetch("https://www.nso.gov.vn/?s=t%E1%BB%95ng+s%E1%BA%A3n+ph%E1%BA%A9m+qu%C3%BD").decode("utf-8", "ignore")),
-    "Comtrade_TQ_nhap_tu_VN_2025-12": lambda: comtrade_slow(156, "202512"),
-    "Comtrade_Nhat_nhap_tu_VN_2025-12": lambda: comtrade_slow(392, "202512"),
-    "Comtrade_HanQuoc_nhap_tu_VN_2025-12": lambda: comtrade_slow(410, "202512"),
+    "PX_goc": lambda: px(),
+    "PX_cay_bang": lambda: [x for x in px_walk("") if any(k in x.lower() for k in ("tổng sản phẩm", "gdp", "công nghiệp", "iip", "điện", "quý"))][:120],
 }
 out = {"tao_luc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 for k, f in probes.items():
