@@ -1,0 +1,115 @@
+{
+ "tao_luc": "2026-12-04T16:29:20Z",
+ "My_nhap_tu_VN_thang_FRED_IMP5520": {
+  "ok": true,
+  "ket_qua": {
+   "diem": 417,
+   "dau": "1992-01-01",
+   "cuoi": "2026-09-01",
+   "gia_tri_cuoi": "28738.030284"
+  }
+ },
+ "IMF_IFS_tim_GDP_quy_VN": {
+  "ok": true,
+  "ket_qua": []
+ },
+ "IMF_IFS_tim_CN_VN": {
+  "ok": true,
+  "ket_qua": [
+   {
+    "ma": "IMF/IFS/A.VN.AIPEE_IX",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Index"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPEE_PC_CP_A_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Percentage chang"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPEE_PC_PP_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Percentage chang"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPMA_IX",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Manufacturing, Index"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPMA_PC_CP_A_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Manufacturing, Percentage change, Corresponding "
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPMA_PC_PP_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Manufacturing, Percentage change, Previous perio"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPMI_IX",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Mining, Index"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPMI_PC_CP_A_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Mining, Percentage change, Corresponding period "
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIPMI_PC_PP_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Mining, Percentage change, Previous period, Perc"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIP_IX",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Index"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIP_PC_CP_A_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Percentage change, Corresponding period previous"
+   },
+   {
+    "ma": "IMF/IFS/A.VN.AIP_PC_PP_PT",
+    "ten": "Annual – Viet Nam – Economic Activity, Industrial Production, Percentage change, Previous period, Percent"
+   },
+   {
+    "ma": "IMF/IFS/M.VN.AIPEE_IX",
+    "ten": "Monthly – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Index"
+   },
+   {
+    "ma": "IMF/IFS/M.VN.AIPEE_PC_CP_A_PT",
+    "ten": "Monthly – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Percentage chan"
+   },
+   {
+    "ma": "IMF/IFS/M.VN.AIPEE_PC_PP_PT",
+    "ten": "Monthly – Viet Nam – Economic Activity, Industrial Production, Energy, Electricity Production, Percentage chan"
+   }
+  ]
+ },
+ "IMF_IMTS_tim_xuat_khau_VN": {
+  "ok": false,
+  "loi": "HTTPError: HTTP Error 404: NOT FOUND"
+ },
+ "IMF_DOT_tim_xuat_khau_VN": {
+  "ok": true,
+  "ket_qua": []
+ },
+ "Eurostat_nhap_tu_VN": {
+  "ok": true,
+  "ket_qua": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   33
+  ]
+ },
+ "GSO_trang_chu": {
+  "ok": false,
+  "loi": "URLError: <urlopen error [Errno -2] Name or service not known>"
+ },
+ "NHNN_trang_chu": {
+  "ok": true,
+  "ket_qua": {
+   "bytes": 429418
+  }
+ },
+ "DBnomics_tim_Viet_Nam_GDP_quy": {
+  "ok": true,
+  "ket_qua": []
+ }
+}
