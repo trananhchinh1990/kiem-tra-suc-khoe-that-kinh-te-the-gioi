@@ -1,0 +1,155 @@
+{
+ "mo_ta": "rho=0,6; lambda=1; sd(u)=0,3; sd(e)=0,8; 2000 lan lap moi o",
+ "uoc_luong": [
+  {
+   "T": 55,
+   "theta": 0.0,
+   "trung_binh": -0.015,
+   "trung_vi": -0.007,
+   "do_lech_chuan": 0.177,
+   "p5_p95": [
+    -0.312,
+    0.254
+   ]
+  },
+  {
+   "T": 55,
+   "theta": 0.3,
+   "trung_binh": 0.284,
+   "trung_vi": 0.291,
+   "do_lech_chuan": 0.163,
+   "p5_p95": [
+    0.006,
+    0.534
+   ]
+  },
+  {
+   "T": 55,
+   "theta": 0.6,
+   "trung_binh": 0.581,
+   "trung_vi": 0.579,
+   "do_lech_chuan": 0.173,
+   "p5_p95": [
+    0.296,
+    0.863
+   ]
+  },
+  {
+   "T": 200,
+   "theta": 0.0,
+   "trung_binh": -0.003,
+   "trung_vi": 0.001,
+   "do_lech_chuan": 0.092,
+   "p5_p95": [
+    -0.157,
+    0.142
+   ]
+  },
+  {
+   "T": 200,
+   "theta": 0.3,
+   "trung_binh": 0.297,
+   "trung_vi": 0.297,
+   "do_lech_chuan": 0.079,
+   "p5_p95": [
+    0.166,
+    0.423
+   ]
+  },
+  {
+   "T": 200,
+   "theta": 0.6,
+   "trung_binh": 0.594,
+   "trung_vi": 0.594,
+   "do_lech_chuan": 0.083,
+   "p5_p95": [
+    0.46,
+    0.732
+   ]
+  },
+  {
+   "T": 1000,
+   "theta": 0.0,
+   "trung_binh": -0.001,
+   "trung_vi": -0.001,
+   "do_lech_chuan": 0.04,
+   "p5_p95": [
+    -0.065,
+    0.064
+   ]
+  },
+  {
+   "T": 1000,
+   "theta": 0.3,
+   "trung_binh": 0.3,
+   "trung_vi": 0.301,
+   "do_lech_chuan": 0.036,
+   "p5_p95": [
+    0.241,
+    0.358
+   ]
+  },
+  {
+   "T": 1000,
+   "theta": 0.6,
+   "trung_binh": 0.601,
+   "trung_vi": 0.599,
+   "do_lech_chuan": 0.036,
+   "p5_p95": [
+    0.543,
+    0.662
+   ]
+  }
+ ],
+ "kiem_dinh_T55": [
+  {
+   "theta": 0.0,
+   "ty_le_bac_bo_muc_10pct": 0.09
+  },
+  {
+   "theta": 0.2,
+   "ty_le_bac_bo_muc_10pct": 0.268
+  },
+  {
+   "theta": 0.4,
+   "ty_le_bac_bo_muc_10pct": 0.623
+  },
+  {
+   "theta": 0.6,
+   "ty_le_bac_bo_muc_10pct": 0.795
+  }
+ ],
+ "do_vung_T1000": [
+  {
+   "tinh_huong": "e tự tương quan 0,7 (không vi phạm)",
+   "theta": 0.0,
+   "trung_binh": -0.0,
+   "do_lech_chuan": 0.052
+  },
+  {
+   "tinh_huong": "e tự tương quan 0,7 (không vi phạm)",
+   "theta": 0.4,
+   "trung_binh": 0.398,
+   "do_lech_chuan": 0.041
+  },
+  {
+   "tinh_huong": "GDP thật phản ứng với chỉ báo quý trước, hệ số 0,3 (vi phạm A4)",
+   "theta": 0.0,
+   "trung_binh": 0.416,
+   "do_lech_chuan": 0.034
+  },
+  {
+   "tinh_huong": "GDP thật phản ứng với chỉ báo quý trước, hệ số 0,3 (vi phạm A4)",
+   "theta": 0.4,
+   "trung_binh": 0.715,
+   "do_lech_chuan": 0.033
+  }
+ ],
+ "vi_du_so": {
+  "d0": 0.7143,
+  "d1": 0.4286,
+  "d2": 0.2571,
+  "dm1": 0.6571,
+  "theta": 0.5
+ }
+}
