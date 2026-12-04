@@ -73,11 +73,41 @@ def px_walk(path, depth=0, acc=None):
     return acc
 
 
-probes = {
-    "PX_Cong_nghiep": lambda: px_walk("Công nghiệp"),
-    "PX_Dau_tu": lambda: px_walk("Đầu tư")[:40],
-    "PX_Industry_en": lambda: json.loads(fetch("https://pxweb.nso.gov.vn/api/v1/en/Industry"))[:40],
-}
+import re, html as H
+def nso_search(q, page=1):
+    u = "https://www.nso.gov.vn/" + (f"page/{page}/" if page > 1 else "") + "?s=" + urllib.parse.quote(q)
+    h = fetch(u).decode("utf-8", "ignore")
+    return list(dict.fromkeys(re.findall(r'href="(https://www\.nso\.gov\.vn/(?:du-lieu-va-so-lieu-thong-ke|tin-tuc-thong-ke)/\d{4}/\d{2}/[^"]+)"', h)))
+
+
+def gdp_from(url):
+    t = H.unescape(re.sub(r"<[^>]+>", " ", fetch(url).decode("utf-8", "ignore")))
+    t = re.sub(r"\s+", " ", t)
+    m = re.findall(r"(?:Tổng sản phẩm trong nước|GDP)[^.%]{0,160}?quý\s*([IV]{1,3}|[1-4])[^.%]{0,60}?(\d{4})[^.%]{0,120}?tăng\s*(\d+[,.]\d+)\s*%", t)
+    return m[:3]
+
+
+def scan():
+    links = []
+    for q in ("thông cáo báo chí tình hình kinh tế xã hội quý", "Thông cáo báo chí kinh tế xã hội quý IV", "Báo cáo tình hình kinh tế xã hội quý"):
+        for pg in (1, 2):
+            try:
+                links += nso_search(q, pg)
+            except Exception as e:
+                links.append("LOI " + str(e)[:60])
+            time.sleep(1)
+    links = list(dict.fromkeys(links))
+    res = []
+    for u in [l for l in links if l.startswith("http") and ("quy" in l or "thong-cao" in l)][:14]:
+        try:
+            res.append({"url": u, "gdp": gdp_from(u)})
+        except Exception as e:
+            res.append({"url": u, "loi": str(e)[:80]})
+        time.sleep(1)
+    return {"so_link": len(links), "mau_link": links[:12], "trich": res}
+
+
+probes = {"NSO_trich_GDP_quy": scan}
 out = {"tao_luc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 for k, f in probes.items():
     try:
