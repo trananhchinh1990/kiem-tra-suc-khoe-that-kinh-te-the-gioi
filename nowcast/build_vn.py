@@ -10,6 +10,8 @@ import numpy as np
 
 UA = {"User-Agent": "Mozilla/5.0 (research; github actions)"}
 LOG = []
+FAIL = {}
+START = 2011  # tu 2011 Cuc Thong ke cong bo thong cao quy deu dan; truoc do so trich thieu va de nham
 
 
 def fetch(url, t=90, tries=3):
@@ -54,20 +56,28 @@ def text_of(html):
     return re.sub(r"\s+", " ", t)
 
 
+BAD = re.compile(r"tiêu dùng|khu vực|ngành|xuất khẩu|nhập khẩu|vốn|tích lũy|nông|công nghiệp|dịch vụ|thuế|đóng góp|thế giới|bình quân|GRDP|tỉnh|thành phố", re.I)
+
+
 def extract_gdp(text, y, q):
-    """So dau tien 'quy Q[/YYYY|nam YYYY] ... tang X%' sau lan nhac GDP dau tien."""
+    """So dau tien 'quy Q[/YYYY|nam YYYY] ... tang|giam X%' sau lan nhac GDP dau tien,
+    bo qua cum co tu chi thanh phan (tieu dung, khu vuc, nganh...)."""
     m0 = re.search(r"GDP|Tổng sản phẩm trong nước", text)
     if not m0:
         return None
-    sub = text[m0.start():m0.start() + 4000]
+    sub = text[m0.start():m0.start() + 5000]
     R = ROM[q]
     pat = (r"quý\s*" + R + r"(?![IVXivx])(?:\s*(?:/|năm)\s*" + str(y) + r")?"
-           r"[^%.;]{0,70}?tăng\s*(?:khoảng\s*)?(\d{1,2}[,.]\d{1,2})\s*%")
-    m = re.search(pat, sub, flags=re.I)
-    if not m:
-        return None
-    a = max(0, m.start() - 60)
-    return float(m.group(1).replace(",", ".")), sub[a:m.end() + 40]
+           r"([^%.;]{0,70}?)(tăng|giảm)\s*(?:cao\s*|mạnh\s*|khoảng\s*|ở mức\s*|tới\s*|đến\s*)?(\d{1,2}[,.]\d{1,2})\s*%")
+    for m in re.finditer(pat, sub, flags=re.I):
+        if BAD.search(m.group(1)) or BAD.search(sub[max(0, m.start() - 25):m.start()]):
+            continue
+        v = float(m.group(3).replace(",", "."))
+        if m.group(2).lower() == "giảm":
+            v = -v
+        a = max(0, m.start() - 60)
+        return v, sub[a:m.end() + 40]
+    return None
 
 
 def wp_search(q, maxpage=12):
@@ -103,12 +113,15 @@ def nso_gdp():
             continue
         r = extract_gdp(text_of(p["content"]["rendered"]), *tq)
         if not r:
+            FAIL.setdefault(f"{tq[0]}Q{tq[1]}", []).append(tt[:90] + " | " + p["link"])
             continue
         rank = 0 if "thông cáo" in tt.lower() else (1 if "báo cáo" in tt.lower() or tt.lower().startswith("tình hình") else 2)
         cand.setdefault(tq, []).append({"gia_tri": r[0], "trich": r[1], "tieu_de": tt, "link": p["link"],
                                         "ngay_dang": p["date"][:10], "hang": rank})
     rows = []
     for (y, q), cs in sorted(cand.items()):
+        if y < START:
+            continue
         cs.sort(key=lambda c: (c["hang"], c["ngay_dang"]))
         vals = sorted({c["gia_tri"] for c in cs})
         best = cs[0]
@@ -308,10 +321,16 @@ def main():
                 time.sleep(1)
         if not g:
             res["gia_duoc"].append({"ten": nm, "loi": "Chua tim thay GDP quy tren FRED"}); continue
-        try:
-            mo = fred(imp)
-        except Exception as e:
-            res["gia_duoc"].append({"ten": nm, "loi": f"{imp}: {str(e)[:60]}"}); continue
+        mo = None
+        for sid in (imp, "IMP" + cc, {"CN": "IMPCH", "DE": "IMPGE", "GB": "IMPUK"}.get(cc, "")):
+            if not sid:
+                continue
+            try:
+                mo = fred(sid); imp = sid; break
+            except Exception:
+                time.sleep(1)
+        if mo is None:
+            res["gia_duoc"].append({"ten": nm, "loi": "Chua tim thay chuoi nhap khau My tren FRED"}); continue
         lvq = {}
         for k, v in g[1].items():
             y, m = int(k[:4]), int(k[5:7]); lvq[(y, (m - 1) // 3 + 1)] = v
@@ -321,6 +340,9 @@ def main():
         res["gia_duoc"].append(r)
         time.sleep(1)
 
+    have = {r["quy"] for r in gdp}
+    res["vn_gdp_quy_thieu"] = {k: FAIL.get(k, ["khong thay bai nao"]) for k in
+                               [f"{y}Q{q}" for y in range(START, 2027) for q in (1, 2, 3, 4)] if k not in have and k <= max(have or ["0"])}
     res["nhat_ky"] = LOG
     json.dump(res, open("nowcast/vn_theta.json", "w"), ensure_ascii=False, indent=1)
     print("\n".join(LOG))
