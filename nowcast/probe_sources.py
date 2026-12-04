@@ -43,15 +43,26 @@ def comtrade(reporter, period):
     return [{"ky": r.get("period"), "gia_tri_usd": r.get("primaryValue")} for r in d][:3] or j.get("error") or "rong"
 
 
+import time
+def last(series):
+    try:
+        return dbnomics(series)
+    except Exception as e:
+        return str(e)[:120]
+
+
+def comtrade_slow(reporter, period):
+    time.sleep(8)
+    return comtrade(reporter, period)
+
+
 probes = {
-    "IFS_VN_quy": lambda: dbn_dims("IMF/IFS", {"REF_AREA": ["VN"], "FREQ": ["Q"]}),
-    "IFS_VN_thang": lambda: dbn_dims("IMF/IFS", {"REF_AREA": ["VN"], "FREQ": ["M"]}),
-    "Comtrade_TQ_nhap_tu_VN_2026-06": lambda: comtrade(156, "202606"),
-    "Comtrade_Nhat_nhap_tu_VN_2026-06": lambda: comtrade(392, "202606"),
-    "Comtrade_HanQuoc_nhap_tu_VN_2026-06": lambda: comtrade(410, "202606"),
-    "NSO_nso.gov.vn": lambda: {"bytes": len(fetch("https://www.nso.gov.vn/"))},
-    "NSO_gso.gov.vn_khong_www": lambda: {"bytes": len(fetch("https://gso.gov.vn/"))},
-    "Eurostat_nhap_tu_VN_chuoi": lambda: (lambda j: {"ky": sorted(j["dimension"]["time"]["category"]["index"], key=lambda k: j["dimension"]["time"]["category"]["index"][k])[-3:], "so_ky": len(j["value"])})(json.loads(fetch("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?format=JSON&lang=EN&partner=VN&sitc06=TOTAL&stk_flow=IMP&indic_et=TRD_VAL&freq=M&geo=EU27_2020&sinceTimePeriod=2010-01"))),
+    "IFS_moi_nhat": lambda: {k: last("IMF/IFS/" + k) for k in ("Q.VN.AIP_IX", "Q.VN.AIPEE_IX", "M.VN.AIP_IX", "M.VN.AIPEE_IX", "M.VN.PCPI_IX", "M.VN.TXG_FOB_USD", "Q.VN.TXG_FOB_USD", "Q.TH.NGDP_R_SA_XDC", "Q.MY.NGDP_R_XDC")},
+    "NSO_pxweb": lambda: {u: (lambda b: len(b))(fetch(u)) for u in ("https://pxweb.nso.gov.vn/pxweb/vi/", "https://www.nso.gov.vn/so-lieu-thong-ke/")},
+    "NSO_tin_GDP_quy": lambda: (lambda h: [m for m in __import__("re").findall(r'href="([^"]+)"[^>]*>([^<]{0,140}(?:GDP|tổng sản phẩm|TỔNG SẢN PHẨM)[^<]{0,80})<', h)][:15])(fetch("https://www.nso.gov.vn/?s=t%E1%BB%95ng+s%E1%BA%A3n+ph%E1%BA%A9m+qu%C3%BD").decode("utf-8", "ignore")),
+    "Comtrade_TQ_nhap_tu_VN_2025-12": lambda: comtrade_slow(156, "202512"),
+    "Comtrade_Nhat_nhap_tu_VN_2025-12": lambda: comtrade_slow(392, "202512"),
+    "Comtrade_HanQuoc_nhap_tu_VN_2025-12": lambda: comtrade_slow(410, "202512"),
 }
 out = {"tao_luc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 for k, f in probes.items():
