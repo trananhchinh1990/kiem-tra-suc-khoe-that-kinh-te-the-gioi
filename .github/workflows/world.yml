@@ -1,0 +1,18 @@
+name: Chi so the gioi
+on:
+  push:
+    branches: ["claude/do-lan-rong"]
+    paths: ["breadth/fetch_world.py"]
+  workflow_dispatch: {}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I breadth/fetch_world.py
+      - run: |
+          git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
+          git add breadth
+          git diff --cached --quiet || (git commit -m "Do lan rong: du lieu" && git pull --rebase && git push)
