@@ -2,7 +2,7 @@ name: Do lan rong - du lieu tung ma
 on:
   push:
     branches: ["claude/do-lan-rong"]
-    paths: ["breadth/*.py", ".github/workflows/breadth.yml"]
+    paths: ["breadth/fetch.py"]
   workflow_dispatch: {}
 permissions: {contents: write}
 jobs:
