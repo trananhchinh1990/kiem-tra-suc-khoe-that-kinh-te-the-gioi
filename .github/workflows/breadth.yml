@@ -1,0 +1,18 @@
+name: Do lan rong - du lieu tung ma
+on:
+  push:
+    branches: ["claude/do-lan-rong"]
+    paths: ["breadth/*.py", ".github/workflows/breadth.yml"]
+  workflow_dispatch: {}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I breadth/probe.py
+      - run: |
+          git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
+          git add breadth
+          git diff --cached --quiet || (git commit -m "Do lan rong: du lieu" && git pull --rebase && git push)
