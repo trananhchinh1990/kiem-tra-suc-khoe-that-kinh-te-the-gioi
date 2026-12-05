@@ -1,0 +1,1287 @@
+{
+ "uni type:STOCK~floor:HOSE": {
+  "n": 447,
+  "status": {
+   "listed": 412,
+   "delisted": 35
+  },
+  "floor": {
+   "HOSE": 447
+  },
+  "mau": [
+   {
+    "code": "BIC",
+    "type": "STOCK",
+    "floor": "HOSE",
+    "isin": "VN000000BIC1",
+    "status": "listed",
+    "companyName": "Tổng Công ty Cổ phần Bảo Hiểm Ngân hàng Đầu tư và Phát triển Việt Nam ",
+    "companyNameEng": "BIDV Insurance Corporation",
+    "shortName": "Bảo hiểm BIDV",
+    "shortNameEng": "BIDV Insurance",
+    "listedDate": "2011-09-06",
+    "companyId": "2917",
+    "taxCode": "0100931299",
+    "faceValue": 10000.0
+   },
+   {
+    "code": "SMB",
+    "type": "STOCK",
+    "floor": "HOSE",
+    "isin": "VN000000SMB9",
+    "status": "listed",
+    "companyName": "Công ty Cổ phần Bia Sài Gòn - Miền Trung ",
+    "companyNameEng": "Sai Gon - Mien Trung Beer Joint Stock Company",
+    "shortName": "Bia SG Miền Trung",
+    "shortNameEng": "Sai Gon - Mien Trung Beer",
+    "listedDate": "2018-08-03",
+    "delistedDate": "2018-07-16",
+    "companyId": "2968",
+    "taxCode": "4100739909",
+    "faceValue": 10000.0
+   }
+  ],
+  "mau_huy": [
+   {
+    "code": "TAC",
+    "type": "STOCK",
+    "floor": "HOSE",
+    "isin": "VN000000TAC0",
+    "status": "delisted",
+    "companyName": "Công ty Cổ phần Dầu thực vật Tường An",
+    "companyNameEng": "Tuong An Vegetable Oil Joint Stock Company",
+    "shortName": "Dầu Tường An",
+    "listedDate": "2006-12-26",
+    "delistedDate": "2022-05-20",
+    "companyId": "358",
+    "taxCode": "0303498754",
+    "faceValue": 10000.0
+   },
+   {
+    "code": "CLP",
+    "type": "STOCK",
+    "floor": "HOSE",
+    "status": "delisted",
+    "companyName": "Công ty Cổ phần Thủy sản Cửu Long",
+    "companyNameEng": "Cuu Long Seaproducts Company",
+    "listedDate": "2012-11-15",
+    "delistedDate": "2014-05-15",
+    "companyId": "3580",
+    "taxCode": "2100307704",
+    "faceValue": 10000.0
+   },
+   {
+    "code": "TIC",
+    "type": "STOCK",
+    "floor": "HOSE",
+    "isin": "VN000000TIC3",
+    "status": "delisted",
+    "companyName": "Công ty Cổ phần Đầu tư điện Tây Nguyên",
+    "companyNameEng": "Tay Nguyen Electricity Investment Joint Stock Company",
+    "shortName": "ĐT điện Tây Nguyên",
+    "listedDate": "2009-10-12",
+    "delistedDate": "2017-10-12",
+    "companyId": "2548",
+    "taxCode": "5900328272",
+    "faceValue": 10000.0
+   }
+  ]
+ },
+ "uni type:STOCK": {
+  "n": 5000,
+  "status": {
+   "OTC": 4435,
+   "listed": 442,
+   "delisted": 123
+  },
+  "floor": {
+   "OTC": 4435,
+   "UPCOM": 335,
+   "HOSE": 126,
+   "HNX": 104
+  },
+  "mau": [
+   {
+    "type": "STOCK",
+    "floor": "OTC",
+    "status": "OTC",
+    "companyName": "CTCP Đầu tư Bất động sản Cường Thịnh",
+    "companyId": "12980",
+    "faceValue": 0.0
+   },
+   {
+    "type": "STOCK",
+    "floor": "OTC",
+    "status": "OTC",
+    "companyName": "CTCP Tập Đoàn Đại Cường",
+    "companyId": "13026",
+    "faceValue": 0.0
+   }
+  ],
+  "mau_huy": [
+   {
+    "type": "STOCK",
+    "floor": "OTC",
+    "status": "OTC",
+    "companyName": "CTCP Đầu tư Bất động sản Cường Thịnh",
+    "companyId": "12980",
+    "faceValue": 0.0
+   },
+   {
+    "type": "STOCK",
+    "floor": "OTC",
+    "status": "OTC",
+    "companyName": "CTCP Tập Đoàn Đại Cường",
+    "companyId": "13026",
+    "faceValue": 0.0
+   },
+   {
+    "type": "STOCK",
+    "floor": "OTC",
+    "status": "OTC",
+    "companyName": "Công ty Cổ phần Khu Công nghiệp 1369",
+    "companyId": "13181",
+    "faceValue": 0.0
+   }
+  ]
+ },
+ "uni type:STOCK~status:delisted": {
+  "n": 458,
+  "status": {
+   "delisted": 458
+  },
+  "floor": {
+   "UPCOM": 363,
+   "HNX": 60,
+   "HOSE": 35
+  },
+  "mau": [
+   {
+    "code": "SPA",
+    "type": "STOCK",
+    "floor": "UPCOM",
+    "isin": "VN000000SPA4",
+    "status": "delisted",
+    "companyName": "Công ty cổ phần Bao bì Sài Gòn",
+    "companyNameEng": "SaiGon Packaging Joint Stock Company",
+    "shortName": "Bao bì Sài Gòn",
+    "listedDate": "2016-12-28",
+    "delistedDate": "2022-08-19",
+    "companyId": "1066",
+    "taxCode": "0301714946",
+    "faceValue": 10000.0
+   },
+   {
+    "code": "QBR",
+    "type": "STOCK",
+    "floor": "UPCOM",
+    "isin": "VN000000QBR2",
+    "status": "delisted",
+    "companyName": "Công ty cổ phần Đường sắt Quảng Bình",
+    "companyNameEng": "Quang Binh Railway Joint Stock Company",
+    "shortName": "Đ.sắt Quảng Bình",
+    "listedDate": "2016-11-09",
+    "delistedDate": "2021-08-13",
+    "companyId": "4931",
+    "taxCode": "3100213455",
+    "faceValue": 10000.0
+   }
+  ],
+  "mau_huy": [
+   {
+    "code": "SPA",
+    "type": "STOCK",
+    "floor": "UPCOM",
+    "isin": "VN000000SPA4",
+    "status": "delisted",
+    "companyName": "Công ty cổ phần Bao bì Sài Gòn",
+    "companyNameEng": "SaiGon Packaging Joint Stock Company",
+    "shortName": "Bao bì Sài Gòn",
+    "listedDate": "2016-12-28",
+    "delistedDate": "2022-08-19",
+    "companyId": "1066",
+    "taxCode": "0301714946",
+    "faceValue": 10000.0
+   },
+   {
+    "code": "QBR",
+    "type": "STOCK",
+    "floor": "UPCOM",
+    "isin": "VN000000QBR2",
+    "status": "delisted",
+    "companyName": "Công ty cổ phần Đường sắt Quảng Bình",
+    "companyNameEng": "Quang Binh Railway Joint Stock Company",
+    "shortName": "Đ.sắt Quảng Bình",
+    "listedDate": "2016-11-09",
+    "delistedDate": "2021-08-13",
+    "companyId": "4931",
+    "taxCode": "3100213455",
+    "faceValue": 10000.0
+   },
+   {
+    "code": "BLW",
+    "type": "STOCK",
+    "floor": "UPCOM",
+    "isin": "VN000000BLW3",
+    "status": "delisted",
+    "companyName": "Công ty cổ phần Cấp nước Bạc Liêu",
+    "companyNameEng": "Bac Lieu Water Supply Joint Stock Company",
+    "shortName": "Cấp nc Bạc Liêu",
+    "shortNameEng": "Bac Lieu Water",
+    "listedDate": "2018-10-19",
+    "delistedDate": "2024-02-20",
+    "companyId": "6026",
+    "taxCode": "1900605680",
+    "faceValue": 10000.0
+   }
+  ]
+ },
+ "dnse REE": {
+  "n": 3672,
+  "dau": [
+   [
+    "2012-03-20",
+    3.56,
+    699660
+   ],
+   [
+    "2012-03-21",
+    3.61,
+    1667880
+   ],
+   [
+    "2012-03-22",
+    3.64,
+    717000
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    44.2,
+    524400
+   ],
+   [
+    "2026-12-04",
+    43.9,
+    400800
+   ]
+  ]
+ },
+ "ssi REE": {
+  "n": 6413,
+  "dau": [
+   [
+    "2000-07-28",
+    0.66,
+    1000
+   ],
+   [
+    "2000-07-31",
+    0.67,
+    300
+   ],
+   [
+    "2000-08-02",
+    0.68,
+    100
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    44.2,
+    524400
+   ],
+   [
+    "2026-12-04",
+    43.9,
+    400800
+   ]
+  ]
+ },
+ "vndchart REE": {
+  "n": 3471,
+  "dau": [
+   [
+    "2013-01-02",
+    4.509,
+    421680
+   ],
+   [
+    "2013-01-03",
+    4.456,
+    624970
+   ],
+   [
+    "2013-01-04",
+    4.509,
+    314290
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    44.2,
+    524400
+   ],
+   [
+    "2026-12-04",
+    43.9,
+    400800
+   ]
+  ]
+ },
+ "finfo REE": {
+  "n": 3471,
+  "dau": [
+   {
+    "code": "REE",
+    "date": "2013-01-02",
+    "time": "14:01:04",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 16.6,
+    "ceilingPrice": 17.4,
+    "floorPrice": 15.8,
+    "open": 16.8,
+    "high": 17.1,
+    "low": 16.8,
+    "close": 17.0,
+    "average": 16.942,
+    "adOpen": 4.456,
+    "adHigh": 4.535,
+    "adLow": 4.456,
+    "adClose": 4.509,
+    "adAverage": 4.493,
+    "nmVolume": 421680.0,
+    "nmValue": 7144000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.4,
+    "adChange": 0.1061,
+    "pctChange": 2.4096
+   },
+   {
+    "code": "REE",
+    "date": "2013-01-03",
+    "time": "14:01:06",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 17.0,
+    "ceilingPrice": 17.8,
+    "floorPrice": 16.2,
+    "open": 16.9,
+    "high": 17.1,
+    "low": 16.7,
+    "close": 16.8,
+    "average": 16.863,
+    "adOpen": 4.482,
+    "adHigh": 4.535,
+    "adLow": 4.429,
+    "adClose": 4.456,
+    "adAverage": 4.472,
+    "nmVolume": 624970.0,
+    "nmValue": 10539000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": -0.2,
+    "adChange": -0.053,
+    "pctChange": -1.1765
+   }
+  ],
+  "cuoi": [
+   {
+    "code": "REE",
+    "date": "2026-12-04",
+    "time": "15:12:07",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 44.2,
+    "ceilingPrice": 47.25,
+    "floorPrice": 41.15,
+    "open": 43.9,
+    "high": 44.4,
+    "low": 43.7,
+    "close": 43.9,
+    "average": 44.034,
+    "adOpen": 43.9,
+    "adHigh": 44.4,
+    "adLow": 43.7,
+    "adClose": 43.9,
+    "adAverage": 44.034,
+    "nmVolume": 400800.0,
+    "nmValue": 17648915000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": -0.3,
+    "adChange": -0.3,
+    "pctChange": -0.6787
+   }
+  ]
+ },
+ "dnse FPT": {
+  "n": 3672,
+  "dau": [
+   [
+    "2012-03-20",
+    4.43,
+    94310
+   ],
+   [
+    "2012-03-21",
+    4.43,
+    145260
+   ],
+   [
+    "2012-03-22",
+    4.35,
+    90050
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    45.6,
+    14287600
+   ],
+   [
+    "2026-12-04",
+    46.8,
+    17678400
+   ]
+  ]
+ },
+ "ssi FPT": {
+  "n": 4975,
+  "dau": [
+   [
+    "2006-12-13",
+    8.55,
+    83530
+   ],
+   [
+    "2006-12-14",
+    8.98,
+    280710
+   ],
+   [
+    "2006-12-15",
+    9.43,
+    265300
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    45.6,
+    14287600
+   ],
+   [
+    "2026-12-04",
+    46.8,
+    17678400
+   ]
+  ]
+ },
+ "vndchart FPT": {
+  "n": 3471,
+  "dau": [
+   [
+    "2013-01-02",
+    3.582,
+    380320
+   ],
+   [
+    "2013-01-03",
+    3.533,
+    366960
+   ],
+   [
+    "2013-01-04",
+    3.582,
+    278020
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    45.6,
+    14287600
+   ],
+   [
+    "2026-12-04",
+    46.8,
+    17678400
+   ]
+  ]
+ },
+ "finfo FPT": {
+  "n": 3471,
+  "dau": [
+   {
+    "code": "FPT",
+    "date": "2013-01-02",
+    "time": "14:01:04",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 35.2,
+    "ceilingPrice": 36.9,
+    "floorPrice": 33.5,
+    "open": 35.3,
+    "high": 36.6,
+    "low": 35.3,
+    "close": 36.4,
+    "average": 36.149,
+    "adOpen": 3.474,
+    "adHigh": 3.602,
+    "adLow": 3.474,
+    "adClose": 3.582,
+    "adAverage": 3.558,
+    "nmVolume": 380320.0,
+    "nmValue": 13748000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 1.2,
+    "adChange": 0.1181,
+    "pctChange": 3.4091
+   },
+   {
+    "code": "FPT",
+    "date": "2013-01-03",
+    "time": "14:01:06",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 36.4,
+    "ceilingPrice": 38.2,
+    "floorPrice": 34.6,
+    "open": 36.4,
+    "high": 36.6,
+    "low": 35.3,
+    "close": 35.9,
+    "average": 36.061,
+    "adOpen": 3.582,
+    "adHigh": 3.602,
+    "adLow": 3.474,
+    "adClose": 3.533,
+    "adAverage": 3.549,
+    "nmVolume": 366960.0,
+    "nmValue": 13233000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": -0.5,
+    "adChange": -0.0492,
+    "pctChange": -1.3736
+   }
+  ],
+  "cuoi": [
+   {
+    "code": "FPT",
+    "date": "2026-12-04",
+    "time": "15:12:07",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 45.6,
+    "ceilingPrice": 48.75,
+    "floorPrice": 42.45,
+    "open": 45.6,
+    "high": 47.35,
+    "low": 45.6,
+    "close": 46.8,
+    "average": 46.713,
+    "adOpen": 45.6,
+    "adHigh": 47.35,
+    "adLow": 45.6,
+    "adClose": 46.8,
+    "adAverage": 46.713,
+    "nmVolume": 17678400.0,
+    "nmValue": 825802810000.0,
+    "ptVolume": 210000.0,
+    "ptValue": 9590000000.0,
+    "change": 1.2,
+    "adChange": 1.2,
+    "pctChange": 2.6316
+   }
+  ]
+ },
+ "dnse VIC": {
+  "n": 3672,
+  "dau": [
+   [
+    "2012-03-20",
+    8.33,
+    130940
+   ],
+   [
+    "2012-03-21",
+    8.33,
+    144040
+   ],
+   [
+    "2012-03-22",
+    8.33,
+    123360
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    236,
+    3801500
+   ],
+   [
+    "2026-12-04",
+    236,
+    975000
+   ]
+  ]
+ },
+ "ssi VIC": {
+  "n": 4785,
+  "dau": [
+   [
+    "2007-09-19",
+    2.44,
+    307840
+   ],
+   [
+    "2007-09-20",
+    2.56,
+    794790
+   ],
+   [
+    "2007-09-21",
+    2.67,
+    1224660
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    236,
+    3801500
+   ],
+   [
+    "2026-12-04",
+    236,
+    975000
+   ]
+  ]
+ },
+ "vndchart VIC": {
+  "n": 3471,
+  "dau": [
+   [
+    "2013-01-02",
+    8.47,
+    106720
+   ],
+   [
+    "2013-01-03",
+    8.47,
+    118830
+   ],
+   [
+    "2013-01-04",
+    8.47,
+    162880
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    236.0,
+    3801500
+   ],
+   [
+    "2026-12-04",
+    236.0,
+    975000
+   ]
+  ]
+ },
+ "finfo VIC": {
+  "n": 3471,
+  "dau": [
+   {
+    "code": "VIC",
+    "date": "2013-01-02",
+    "time": "14:01:04",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 80.0,
+    "ceilingPrice": 84.0,
+    "floorPrice": 76.0,
+    "open": 79.5,
+    "high": 82.0,
+    "low": 79.0,
+    "close": 80.0,
+    "average": 80.622,
+    "adOpen": 8.417,
+    "adHigh": 8.681,
+    "adLow": 8.364,
+    "adClose": 8.47,
+    "adAverage": 8.535,
+    "nmVolume": 106720.0,
+    "nmValue": 8604000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.0,
+    "adChange": 0.0,
+    "pctChange": 0.0
+   },
+   {
+    "code": "VIC",
+    "date": "2013-01-03",
+    "time": "14:01:06",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 80.0,
+    "ceilingPrice": 84.0,
+    "floorPrice": 76.0,
+    "open": 80.0,
+    "high": 80.0,
+    "low": 79.0,
+    "close": 80.0,
+    "average": 79.702,
+    "adOpen": 8.47,
+    "adHigh": 8.47,
+    "adLow": 8.364,
+    "adClose": 8.47,
+    "adAverage": 8.438,
+    "nmVolume": 118830.0,
+    "nmValue": 9471000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.0,
+    "adChange": 0.0,
+    "pctChange": 0.0
+   }
+  ],
+  "cuoi": [
+   {
+    "code": "VIC",
+    "date": "2026-12-04",
+    "time": "15:12:07",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 236.0,
+    "ceilingPrice": 252.5,
+    "floorPrice": 219.5,
+    "open": 237.0,
+    "high": 238.3,
+    "low": 235.5,
+    "close": 236.0,
+    "average": 236.515,
+    "adOpen": 237.0,
+    "adHigh": 238.3,
+    "adLow": 235.5,
+    "adClose": 236.0,
+    "adAverage": 236.515,
+    "nmVolume": 975000.0,
+    "nmValue": 230601700000.0,
+    "ptVolume": 80000.0,
+    "ptValue": 17612000000.0,
+    "change": 0.0,
+    "adChange": 0.0,
+    "pctChange": 0.0
+   }
+  ]
+ },
+ "dnse FLC": {
+  "loi": "<HTTPError 400: 'Bad Request'>"
+ },
+ "ssi FLC": {
+  "n": 2722,
+  "dau": [
+   [
+    "2011-10-05",
+    9.29,
+    1004400
+   ],
+   [
+    "2011-10-06",
+    8.55,
+    1100
+   ],
+   [
+    "2011-10-07",
+    9.12,
+    181500
+   ]
+  ],
+  "cuoi": [
+   [
+    "2022-09-07",
+    3.34,
+    22111200
+   ],
+   [
+    "2022-09-08",
+    3.57,
+    18416200
+   ]
+  ]
+ },
+ "vndchart FLC": {
+  "n": 0,
+  "dau": [],
+  "cuoi": []
+ },
+ "finfo FLC": {
+  "n": 3228,
+  "dau": [
+   {
+    "code": "FLC",
+    "date": "2013-01-02",
+    "time": "14:01:07",
+    "floor": "HNX",
+    "type": "STOCK",
+    "basicPrice": 6.9,
+    "ceilingPrice": 7.3,
+    "floorPrice": 6.5,
+    "open": 7.0,
+    "high": 7.3,
+    "low": 6.8,
+    "close": 7.3,
+    "average": 7.3,
+    "adOpen": 4.015,
+    "adHigh": 4.188,
+    "adLow": 3.902,
+    "adClose": 4.188,
+    "adAverage": 4.188,
+    "nmVolume": 3059800.0,
+    "nmValue": 21679820000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.4,
+    "adChange": 0.2295,
+    "pctChange": 5.7971
+   },
+   {
+    "code": "FLC",
+    "date": "2013-01-03",
+    "time": "14:01:10",
+    "floor": "HNX",
+    "type": "STOCK",
+    "basicPrice": 7.3,
+    "ceilingPrice": 7.8,
+    "floorPrice": 6.8,
+    "open": 7.5,
+    "high": 7.8,
+    "low": 7.1,
+    "close": 7.7,
+    "average": 7.6,
+    "adOpen": 4.304,
+    "adHigh": 4.476,
+    "adLow": 4.074,
+    "adClose": 4.418,
+    "adAverage": 4.36,
+    "nmVolume": 3273500.0,
+    "nmValue": 24516160000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.4,
+    "adChange": 0.2295,
+    "pctChange": 5.4795
+   }
+  ],
+  "cuoi": [
+   {
+    "code": "FLC",
+    "date": "2025-12-30",
+    "time": "15:12:02",
+    "floor": "UPCOM",
+    "type": "STOCK",
+    "basicPrice": 3.5,
+    "ceilingPrice": 4.9,
+    "floorPrice": 2.1,
+    "open": 3.5,
+    "high": 3.5,
+    "low": 3.5,
+    "close": 3.5,
+    "average": 3.5,
+    "adOpen": 3.5,
+    "adHigh": 3.5,
+    "adLow": 3.5,
+    "adClose": 3.5,
+    "adAverage": 3.5,
+    "nmVolume": 0.0,
+    "nmValue": 0.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.0,
+    "adChange": 0.0,
+    "pctChange": 0.0
+   }
+  ]
+ },
+ "dnse HAG": {
+  "n": 3672,
+  "dau": [
+   [
+    "2012-03-20",
+    20.0901162,
+    835020
+   ],
+   [
+    "2012-03-21",
+    20.0901162,
+    1577050
+   ],
+   [
+    "2012-03-22",
+    20.71146,
+    823560
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    13.8,
+    2992700
+   ],
+   [
+    "2026-12-04",
+    13.75,
+    2035600
+   ]
+  ]
+ },
+ "ssi HAG": {
+  "n": 4471,
+  "dau": [
+   [
+    "2008-12-22",
+    38.11,
+    2830
+   ],
+   [
+    "2008-12-23",
+    39.69,
+    3010
+   ],
+   [
+    "2008-12-24",
+    41.68,
+    1000
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    13.8,
+    2992700
+   ],
+   [
+    "2026-12-04",
+    13.75,
+    2035600
+   ]
+  ]
+ },
+ "vndchart HAG": {
+  "n": 3471,
+  "dau": [
+   [
+    "2013-01-02",
+    17.703,
+    1522450
+   ],
+   [
+    "2013-01-03",
+    17.941,
+    892500
+   ],
+   [
+    "2013-01-04",
+    18.655,
+    1558730
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    13.8,
+    2992700
+   ],
+   [
+    "2026-12-04",
+    13.75,
+    2035600
+   ]
+  ]
+ },
+ "finfo HAG": {
+  "n": 3471,
+  "dau": [
+   {
+    "code": "HAG",
+    "date": "2013-01-02",
+    "time": "14:01:04",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 21.6,
+    "ceilingPrice": 22.6,
+    "floorPrice": 20.6,
+    "open": 21.8,
+    "high": 22.6,
+    "low": 21.7,
+    "close": 22.3,
+    "average": 22.208,
+    "adOpen": 17.305,
+    "adHigh": 17.941,
+    "adLow": 17.226,
+    "adClose": 17.703,
+    "adAverage": 17.63,
+    "nmVolume": 1522450.0,
+    "nmValue": 33811000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.7,
+    "adChange": 0.5557,
+    "pctChange": 3.2407
+   },
+   {
+    "code": "HAG",
+    "date": "2013-01-03",
+    "time": "14:01:06",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 22.3,
+    "ceilingPrice": 23.4,
+    "floorPrice": 21.2,
+    "open": 22.3,
+    "high": 22.8,
+    "low": 21.8,
+    "close": 22.6,
+    "average": 22.426,
+    "adOpen": 17.703,
+    "adHigh": 18.1,
+    "adLow": 17.305,
+    "adClose": 17.941,
+    "adAverage": 17.803,
+    "nmVolume": 892500.0,
+    "nmValue": 20015000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 0.3,
+    "adChange": 0.2382,
+    "pctChange": 1.3453
+   }
+  ],
+  "cuoi": [
+   {
+    "code": "HAG",
+    "date": "2026-12-04",
+    "time": "15:12:06",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 13.8,
+    "ceilingPrice": 14.75,
+    "floorPrice": 12.85,
+    "open": 13.8,
+    "high": 13.8,
+    "low": 13.65,
+    "close": 13.75,
+    "average": 13.723,
+    "adOpen": 13.8,
+    "adHigh": 13.8,
+    "adLow": 13.65,
+    "adClose": 13.75,
+    "adAverage": 13.723,
+    "nmVolume": 2035600.0,
+    "nmValue": 27934315000.0,
+    "ptVolume": 160000.0,
+    "ptValue": 2208000000.0,
+    "change": -0.05,
+    "adChange": -0.05,
+    "pctChange": -0.3623
+   }
+  ]
+ },
+ "dnse KDC": {
+  "n": 3672,
+  "dau": [
+   [
+    "2012-03-20",
+    10.05,
+    90410
+   ],
+   [
+    "2012-03-21",
+    10.07,
+    264590
+   ],
+   [
+    "2012-03-22",
+    10.07,
+    93570
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    50,
+    59300
+   ],
+   [
+    "2026-12-04",
+    50,
+    30100
+   ]
+  ]
+ },
+ "ssi KDC": {
+  "n": 5227,
+  "dau": [
+   [
+    "2005-12-12",
+    3.84,
+    13020
+   ],
+   [
+    "2005-12-13",
+    4.01,
+    47140
+   ],
+   [
+    "2005-12-14",
+    3.91,
+    29540
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    50,
+    59300
+   ],
+   [
+    "2026-12-04",
+    50,
+    30100
+   ]
+  ]
+ },
+ "vndchart KDC": {
+  "n": 3471,
+  "dau": [
+   [
+    "2013-01-02",
+    12.625,
+    38380
+   ],
+   [
+    "2013-01-03",
+    12.41,
+    28040
+   ],
+   [
+    "2013-01-04",
+    12.471,
+    31860
+   ]
+  ],
+  "cuoi": [
+   [
+    "2026-12-03",
+    50.0,
+    59300
+   ],
+   [
+    "2026-12-04",
+    50.0,
+    30100
+   ]
+  ]
+ },
+ "finfo KDC": {
+  "n": 3471,
+  "dau": [
+   {
+    "code": "KDC",
+    "date": "2013-01-02",
+    "time": "14:01:04",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 40.0,
+    "ceilingPrice": 42.0,
+    "floorPrice": 38.0,
+    "open": 38.8,
+    "high": 41.0,
+    "low": 38.8,
+    "close": 41.0,
+    "average": 40.568,
+    "adOpen": 11.948,
+    "adHigh": 12.625,
+    "adLow": 11.948,
+    "adClose": 12.625,
+    "adAverage": 12.492,
+    "nmVolume": 38380.0,
+    "nmValue": 1557000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": 1.0,
+    "adChange": 0.3079,
+    "pctChange": 2.5
+   },
+   {
+    "code": "KDC",
+    "date": "2013-01-03",
+    "time": "14:01:06",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 41.0,
+    "ceilingPrice": 43.0,
+    "floorPrice": 39.0,
+    "open": 40.0,
+    "high": 40.3,
+    "low": 39.5,
+    "close": 40.3,
+    "average": 40.157,
+    "adOpen": 12.317,
+    "adHigh": 12.41,
+    "adLow": 12.163,
+    "adClose": 12.41,
+    "adAverage": 12.366,
+    "nmVolume": 28040.0,
+    "nmValue": 1126000000.0,
+    "ptVolume": 0.0,
+    "ptValue": 0.0,
+    "change": -0.7,
+    "adChange": -0.2156,
+    "pctChange": -1.7073
+   }
+  ],
+  "cuoi": [
+   {
+    "code": "KDC",
+    "date": "2026-12-04",
+    "time": "15:12:06",
+    "floor": "HOSE",
+    "type": "STOCK",
+    "basicPrice": 50.0,
+    "ceilingPrice": 53.5,
+    "floorPrice": 46.5,
+    "open": 50.0,
+    "high": 50.0,
+    "low": 49.3,
+    "close": 50.0,
+    "average": 49.961,
+    "adOpen": 50.0,
+    "adHigh": 50.0,
+    "adLow": 49.3,
+    "adClose": 50.0,
+    "adAverage": 49.961,
+    "nmVolume": 30100.0,
+    "nmValue": 1503820000.0,
+    "ptVolume": 1120000.0,
+    "ptValue": 56000000000.0,
+    "change": 0.0,
+    "adChange": 0.0,
+    "pctChange": 0.0
+   }
+  ]
+ }
+}
