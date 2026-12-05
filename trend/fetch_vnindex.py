@@ -1,0 +1,60 @@
+"""Lay VN-Index ngay tu nhieu nguon, gom ve gia dong cua cuoi thang.
+Moi nguon luu rieng de doi chieu cheo. Nguon nao loi thi ghi loi, khong bia."""
+import json, time, datetime as dt, urllib.request, traceback
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
+def get(url, t=60):
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as e:
+            err = e; time.sleep(3)
+    raise err
+def monthly(daily):  # daily: {YYYY-MM-DD: close}
+    m = {}
+    for d in sorted(daily):
+        m[d[:7]] = daily[d]
+    return m
+out, log = {}, []
+# 1. Yahoo
+try:
+    j = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%5EVNINDEX.VN?period1=946684800&period2=%d&interval=1d" % int(time.time())))
+    r = j["chart"]["result"][0]; c = r["indicators"]["quote"][0]["close"]
+    daily = {dt.datetime.utcfromtimestamp(t + 7*3600).strftime("%Y-%m-%d"): v for t, v in zip(r["timestamp"], c) if v}
+    out["yahoo"] = {"url": "query1.finance.yahoo.com ^VNINDEX.VN", "thang": monthly(daily), "so_ngay": len(daily)}
+except Exception as e: log.append("yahoo: %r" % e)
+# 2. CafeF lich su gia
+try:
+    daily = {}
+    for p in range(1, 12):
+        j = json.loads(get("https://s.cafef.vn/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VNINDEX&StartDate=&EndDate=&PageIndex=%d&PageSize=1000" % p))
+        rows = j["Data"]["Data"]
+        if not rows: break
+        for x in rows:
+            d = dt.datetime.strptime(x["Ngay"], "%d/%m/%Y").strftime("%Y-%m-%d")
+            daily[d] = float(x["GiaDongCua"])
+    if daily: out["cafef"] = {"url": "s.cafef.vn PriceHistory VNINDEX", "thang": monthly(daily), "so_ngay": len(daily)}
+    else: log.append("cafef: rong")
+except Exception as e: log.append("cafef: %r" % e)
+# 3. Stooq
+try:
+    txt = get("https://stooq.com/q/d/l/?s=%5Evnindex&i=d")
+    daily = {}
+    for line in txt.splitlines()[1:]:
+        f = line.split(",")
+        if len(f) >= 5 and f[4]: daily[f[0]] = float(f[4])
+    if daily: out["stooq"] = {"url": "stooq ^vnindex", "thang": monthly(daily), "so_ngay": len(daily)}
+    else: log.append("stooq: rong: " + txt[:80])
+except Exception as e: log.append("stooq: %r" % e)
+# 4. vnstock (VCI)
+try:
+    import subprocess, sys
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vnstock"], check=True)
+    from vnstock import Vnstock
+    df = Vnstock().stock(symbol="VNINDEX", source="VCI").quote.history(start="2000-07-01", end=dt.date.today().isoformat(), interval="1D")
+    daily = {str(t)[:10]: float(c) for t, c in zip(df["time"], df["close"])}
+    if daily: out["vnstock_vci"] = {"url": "vnstock VCI", "thang": monthly(daily), "so_ngay": len(daily)}
+except Exception as e: log.append("vnstock: %r" % e)
+json.dump({"tao_luc": dt.datetime.utcnow().isoformat() + "Z", "nguon": out, "loi": log},
+          open("trend/vnindex_month.json", "w"), ensure_ascii=False, indent=1)
+print({k: (v["so_ngay"], min(v["thang"]), max(v["thang"])) for k, v in out.items()}, log)
