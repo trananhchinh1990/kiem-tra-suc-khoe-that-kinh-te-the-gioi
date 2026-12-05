@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -I breadth/probe.py
+      - run: python3 -I breadth/fetch.py
       - run: |
           git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
           git add breadth
