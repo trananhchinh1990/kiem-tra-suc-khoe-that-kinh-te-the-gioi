@@ -1,0 +1,10 @@
+{
+ "tao_luc": "2026-12-05T07:40:12.878470Z",
+ "nguon": {},
+ "loi": [
+  "yahoo: TypeError('not enough arguments for format string')",
+  "cafef: TypeError(\"'NoneType' object is not subscriptable\")",
+  "stooq: ValueError(\"could not convert string to float: 'e.encode(c+n))'\")",
+  "vnstock: CalledProcessError(1, ['/usr/bin/python3', '-m', 'pip', 'install', '-q', 'vnstock'])"
+ ]
+}
