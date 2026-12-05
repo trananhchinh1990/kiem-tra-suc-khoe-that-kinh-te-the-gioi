@@ -18,7 +18,7 @@ def monthly(daily):  # daily: {YYYY-MM-DD: close}
 out, log = {}, []
 # 1. Yahoo
 try:
-    j = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%5EVNINDEX.VN?period1=946684800&period2=%d&interval=1d" % int(time.time())))
+    j = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%5EVNINDEX.VN?period1=946684800&period2=" + str(int(time.time())) + "&interval=1d"))
     r = j["chart"]["result"][0]; c = r["indicators"]["quote"][0]["close"]
     daily = {dt.datetime.utcfromtimestamp(t + 7*3600).strftime("%Y-%m-%d"): v for t, v in zip(r["timestamp"], c) if v}
     out["yahoo"] = {"url": "query1.finance.yahoo.com ^VNINDEX.VN", "thang": monthly(daily), "so_ngay": len(daily)}
@@ -28,6 +28,7 @@ try:
     daily = {}
     for p in range(1, 12):
         j = json.loads(get("https://s.cafef.vn/Ajax/PageNew/DataHistory/PriceHistory.ashx?Symbol=VNINDEX&StartDate=&EndDate=&PageIndex=%d&PageSize=1000" % p))
+        if not j.get("Data"): log.append("cafef raw: " + json.dumps(j)[:200]); break
         rows = j["Data"]["Data"]
         if not rows: break
         for x in rows:
@@ -46,10 +47,19 @@ try:
     if daily: out["stooq"] = {"url": "stooq ^vnindex", "thang": monthly(daily), "so_ngay": len(daily)}
     else: log.append("stooq: rong: " + txt[:80])
 except Exception as e: log.append("stooq: %r" % e)
+# 5. API kieu TradingView (t, c)
+for name, base in [("vndirect", "https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX&from=946684800&to="),
+                   ("ssi", "https://iboard-api.ssi.com.vn/statistics/charts/history?resolution=1D&symbol=VNINDEX&from=946684800&to=")]:
+    try:
+        j = json.loads(get(base + str(int(time.time()))))
+        j = j.get("data", j)
+        daily = {dt.datetime.utcfromtimestamp(int(t) + 7*3600).strftime("%Y-%m-%d"): float(c) for t, c in zip(j["t"], j["c"])}
+        if daily: out[name] = {"url": base.split("?")[0], "thang": monthly(daily), "so_ngay": len(daily)}
+    except Exception as e: log.append(name + ": %r" % e)
 # 4. vnstock (VCI)
 try:
     import subprocess, sys
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "vnstock"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "vnstock"], check=True)
     from vnstock import Vnstock
     df = Vnstock().stock(symbol="VNINDEX", source="VCI").quote.history(start="2000-07-01", end=dt.date.today().isoformat(), interval="1D")
     daily = {str(t)[:10]: float(c) for t, c in zip(df["time"], df["close"])}
