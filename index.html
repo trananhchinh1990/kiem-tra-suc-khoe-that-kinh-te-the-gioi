@@ -108,6 +108,10 @@ footer{padding:0 0 30px;color:var(--mut);font-size:12px}
   <div class="note">Áp dụng chương 4 luận văn. Nếu số GDP công bố bị làm mượt, nó sẽ "nhớ" quý trước: đi cùng chỉ báo đo độc lập của <b>quý trước</b> nhiều hơn của <b>quý sau</b>. Đo độ lệch đó: θ = (d₋₁ − d₁) ÷ (d₀ − d₂), với d<sub>m</sub> = hiệp phương sai giữa GDP quý t và chỉ báo quý t+m. θ = 0: không làm mượt; θ = 0,5: mỗi quý công bố giữ lại một nửa quý trước.</div>
   <div class="kpi" id="smk"></div><div id="smv"></div><div class="tw" id="smt" style="margin-top:10px"></div><div id="smc" style="margin-top:10px"></div>
   <details class="info"><summary>ⓘ Bảng kiểm tay: GDP quý lần công bố đầu, trích nguyên văn từ thông cáo Cục Thống kê</summary><div class="tw" id="smg"></div></details></div>
+<div class="card"><h2>Quy tắc xu hướng VN-Index: trung bình động có phải tốt nhất?</h2><div class="asof" id="trasof"></div>
+  <div class="note">Áp dụng chương 5 luận văn. Một dòng công thức: <b>S = (p<sub>t</sub> − p<sub>t−3</sub>)/3 + (p<sub>t−3</sub> − p<sub>t−9</sub>)/6</b> (p = log giá cuối tháng); S &lt; 0 thì ra. Định lý: với cùng độ trễ, quy tắc "hai bậc" này là quy tắc ít báo nhầm nhất, còn trung bình động 10 tháng nằm dưới biên. Câu hỏi: trên VN-Index thật có thấy khác biệt không?</div>
+  <div class="tw" id="trt" style="margin-top:8px"></div><div id="trc" style="margin-top:10px;position:relative"></div><div id="trv"></div></div>
+
  <div class="card"><h2>Bộ 3 chỉ số lõi theo số chính thức Việt Nam, 2016–2026</h2>
   <div class="note">Điểm 0–100 theo mốc xấu/tốt. Điện so GDP đo độ thật; ICOR và tín dụng/GDP đo độ bền. "–" = Chưa tìm thấy, không ngoại suy.</div>
   <div class="leg"><span><b style="color:var(--good)">▲</b> Tốt (≥60)</span><span><b style="color:var(--acc)">●</b> Trung bình (30–60)</span><span><b style="color:var(--bad)">▼</b> Kém (&lt;30)</span><span>– Chưa tìm thấy</span></div>
@@ -487,6 +491,33 @@ function renderSM(){if(!$("#smk"))return;if(!NC){$("#smk").innerHTML='<div class
  $("#smg").innerHTML=`<table><tr><th>Quý</th><th>% so cùng kỳ</th><th style="text-align:left">Trích nguyên văn</th><th>Nguồn</th></tr>`+
   G.map(r=>`<tr><td>${r.quy}</td><td>${f(r.gdp_yoy,"%",2)}</td><td style="text-align:left;white-space:normal;font-size:12px">…${r.trich.replace(/</g,"&lt;")}…</td><td><a href="${r.nguon}" target="_blank" rel="noopener">mở</a></td></tr>`).join("")+
   Object.entries(miss).map(([q,l])=>`<tr><td>${q}</td><td>Chưa tìm thấy</td><td style="text-align:left;white-space:normal;font-size:12px">Bộ trích tự động không đọc được câu GDP; cần kiểm tay</td><td>${l[0]&&l[0].includes("http")?`<a href="${l[0].split(" | ")[1]}" target="_blank" rel="noopener">mở</a>`:"–"}</td></tr>`).join("")+`</table>`}
+let TR=null;
+function renderTR(){const el=$("#trt");if(!el)return;if(!TR){el.innerHTML='<div class="note">Chưa tải được kết quả (trend/vn_trend.json).</div>';return}
+ const R=TR.quy_tac,names=Object.keys(R),M=TR.thang,last=M[M.length-1],fm=m=>m.slice(5)+"/"+m.slice(0,4);
+ $("#trasof").textContent=`VN-Index cuối tháng ${fm(TR.tu)} – ${fm(last)} · nguồn: API biểu đồ DNSE (trước 08/2017) + VNDirect (từ 08/2017), lấy qua GitHub Actions; đối chiếu chéo với SSI`;
+ const cur=n=>{const S=R[n].S;const neg=S[S.length-1]<0;let i=S.length-1;while(i>0&&(S[i-1]<0)===neg)i--;return (neg?'<b style="color:var(--bad)">RA</b>':'<b style="color:var(--good)">GIỮ</b>')+` từ ${fm(M[i+9])}`};
+ el.innerHTML=`<table><tr><th>Quy tắc</th><th>Bắt được đợt giảm ≥25%</th><th>Báo nhầm / số lần ra</th><th>Trễ từ đỉnh (tháng, trung vị)</th><th>Tín hiệu cuối ${fm(last)}</th></tr>`+
+  names.map(n=>`<tr${n.startsWith("Hai")?' style="font-weight:600"':""}><td>${n}</td><td>${R[n].bat_duoc}/${R[n].so_dot}</td><td>${R[n].bao_nham}/${R[n].so_lan_ra}</td><td>${String(R[n].tre_trung_vi_thang).replace(".",",")}</td><td>${cur(n)}</td></tr>`).join("")+`</table>
+  <div class="note">"Bắt được" = tránh ≥50% mức giảm đỉnh→đáy. "Báo nhầm" = ra rồi phải vào lại ở giá cao hơn. Tham số cố định trước (cửa sổ 10 tháng), không tối ưu. Đợt giảm: ${TR.dot_giam.map(d=>fm(d[0])+"→"+fm(d[1])+" ("+String(d[2]).replace(".",",")+"%)").join("; ")}.</div>`;
+ // Bieu do: gia log + 2 dai "dang ra"
+ const nar=innerWidth<760,w=nar?420:760,h=330,m={l:52,r:14,t:10,b:92},G=TR.gia,N=G.length;
+ const X=i=>m.l+i/(N-1)*(w-m.l-m.r),ly=Math.log,y0=ly(Math.min(...G)*0.9),y1=ly(Math.max(...G)*1.1),Y=v=>m.t+(y1-ly(v))/(y1-y0)*(h-m.t-m.b);
+ let g="";[100,200,500,1000,2000].forEach(v=>{if(ly(v)>y0&&ly(v)<y1)g+=`<line class="grid" x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString("vi-VN")}</text>`});
+ TR.dot_giam.forEach(d=>{const a=M.indexOf(d[0]),b=M.indexOf(d[1]);g+=`<rect x="${X(a)}" y="${m.t}" width="${X(b)-X(a)}" height="${h-m.t-m.b}" style="fill:var(--sk)"/>`});
+ for(let yr=2002;yr<=+last.slice(0,4);yr+=nar?6:4){const i=M.indexOf(yr+"-01");if(i>=0)g+=`<text class="ax" x="${X(i)}" y="${h-m.b+16}" text-anchor="middle">${yr}</text>`}
+ g+=`<path d="${G.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join("")}" fill="none" style="stroke:var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
+ const bands=[["Trung bình động 10 tháng","TB động 10th: ra"],["Hai bậc (3|6)","Hai bậc: ra"]];
+ bands.forEach(([n,lab],k)=>{const yb=h-m.b+36+k*26,S=R[n].S,bw=(w-m.l-m.r)/(N-1);g+=`<text class="ax" x="${m.l}" y="${yb-3}">${lab}</text>`;
+  S.forEach((v,j)=>{if(v<0)g+=`<rect x="${(X(j+9)-bw/2).toFixed(1)}" y="${yb}" width="${(bw+0.3).toFixed(1)}" height="8" style="fill:var(--bad)" opacity=".75"/>`})});
+ $("#trc").innerHTML=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;display:block">${g}<line id="trx" y1="${m.t}" y2="${h-m.b+80}" style="stroke:var(--mut)" visibility="hidden"/><rect id="trh" x="${m.l}" y="0" width="${w-m.l-m.r}" height="${h}" fill="transparent"/></svg><div id="trtip" class="note" style="position:absolute;top:0;right:0;background:var(--card);border:1px solid var(--line);padding:4px 8px;border-radius:6px;display:none"></div><div class="note">Đường: VN-Index cuối tháng (thang log). Nền xám: các đợt giảm ≥25%. Hai dải đỏ: những tháng quy tắc đang ở ngoài thị trường.</div>`;
+ const sv=$("#trc svg"),tip=$("#trtip"),ln=$("#trx");
+ $("#trh").addEventListener("mousemove",e=>{const r=sv.getBoundingClientRect(),px=(e.clientX-r.left)*w/r.width,i=Math.max(0,Math.min(N-1,Math.round((px-m.l)/(w-m.l-m.r)*(N-1))));
+  ln.setAttribute("x1",X(i));ln.setAttribute("x2",X(i));ln.setAttribute("visibility","visible");
+  const st=n=>i<9?"–":(R[n].S[i-9]<0?"ra":"giữ");tip.style.display="block";
+  tip.innerHTML=`<b>${fm(M[i])}</b>: ${G[i].toLocaleString("vi-VN")} điểm · TB động: ${st(bands[0][0])} · Hai bậc: ${st(bands[1][0])}`});
+ $("#trh").addEventListener("mouseleave",()=>{tip.style.display="none";ln.setAttribute("visibility","hidden")});
+ const a=R[bands[0][0]],b=R[bands[1][0]];
+ $("#trv").innerHTML=`<div class="note" style="margin-top:8px"><b>Kết luận:</b> chiều đánh đổi đúng như lý thuyết: động lượng 9 tháng báo nhầm ít nhất (${R["Động lượng 9 tháng"].bao_nham}) nhưng trễ nhất. Còn "cải thiện" của quy tắc hai bậc so với trung bình động thì <b>không thấy được</b>: cùng ${b.bat_duoc}/${b.so_dot} đợt, ${b.bao_nham} so với ${a.bao_nham} lần báo nhầm. Lý do toán học: với dao động tháng của VN-Index, xác suất báo nhầm chỉ giảm từ 35,2% xuống 34,3%. Với chỉ ${b.so_dot} đợt giảm, không phép kiểm định nào phân biệt được hai quy tắc. <b>Ý nghĩa thực tế:</b> chọn độ dài cửa sổ quan trọng hơn chọn hình dạng trọng số. Mọi quy tắc trong bảng đều sai khoảng 2/3 số lần ra, nên chỉ dùng để giảm rủi ro đợt sập lớn, không dùng để lướt. Chưa tính phí giao dịch.</div>`}
 /* ---------- Kiem chung nguoc Viet Nam ---------- */
 function renderVBT(){if(!VN)return;
  const G=Object.fromEntries(Object.entries(VN.gdp).map(([k,v])=>[+k,v])),D=k=>Object.fromEntries(Object.entries(VN.diem[k]).map(([y,v])=>[+y,v]));
@@ -557,6 +588,12 @@ return `<div style="border:1px solid var(--acc);border-radius:8px;padding:10px 1
 <p><b>Logic đo.</b> (1) GDP: tốc độ tăng so với cùng kỳ, <b>lần công bố đầu</b>, trích tự động từ thông cáo của Cục Thống kê (${NC.vn_gdp_quy.length} quý từ ${NC.vn_gdp_quy[0].quy}, bảng kiểm tay có trích nguyên văn và đường dẫn; quý không đọc được ghi "Chưa tìm thấy"). (2) Chỉ báo độc lập: nhập khẩu của Mỹ (FRED) và EU (Eurostat) từ Việt Nam, do nước nhập khẩu đo, không qua số liệu trong nước. (3) Định lý 4.5: làm mượt tạo ra bất đối xứng giữa tương quan với chỉ báo quý trước và quý sau; θ = (d₋₁ − d₁)/(d₀ − d₂), không cần biết động thái của GDP thật. (4) Khoảng tin cậy bằng bootstrap khối 6 quý. (5) Giả dược: cùng phép đo cho các nước có thống kê đáng tin; nếu ở đó cũng ra θ dương thì phương pháp đang báo nhầm.</p>
 <p><b>Kết quả.</b> Việt Nam: θ = ${t(M.toan_mau.theta)} trên toàn mẫu (p = ${f(M.toan_mau.p_theta0,"",2)}), ${t(M.bo_covid.theta)} khi bỏ 2020–21 (p = ${f(M.bo_covid.p_theta0,"",2)}). <b>Chưa phát hiện làm mượt.</b> Giả dược với cách gán tháng đúng (lệch 0): ${pl0.filter(r=>r.toan_mau.p_theta0<0.1&&r.toan_mau.ci90[0]>0).length}/${pl0.length} nước bị báo nhầm. Nhưng khi gán lệch 1 tháng, Canada, Mexico, Nhật đều ra θ dương giả: phương pháp <b>rất nhạy với việc căn thời điểm</b> của chỉ báo, đúng như cảnh báo trong chương 4.</p>
 <p style="margin-bottom:0"><b>Ý nghĩa và giới hạn.</b> Không có bằng chứng GDP quý chính thức chậm nhịp, nên chưa có lợi thế nào từ việc "khử mượt" số chính thức. Nhưng phép đo yếu: GDP Việt Nam đi cùng chỉ báo thương mại kém hơn các nước đối chứng (r cùng quý ${f(M.toan_mau.tuong_quan_cheo["0"],"",2)}), có thể do xuất khẩu Việt Nam chứa nhiều linh kiện nhập khẩu và do chuyển dịch thương mại 2018–2025. Vì vậy kết luận đúng là "chưa phát hiện", không phải "đã chứng minh không làm mượt". Muốn mạnh hơn cần chỉ báo sát GDP hơn: nhập khẩu từ Việt Nam của Trung Quốc, Hàn Quốc, Nhật (UN Comtrade, đang giới hạn lượt tải) hoặc dữ liệu vệ tinh về ánh sáng ban đêm.</p></div>`})()}
+<div style="border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0">
+<p style="margin-top:0"><b>Bổ sung v6 (05/12/2026): quy tắc xu hướng tối ưu (chương 5 luận văn áp dụng)</b></p>
+<p><b>Câu hỏi:</b> trong mọi quy tắc dùng cùng 10 tháng giá, "giá dưới trung bình 10 tháng thì ra" có phải là tốt nhất không?</p>
+<p><b>Logic đo:</b> (1) Mọi quy tắc tuyến tính = bộ trọng số w trên lợi suất các tháng trước; trung bình động có trọng số giảm tuyến tính. (2) Báo nhầm = Φ(−(μ/σ)·√(m·E)), với hiệu suất E = (Σw)²/(m·Σw²). Độ trễ D = tháng đầu tiên mà tổng trọng số các tháng gần đạt một nửa. (3) Định lý (chứng minh bằng Cauchy–Schwarz hai lần): khi D ≤ k thì E ≤ 4k(m−k)/m², và chỉ quy tắc hai bậc S = (p<sub>t</sub>−p<sub>t−k</sub>)/k + (p<sub>t−k</sub>−p<sub>t−m</sub>)/(m−k) đạt được. Trung bình động đạt 0,79 so với biên 0,89 (n = 10). (4) Kiểm trên VN-Index tháng 07/2000–11/2026, tham số cố định trước, đợt giảm theo zigzag 25%.</p>
+<p><b>Kết quả:</b> chiều đánh đổi khớp lý thuyết (động lượng ít báo nhầm nhất nhưng trễ nhất). Quy tắc hai bậc và trung bình động thì ngang nhau trên dữ liệu thật.</p>
+<p><b>Ý nghĩa và giới hạn:</b> định lý đúng nhưng mức cải thiện quá nhỏ để thấy được, vì μ/σ theo tháng chỉ khoảng 0,14 và chỉ có 7 đợt giảm. Thêm nữa, tiêu chí "số lần đổi dấu" lại cho thứ tự ngược. Chưa tính phí giao dịch và lãi tiền gửi khi ở ngoài thị trường.</p></div>
 <p><b>Các giả định dễ sai nhất, cần bạn đánh giá:</b></p>
 <ol style="margin:0 0 6px 18px;padding:0">
 <li><b>Điện là thước đo sản lượng.</b> Đúng với công nghiệp, yếu dần khi kinh tế chuyển sang dịch vụ, tiết kiệm năng lượng, hoặc khi thiếu điện do thời tiết (như 2023).</li>
@@ -578,10 +615,11 @@ let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(W)r
 (async()=>{
  const pv=fetch("data/vietnam.json").then(r=>r.json()).then(j=>VN=j).catch(()=>{});
  const pb2=fetch("data/backtest2.json?"+Date.now()).then(r=>r.json()).then(j=>B2=j).catch(()=>{});
+ fetch("trend/vn_trend.json?"+Date.now()).then(r=>r.json()).then(j=>{TR=j;renderTR();if(VN)renderAbs()}).catch(()=>{});
  fetch("nowcast/vn_theta.json?"+Date.now()).then(r=>r.json()).then(j=>{NC=j;renderSM();if(VN)renderAbs()}).catch(()=>{});
  try{W=await loadWorld();$("#upd").textContent="Nguồn: "+W.source+" · cập nhật "+new Date(W.updated).toLocaleString("vi-VN")}
  catch(e){$("#upd").textContent="Không tải được dữ liệu World Bank. Hãy thử tải lại trang.";$("#sum").innerHTML='<div class="note">Chưa tải được dữ liệu.</div>'}
- await pv;await pb2;renderAbs();renderVBT();renderSM();if(W){refresh();tab(TAB)}})();
+ await pv;await pb2;renderAbs();renderVBT();renderSM();renderTR();if(W){refresh();tab(TAB)}})();
 </script>
 </body>
 </html>
