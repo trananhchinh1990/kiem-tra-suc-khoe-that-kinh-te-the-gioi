@@ -15,7 +15,7 @@
 \newcommand{\hl}[1]{\textbf{#1}}
 \title{\textbf{Cận tin cậy cho thời gian còn lại của pha thị trường\\ khi số chu kỳ ít}\\[4pt]\large Bản thảo luận văn, kèm kiểm chứng thực nghiệm trên HOSE}
 \author{ZetaFlyer}
-\date{Bản thảo ngày 07/12/2026 (dữ liệu đến 04/12/2026)}
+\date{Bản thảo ngày 07/12/2026 (bản 2) (dữ liệu đến 04/12/2026)}
 \begin{document}
 \maketitle
 
@@ -24,9 +24,9 @@
 
 \textbf{Ý tưởng.} (1) Đo thị trường bằng \emph{độ lan rộng} $B(t)$ (tỷ lệ cổ phiếu HOSE đang ở pha xấu) thay cho VN-Index, vì VN-Index bị méo bởi nhóm Vingroup. Thị trường ở pha xấu khi $B\ge 60\%$ và thoát khi $B\le 40\%$. (2) Với số pha ít, không dùng mô hình tham số mà dùng \emph{cận không phân phối}: độ dài pha dài nhất đã thấy làm cận trên, với xác suất phủ có chứng minh. (3) Không cần giả thiết phân phối thì chỉ được xác suất $m/(m+1)$, và vô dụng khi pha hiện tại đã dài hơn mọi pha cũ; thêm giả thiết ``sống lâu thì không bền hơn'' (NBU, được suy ra từ hàm nguy cơ thoát không giảm) cho cận $n/(n+1)$ cho tổng độ dài pha. (4) Gộp 47 thị trường để kiểm giả thiết và để có phân vị tham chiếu, với cảnh báo rằng các thị trường cùng khủng hoảng thì phụ thuộc nhau.
 
-\textbf{Kết quả toán.} Bốn mệnh đề có chứng minh (Mệnh đề 1--4) và một bổ đề; trong đó Mệnh đề 3 (cận khi NBU chỉ đúng với hằng số $c$) và Mệnh đề 4 (cận cho các khối thời gian trao đổi được, chịu phụ thuộc tùy ý trong khối) là phần mở rộng của tôi. Bài toán mở chính: cận phân vị có bảo đảm khi các thị trường trong cùng khủng hoảng phụ thuộc nhau.
+\textbf{Kết quả toán.} Năm mệnh đề có chứng minh (Mệnh đề 1--5) và ba bổ đề. Mệnh đề 1 là giả định A(n) của Hill, đã biết; Mệnh đề 3 (NBU với hằng số $c$), Mệnh đề 4 (khối trao đổi được) và Mệnh đề 5 (cận phân vị theo nhóm đợt khủng hoảng, chịu phụ thuộc tùy ý trong nhóm) là phần mở rộng, theo hướng mô hình hai tầng. Mệnh đề 5 cho cận phân vị có bảo đảm hữu hạn mẫu; thử trên 47 thị trường, độ phủ thực nghiệm $91{,}3\%$ cho mục tiêu $90\%$. Còn mở: cận có điều kiện theo tuổi $d$ mà không cần ước lượng $S(d)$.
 
-\textbf{Kết quả thực nghiệm (trung thực).} Hiện HOSE (ngưỡng 60/40) ở pha mở từ 03/2026, tuổi xác nhận 8 tháng; Mệnh đề 2 cho tổng độ dài $\le 16$ tháng (tới khoảng 07/2027) với xác suất $\ge 13/14$, \emph{nếu} NBU đúng. Kiểm định không bác bỏ NBU nhưng \emph{công suất thấp}: 12 pha không đủ phân biệt. Backtest 124 cửa sổ 36 tháng cho thấy quy tắc giải ngân theo giai đoạn \textbf{không} đánh bại giải ngân đều hằng tháng (DCA) về lợi nhuận; nó giảm mức lỗ tạm thời nhưng giữ nhiều tiền mặt, và không khác phân biệt được so với thời điểm ngẫu nhiên (p trung bình 0,43). Vậy phần toán đứng được ở mức có điều kiện, còn tính thuyết phục đầu tư của quy tắc \textbf{chưa được chứng minh}.
+\textbf{Kết quả thực nghiệm (trung thực).} Hiện HOSE (ngưỡng 60/40) ở pha mở từ 03/2026, tuổi xác nhận 8 tháng; Mệnh đề 2 cho tổng độ dài $\le 16$ tháng (tới khoảng 07/2027) với xác suất $\ge 13/14$, \emph{nếu} NBU đúng. Kiểm định không bác bỏ NBU nhưng \emph{công suất thấp}: 12 pha không đủ phân biệt. Backtest 124 cửa sổ 36 tháng cho thấy quy tắc giải ngân theo giai đoạn \textbf{không} đánh bại giải ngân đều hằng tháng (DCA) về lợi nhuận khi tiền mặt không sinh lời; nó giảm mức lỗ tạm thời nhưng giữ nhiều tiền mặt, và không khác phân biệt được so với thời điểm ngẫu nhiên (p trung bình 0,43). Nguyên nhân chính là bộ lọc ``xa đỉnh 20\%'' ở cấp cổ phiếu (kém nhóm ngẫu nhiên cùng cỡ $4{,}66\%$); bỏ bộ lọc này, giải ngân vào cả thị trường trong vùng giai đoạn chỉ còn kém DCA $1{,}15\%$, và hơn DCA $2{,}64\%$ nếu tiền mặt lãi $5\%$/năm, nhưng vẫn không khác thời điểm ngẫu nhiên ($p\approx0{,}47$). Vậy phần toán đứng được ở mức có điều kiện, còn tính thuyết phục đầu tư của quy tắc \textbf{chưa được chứng minh}.
 \end{abstract}
 
 \tableofcontents
@@ -76,7 +76,7 @@ Cố định $d$. Gọi $m$ là số pha cũ có $D_i>d$ và $M_d(m)$ là độ 
 Điều kiện theo mẫu hiển thị $\{\mathbf 1[D_i>d]\}_i$, độc lập với $D_{\rm new}$. Cho mẫu hiển thị đó, các $D_i$ với $D_i>d$ là $m$ biến i.i.d. với phân phối có điều kiện $F_d=\mathcal L(D\mid D>d)$, và $D_{\rm new}\mid D_{\rm new}>d$ cũng có phân phối $F_d$, độc lập với chúng. Áp dụng Bổ đề~\ref{bd:hoanvi} cho $m+1$ biến này (liên tục): xác suất $D_{\rm new}$ là lớn nhất là $1/(m+1)$.
 \end{proof}
 \begin{nhanxet}
-Mệnh đề 1 \emph{vô dụng khi $m=0$}, đúng trường hợp HOSE hiện nay (ngưỡng 60/40): tuổi xác nhận của pha mở là $d=8$, bằng pha dài nhất từng có, nên không pha cũ nào dài hơn $d$ và không có cận. Muốn có cận trong trường hợp này cần giả thiết thêm.
+Mệnh đề 1 là dạng điều kiện của giả định A(n) của Hill: $n$ quan sát trao đổi được thì quan sát kế tiếp rơi vào mỗi khoảng giữa các thống kê thứ tự với xác suất $1/(n+1)$ \cite{hill68}; hướng ``suy luận dự đoán phi tham số'' của Coolen xây trên giả định này, kể cả cho dữ liệu kiểm duyệt phải \cite{coolenyan04}. Mệnh đề 1 \emph{vô dụng khi $m=0$}, đúng trường hợp HOSE hiện nay (ngưỡng 60/40): tuổi xác nhận của pha mở là $d=8$, bằng pha dài nhất từng có, nên không pha cũ nào dài hơn $d$ và không có cận. Muốn có cận trong trường hợp này cần giả thiết thêm.
 \end{nhanxet}
 
 \paragraph{Giả thiết NBU.} Nói rằng $D$ là \emph{NBU} (``new better than used'') theo nghĩa độ sống sót nếu
@@ -135,8 +135,29 @@ $D_{\rm new}\le M_{K+1}$ vì $M_{K+1}$ là độ dài lớn nhất trong khối 
 Phụ thuộc trong khối không làm hỏng cận vì ta chỉ cần trao đổi được \emph{giữa khối}. Cái giá phải trả: (i) cận \emph{rộng} (tối đa khối lên tới 96 tháng trong dữ liệu 47 thị trường), (ii) cận là vô điều kiện, \emph{không} có điều kiện $D_{\rm new}>d$, nên không tự động cận cho thời gian còn lại. Mô phỏng ($K=12$, 8 pha mỗi khối, tương quan trong khối $0$; $0{,}5$; $0{,}9$): độ phủ $0{,}990$; $0{,}984$; $0{,}963$ so với cận $0{,}923$.
 \end{nhanxet}
 
-\subsection*{Vấn đề mở chính}
-Chưa có định lý cho \emph{cận phân vị} (ví dụ ``$90\%$ pha ngắn hơn $27$ tháng'') với bảo đảm phủ khi các thị trường trong cùng khủng hoảng phụ thuộc nhau, đồng thời có điều kiện theo tuổi $d$. Các hướng cần rà soát: dự đoán tuân thủ (conformal prediction) cho dữ liệu phân cụm/phân tầng; kiểm định NBU và ước lượng $c$ có khoảng tin cậy; mô hình Bayes phân cấp. \textbf{Chưa tìm tài liệu cho các hướng này; danh mục tham khảo cuối bài là từ trí nhớ, cần kiểm lại.}
+\begin{bode}[Phần tử lớn thứ $k$]\label{bd:k}
+Nếu $X_0,\dots,X_G$ trao đổi được, $G\ge k\ge1$, và $X_{(k)}$ là phần tử lớn thứ $k$ trong $X_1,\dots,X_G$ (không tính $X_0$) thì $\Pr(X_0>X_{(k)})\le k/(G+1)$, kể cả khi có ties.
+\end{bode}
+\begin{proof}
+Gọi $A_i=\{X_i>$ phần tử lớn thứ $k$ trong các phần tử còn lại$\}$. Giả sử $A_i$ đúng với đúng $m$ chỉ số, và $v$ là giá trị nhỏ nhất trong $m$ phần tử đó. Với phần tử đạt $v$, $m-1$ phần tử còn lại của nhóm này đều $\ge v$, nên trong các phần tử còn lại có ít nhất $m-1$ phần tử $\ge v$; mà $A$ đúng nghĩa là phần tử lớn thứ $k$ của chúng nhỏ hơn $v$, tức có ít hơn $k$ phần tử $\ge v$. Vậy $m-1<k$, hay $m\le k$. Do đó $\sum_i\mathbf 1_{A_i}\le k$; lấy kỳ vọng và dùng trao đổi được: $(G+1)\Pr(A_0)\le k$.
+\end{proof}
+
+\begin{menhde}[Cận phân vị theo nhóm đợt khủng hoảng --- mở rộng]\label{md:5}
+Chia các pha thành nhóm (mỗi nhóm là một đợt khủng hoảng, hoặc một năm yên tĩnh); các nhóm trao đổi được, phụ thuộc \emph{tùy ý trong nhóm}. Từ mỗi trong $G$ nhóm trước đó chọn \emph{ngẫu nhiên đều một pha} làm đại diện; gọi $Y_{(k)}$ là đại diện lớn thứ $k$. Giả sử pha mới là một thành viên được chọn ngẫu nhiên đều trong nhóm của nó (nhóm của nó trao đổi được với $G$ nhóm kia). Khi đó
+\[
+\Pr\big(D_{\rm new}\le Y_{(k)}\big)\ \ge\ 1-\frac{k}{G+1}.
+\]
+Với mức $1-\alpha$, chọn $k=\lfloor\alpha(G+1)\rfloor\ge1$.
+\end{menhde}
+\begin{proof}
+Điều kiện theo mỗi nhóm, đại diện được chọn đều ngẫu nhiên là một biến duy nhất; các đại diện của $G$ nhóm cùng đại diện của nhóm pha mới trao đổi được (hoán đổi nhãn nhóm không đổi luật, và việc chọn đều trong nhóm là cùng một cơ chế). Áp dụng Bổ đề~\ref{bd:k}.
+\end{proof}
+\begin{nhanxet}
+Đây là dạng ``lấy mẫu con'' của mô hình hai tầng \cite{dunn22}. Mệnh đề 4 là trường hợp $k=1$ với nhóm cố định và lấy \emph{cực đại cả nhóm}; Mệnh đề 5 lấy một đại diện nên cận hẹp hơn nhiều, và cho phép phân vị ($k>1$). Ba hạn chế: (i) vẫn là cận cho \emph{tổng độ dài}, vô điều kiện theo tuổi $d$; muốn cận cho thời gian còn lại cần chia thêm cho $\Pr(D_{\rm new}>d)$: $\Pr(D_{\rm new}>Y_{(k)}\mid D_{\rm new}>d)\le\frac{k}{(G+1)\Pr(D_{\rm new}>d)}$, và $\Pr(D>d)$ phải ước lượng (gộp $47$ thị trường: $\Pr(D>8)\approx0{,}64$); (ii) cách chia nhóm là quy ước; (iii) nhóm không hẳn trao đổi được (xu thế thời gian). Thử nghiệm ở mục~\ref{sec:nhom}.
+\end{nhanxet}
+
+\subsection*{Vấn đề còn mở}
+Mệnh đề 5 cho cận phân vị chịu phụ thuộc trong nhóm, nhưng vẫn là cận vô điều kiện theo tuổi $d$ và dựa trên giả thiết trao đổi được giữa nhóm. Còn mở: (a) cận có điều kiện $D_{\rm new}>d$ mà không cần ước lượng $\Pr(D>d)$ (liên hệ với NBU tại $d$, tức lớp NBU một tuổi \cite{hpp86}); (b) trọng số/thích nghi để chịu xu thế thời gian \cite{barber23,gibbs21}; (c) dùng NPI cho dữ liệu kiểm duyệt để giữ lại pha đầu và pha đang mở \cite{coolenyan04}; (d) kiểm định NBU chuẩn \cite{hp72}. Các bài trong danh mục mới được đọc ở mức tóm tắt.
 
 \section{Dữ liệu}
 \begin{itemize}[nosep]
@@ -197,6 +218,19 @@ Trước/sau 2016 & $5{,}38$ vs $2{,}60$ & $0{,}03$ & tbình giảm một nửa\
 
 \textbf{Thử lùi thời gian thực, phân vị gộp.} Dùng phân vị của các pha đã đóng ở \emph{nước khác} trước thời điểm xét: độ phủ $82\%$--$86\%$ cho mục tiêu $80\%$ và $91\%$--$94\%$ cho mục tiêu $90\%$, nhưng khối $5$ năm xấu nhất chỉ phủ $71\%$ ($90\%$ tại 2000--2004). Trung bình ổn, trường hợp xấu nhất không bảo đảm: đúng triệu chứng của phụ thuộc.
 
+\subsection{Thử Mệnh đề 5 trên 47 thị trường}\label{sec:nhom}
+Nhóm khai báo trước: đợt khủng hoảng là chuỗi tháng liên tiếp có $\ge25\%$ thị trường đang ở pha xấu (gộp khe $\le6$ tháng); pha thuộc đợt chứa tháng bắt đầu của nó, pha bắt đầu ngoài mọi đợt thành nhóm theo năm. Có $G=47$ nhóm ($15$ đợt khủng hoảng, 32 nhóm năm yên tĩnh). Với mỗi pha, cận dùng các pha \emph{đã đóng trước} thời điểm bắt đầu của nó và thuộc nhóm trước đó (300 lần chọn đại diện), chỉ đánh giá khi $G\ge5$ ($k\ge1$).
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Mục tiêu & $k$ cận $\ge$ (TB) & độ phủ theo pha & độ phủ theo nhóm & cận trung vị (tháng)\\\midrule
+$80\%$ & $0{,}827$ & $0{,}836$ & $0{,}827$ & $20$\\
+$90\%$ & $0{,}921$ & $0{,}913$ & $0{,}912$ & $27$\\
+cực đại ($k=1$) & $0{,}956$ & $0{,}957$ & $0{,}953$ & $45$\\\bottomrule
+\end{tabular}
+\caption{Độ phủ thực nghiệm của Mệnh đề 5 (kết quả nhom\_khung\_hoang.json). Số pha đánh giá $379$ trong $42$ nhóm. Cột ``cận $\ge$'' là mức bảo đảm lý thuyết trung bình theo $G$ của từng pha. Nhóm kém nhất ở mức $90\%$ là một nhóm chỉ có một pha (năm 2017) với độ phủ $0{,}30$.}
+\end{table}
+Độ phủ thực nghiệm khớp mức lý thuyết ở $80\%$ và thấp hơn $0{,}8$ điểm phần trăm ở $90\%$ ($0{,}913$ so với $0{,}921$), có thể do nhóm không trao đổi được hoàn toàn. Cận cực đại cho $45$ tháng (so với $96$ tháng của cực đại cả khối), phân vị $90\%$ cho $27$ tháng, trùng phân vị gộp đã thấy (mục~\ref{sec:gop}) nhưng nay có định lý đi kèm. \textbf{Áp dụng cho HOSE hiện nay} (dữ liệu: pha 60/40, $d=8$): tổng độ dài $\le 27$ tháng với xác suất vô điều kiện $\ge 0{,}92$; chia cho $\Pr(D>8)\approx0{,}64$ cho cận có điều kiện $\ge0{,}87$ (cận này dùng $\Pr(D>8)$ ước lượng từ chính dữ liệu gộp, nên chỉ là xấp xỉ). Dù vậy cận này \emph{rộng hơn} Mệnh đề 2 ($\le16$ tháng), vì không giả thiết NBU.
+
 \section{Backtest quy tắc giải ngân theo giai đoạn}
 \subsection{Thiết kế (khai báo trước khi chạy)}
 \begin{itemize}[nosep]
@@ -237,10 +271,25 @@ Ngưỡng, $H$ & Số cửa sổ & S0 $-$ D & S1 $-$ D & S1 $>$ D & worst S1 / D
 \end{table}
 \textbf{``Bẫy cổ tức'':} trong $417$ tín hiệu ($76$ mã), chỉ $33{,}3\%$ duy trì $\ge80\%$ cổ tức 12 tháng trong 12 tháng sau, $29{,}7\%$ không trả gì, $48{,}7\%$ cắt hơn một nửa. Con số này có thể bị ảnh hưởng bởi thời điểm chi trả và độ phủ dữ liệu, chưa kiểm sâu.
 
+\subsection{Các biến thể sau khi phát hiện bộ lọc ``rẻ'' gây hại}
+Thí nghiệm riêng cho thấy bộ lọc ``giá thấp hơn đỉnh 252 phiên $20\%$'' tự nó thua DCA $4{,}65\%$, trong khi nhóm ngẫu nhiên cùng số mã mỗi tháng (trung bình $71$ trong $149$ mã đủ điều kiện) ngang DCA ($+0{,}01\%$); bộ lọc thua nhóm ngẫu nhiên $4{,}66\%$ và hơn trong $14{,}5\%$ cửa sổ (kiem\_loc\_re.json). Cùng hướng với bằng chứng Mỹ rằng cổ phiếu gần đỉnh 52 tuần có lợi suất tốt hơn cổ phiếu xa đỉnh \cite{gh04} (chưa đọc toàn văn; không chứng minh cho Việt Nam). Ba biến thể được thử, tất cả được ghi lại (bien\_the\_giai\_ngan.json):
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Biến thể (S1, cap 3) & lãi tiền mặt & S1 $-$ D & S1 $>$ D & worst S1 / D\\\midrule
+Giải ngân vào cả thị trường, chỉ trong vùng giai đoạn & $0\%$ & $-1{,}15\%$ & $43{,}5\%$ & $0{,}941/0{,}842$\\
+\quad cùng biến thể & $5\%$ & $+2{,}64\%$ & $66{,}1\%$ & $0{,}955/0{,}842$\\
+Xa đỉnh 20\% và cao hơn đáy 126 phiên $\ge10\%$ & $0\%$ & $-3{,}03\%$ & $29{,}8\%$ & $0{,}925/0{,}842$\\
+\quad cùng biến thể & $5\%$ & $+0{,}74\%$ & $53{,}2\%$ & $0{,}940/0{,}842$\\\bottomrule
+\end{tabular}
+\caption{Biến thể giá (124 cửa sổ 36 tháng). Giải ngân vào cả thị trường trong vùng giai đoạn so với giả dược (hoán vị vùng): $+3{,}6\%$, thắng $54{,}8\%$ cửa sổ, $p$ trung bình $0{,}47$.}
+\end{table}
+Bỏ bộ lọc cổ phiếu cải thiện từ $-2{,}59\%$ lên $-1{,}15\%$ nhưng vẫn không hơn DCA khi tiền mặt không sinh lời; khi tiền mặt lãi $5\%$/năm (giả định, gần mức lãi tiết kiệm) hơn $2{,}64\%$ và hơn DCA trong $66\%$ cửa sổ. Bộ lọc ổn định (thêm điều kiện sau khi đã thấy kết quả, nên mang tính thăm dò) không giúp. Biến thể cổ tức không lọc giá (cổ tức 12 tháng gần nhất $\ge5\%$, hiệu lực từ 2023; $34$ cửa sổ $12$ tháng và $22$ cửa sổ $24$ tháng chồng lấn, một chu kỳ): giải ngân đều không chờ vùng cho $+2{,}49\%$ ($H=12$, hơn DCA $70{,}6\%$ cửa sổ) và $+0{,}34\%$ ($H=24$, $68{,}2\%$); thêm vùng giai đoạn cho $+1{,}74\%$ và $-1{,}12\%$. Bằng chứng này yếu vì chỉ có một chu kỳ.
+
 \subsection{Đánh giá}
 \begin{enumerate}[nosep]
-\item Quy tắc giải ngân theo giai đoạn \textbf{không đánh bại DCA} về lợi nhuận kỳ vọng trong cả bản chỉ dùng giá lẫn bản cổ tức, kể cả khi thêm lãi tiền mặt $0\%$; chỉ khi tiền mặt được trả lãi $5\%$ mới hòa nhẹ ($+1{,}18\%$, tỷ lệ thắng $51{,}6\%$).
+\item Quy tắc ban đầu (lọc ``xa đỉnh'' cộng vùng giai đoạn) \textbf{không đánh bại DCA} về lợi nhuận kỳ vọng trong cả bản chỉ dùng giá lẫn bản cổ tức, kể cả khi thêm lãi tiền mặt $0\%$; chỉ khi tiền mặt được trả lãi $5\%$ mới hòa nhẹ ($+1{,}18\%$, tỷ lệ thắng $51{,}6\%$).
 \item Quy tắc \textbf{giảm lỗ tạm thời} (worst $0{,}93$--$0{,}99$ so với $0{,}84$--$0{,}94$ của D), nhưng bằng cách giữ $35\%$--$73\%$ tiền mặt: một phần cải thiện là do giữ tiền mặt, không do chọn thời điểm.
+\item Bỏ bộ lọc cổ phiếu và giải ngân vào cả thị trường trong vùng giai đoạn khôi phục gần mức DCA (kém $1{,}15\%$ khi tiền mặt không lãi), phần còn lại là chi phí giữ tiền mặt: lợi ích còn lại chủ yếu là giảm lỗ tạm thời.
 \item Hiệu ứng của ``giai đoạn'' so với thời điểm ngẫu nhiên không có ý nghĩa thống kê ($p\approx0{,}43$); kết quả khác nhau theo thời kỳ ($-8{,}9\%$ đến $+2{,}7\%$).
 \item Số chu kỳ độc lập chỉ khoảng 3--4; $124$ cửa sổ chồng lấn không phải $124$ quan sát độc lập. Ngay cả kết quả dương cũng không thuyết phục, và kết quả hiện tại là âm.
 \end{enumerate}
@@ -253,12 +302,23 @@ Ngưỡng, $H$ & Số cửa sổ & S0 $-$ D & S1 $-$ D & S1 $>$ D & worst S1 / D
 \item \textbf{Việc tiếp theo (đề xuất, chưa làm):} (a) tìm tài liệu về conformal cho dữ liệu phân cụm, kiểm định NBU và cận cho thời gian còn lại; (b) mô hình Bayes phân cấp (độ dài pha theo nước và năm); (c) nghiên cứu nhân quả chỉ dùng cho chọn biến (mô hình nguy cơ rời rạc $\operatorname{logit}\Pr(\text{thoát tháng }t\mid\text{đang ở pha})=g(\text{tuổi})+\beta X_{t-1}$), giữ khung cận tin cậy làm phần chính; (d) bổ sung dữ liệu cổ tức trước 2022 để backtest nhiều chu kỳ hơn; (e) đánh giá lại backtest bằng kiểm định theo khối thời gian (block bootstrap theo chu kỳ).
 \end{itemize}
 
-\section*{Tài liệu tham khảo (từ trí nhớ --- cần kiểm lại trước khi nộp)}
-\begin{itemize}[nosep]
-\item R. E. Barlow, F. Proschan. \emph{Statistical Theory of Reliability and Life Testing}. Holt, Rinehart and Winston, 1975 (lớp phân phối IFR, NBU).
-\item M. Hollander, F. Proschan. Testing whether new is better than used. \emph{Annals of Mathematical Statistics}, 1972.
-\item V. Vovk, A. Gammerman, G. Shafer. \emph{Algorithmic Learning in a Random World}. Springer, 2005 (dự đoán tuân thủ).
-\end{itemize}
+\section*{Tài liệu tham khảo}
+Các bài dưới đây có DOI đã xác minh nhưng mới được đọc ở mức tóm tắt hoặc trích đoạn, chưa đọc toàn văn; nội dung định lý cần đối chiếu với bản gốc.
+\begin{thebibliography}{99}\small
+\bibitem{hill68} B. M. Hill. Posterior distribution of percentiles: Bayes' theorem for sampling from a population. \emph{J. Amer. Statist. Assoc.}, 1968. doi:10.1080/01621459.1968.11009286
+\bibitem{coolenyan04} F. P. A. Coolen, K. J. Yan. Nonparametric predictive inference with right-censored data. \emph{J. Statist. Plann. Inference}, 2004. doi:10.1016/j.jspi.2003.07.004
+\bibitem{hp72} M. Hollander, F. Proschan. Testing whether new is better than used. \emph{Ann. Math. Statist.}, 1972. doi:10.1214/aoms/1177692466
+\bibitem{hpp86} M. Hollander, D. H. Park, F. Proschan. A class of life distributions for aging. \emph{J. Amer. Statist. Assoc.}, 1986. doi:10.1080/01621459.1986.10478242
+\bibitem{dunn22} R. Dunn, L. Wasserman, A. Ramdas. Distribution-free prediction sets for two-layer hierarchical models. \emph{J. Amer. Statist. Assoc.}, 2022. doi:10.1080/01621459.2022.2060112
+\bibitem{barber23} R. F. Barber, E. J. Cand\`es, A. Ramdas, R. J. Tibshirani. Conformal prediction beyond exchangeability. \emph{Ann. Statist.}, 2023. doi:10.1214/23-AOS2276
+\bibitem{gibbs21} I. Gibbs, E. Cand\`es. Adaptive conformal inference under distribution shift. arXiv:2106.00170, 2021.
+\bibitem{gh04} T. J. George, C.-Y. Hwang. The 52-week high and momentum investing. \emph{J. Finance}, 2004. doi:10.1111/j.1540-6261.2004.00695.x
+\bibitem{lt04} A. Lunde, A. Timmermann. Duration dependence in stock prices: an analysis of bull and bear markets. \emph{J. Bus. Econom. Statist.}, 2004. doi:10.1198/073500104000000136
+\bibitem{zak22} V. Zakamulin. Revisiting the duration dependence in the US stock market cycles. \emph{Applied Economics}, 2022. doi:10.1080/00036846.2022.2089344
+\bibitem{ps03} A. Pagan, K. Sossounov. A simple framework for analysing bull and bear markets. \emph{J. Appl. Econometrics}, 2003. doi:10.1002/jae.664
+\end{thebibliography}
 
-\paragraph{Tái lập.} Mã và kết quả nằm ở nhánh \texttt{claude/do-lan-rong}, thư mục \texttt{breadth/}: \texttt{analyze.py}, \texttt{kiem\_gia\_thiet.py}, \texttt{gop.py}, \texttt{backtest.py} và các tệp \texttt{.json} tương ứng; các con số trong bài lấy từ các tệp \texttt{pha.json}, \texttt{kiem\_gia\_thiet.json}, \texttt{gop.json}, \texttt{backtest.json}.
+\paragraph{Ghi chú về cận hiện tại.} Lunde và Timmermann \cite{lt04} và Zakamulin \cite{zak22} báo cáo rằng xác suất kết thúc của bear market tăng theo tuổi (trên chỉ số giá Mỹ), phù hợp với giả thiết nguy cơ không giảm, từ đó NBU; Pagan và Sossounov \cite{ps03} cho một khung điểm ngoặt để so với quy tắc 20/20 và độ lan rộng.
+
+\paragraph{Tái lập.} Mã và kết quả nằm ở nhánh \texttt{claude/do-lan-rong}, thư mục \texttt{breadth/}: \texttt{analyze.py}, \texttt{kiem\_gia\_thiet.py}, \texttt{gop.py}, \texttt{backtest.py}, \texttt{kiem\_loc\_re.py}, \texttt{bien\_the\_giai\_ngan.py}, \texttt{nhom\_khung\_hoang.py} và các tệp \texttt{.json} tương ứng; các con số trong bài lấy từ các tệp \texttt{pha.json}, \texttt{kiem\_gia\_thiet.json}, \texttt{gop.json}, \texttt{backtest.json}, \texttt{kiem\_loc\_re.json}, \texttt{bien\_the\_giai\_ngan.json}, \texttt{nhom\_khung\_hoang.json}.
 \end{document}

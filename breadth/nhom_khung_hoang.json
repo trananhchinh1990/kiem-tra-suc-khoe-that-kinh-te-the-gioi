@@ -1,0 +1,45 @@
+{
+ "k_lon_nhat": {
+  "80": {
+   "do_phu_theo_pha": 0.836,
+   "do_phu_theo_nhom": 0.827,
+   "can_duoi_ly_thuyet": 0.827,
+   "can_trung_vi": 20.0,
+   "nhom_te_nhat": [
+    "Y2017",
+    0.003
+   ]
+  },
+  "90": {
+   "do_phu_theo_pha": 0.913,
+   "do_phu_theo_nhom": 0.912,
+   "can_duoi_ly_thuyet": 0.921,
+   "can_trung_vi": 27.0,
+   "nhom_te_nhat": [
+    "Y2017",
+    0.297
+   ]
+  }
+ },
+ "G": 47,
+ "so_pha_danh_gia": 379,
+ "so_nhom_danh_gia": 42,
+ "do_phu_theo_pha": 0.957,
+ "moc_ly_thuyet_tb": 0.956,
+ "do_phu_theo_nhom": 0.953,
+ "nhom_te_nhat": [
+  "Y1969",
+  0.447,
+  1
+ ],
+ "so_nhom_duoi_moc_0.1": 3,
+ "can_trung_vi": 45.0,
+ "max_moi_pha_trung_vi": 96.0,
+ "do_phu_max_gop": 1.0,
+ "do_phu_q90_gop": 0.902,
+ "do_phu_q90_gop_theo_nhom": 0.905,
+ "q90_gop_nhom_te_nhat": [
+  "Y2017",
+  0.0
+ ]
+}
