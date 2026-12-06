@@ -1,0 +1,114 @@
+{
+ "finfo events VNM": {
+  "len": 16821,
+  "dau": "{\"data\":[{\"id\":\"126210.VN\",\"code\":\"VNM\",\"group\":\"investorRight\",\"type\":\"DIVIDEND\",\"newsId\":1.0982029E7,\"typeDesc\":\"Cổ tức bằng tiền\",\"note\":\"Trả cổ tức đợt 1/2026 (2500 đ/cp)\",\"dividend\":2500.0,\"ratio\":25.0,\"divPeriod\":1.0,\"divYear\":2026.0,\"disclosureDate\":\"2026-10-28\",\"effectiveDate\":\"2026-11-11\",\"expiredDate\":\"2026-11-26\",\"actualDate\":\"2026-11-26\",\"locale\":\"VN\"},{\"id\":\"126210.EN_GB\",\"code\":\"VNM\",\"group\":\"investorRight\",\"type\":\"DIVIDEND\",\"newsId\":1.0982029E7,\"typeDesc\":\"Cash Dividend\",\"note\":\"First Dividend payment 2026 (2500 VND/share)\",\"dividend\":2500.0,\"ratio\":25.0,\"divPeriod\":1.0,\"divYear\":2026.0,\"disclosureDate\":\"2026-10-28\",\"effectiveDate\":\"2026-11-11\",\"expiredDate\":\"2026-11-26\",\"actu"
+ },
+ "finfo events2 VNM": {
+  "loi": "URLError(TimeoutError('timed out'))"
+ },
+ "finfo dividends VNM": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "finfo corporate_actions VNM": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events VNM": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events2 VNM": {
+  "loi": "<HTTPError 403: 'Forbidden'>"
+ },
+ "vci VNM": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "cafef VNM": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "dnse VNM": {
+  "loi": "<HTTPError 401: 'Unauthorized'>"
+ },
+ "finfo events REE": {
+  "len": 30602,
+  "dau": "{\"data\":[{\"id\":\"REEAAAS76AAeAAIlC+AA+.VN\",\"code\":\"REE\",\"group\":\"investorRight\",\"type\":\"LISTED\",\"newsId\":1.0970442E7,\"typeDesc\":\"GD bổ sung\",\"note\":\"Số lượng 200,000 CP\",\"numberOfShares\":200000.0,\"disclosureDate\":\"2026-10-07\",\"effectiveDate\":\"2029-08-20\",\"expiredDate\":\"2029-08-20\",\"actualDate\":\"2029-08-20\",\"registerStartDate\":\"2026-10-08\",\"locale\":\"VN\"},{\"id\":\"REEAAAS76AAeAAIlC+AA+.EN_GB\",\"code\":\"REE\",\"group\":\"investorRight\",\"type\":\"LISTED\",\"newsId\":1.0970442E7,\"typeDesc\":\"Trading additional issuance\",\"note\":\"Number of shares 200,000 shares\",\"numberOfShares\":200000.0,\"disclosureDate\":\"2026-10-07\",\"effectiveDate\":\"2029-08-20\",\"expiredDate\":\"2029-08-20\",\"actualDate\":\"2029-08-20\",\"registerStartD"
+ },
+ "finfo events2 REE": {
+  "loi": "URLError(TimeoutError('timed out'))"
+ },
+ "finfo dividends REE": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "finfo corporate_actions REE": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events REE": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events2 REE": {
+  "loi": "<HTTPError 403: 'Forbidden'>"
+ },
+ "vci REE": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "cafef REE": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "dnse REE": {
+  "loi": "<HTTPError 401: 'Unauthorized'>"
+ },
+ "finfo events FPT": {
+  "len": 49319,
+  "dau": "{\"data\":[{\"id\":\"FPTAAAS76AAeAAIlDCAAi.EN_GB\",\"code\":\"FPT\",\"group\":\"investorRight\",\"type\":\"LISTED\",\"newsId\":1.0946071E7,\"typeDesc\":\"Trading additional issuance\",\"note\":\"Number of shares 2,302,000 shares\",\"numberOfShares\":2302000.0,\"disclosureDate\":\"2026-08-20\",\"effectiveDate\":\"2036-06-24\",\"expiredDate\":\"2036-06-24\",\"actualDate\":\"2036-06-24\",\"registerStartDate\":\"2026-08-21\",\"locale\":\"EN_GB\"},{\"id\":\"FPTAAAS76AAeAAIlDCAAi.VN\",\"code\":\"FPT\",\"group\":\"investorRight\",\"type\":\"LISTED\",\"newsId\":1.0946071E7,\"typeDesc\":\"GD bổ sung\",\"note\":\"Số lượng 2,302,000 CP\",\"numberOfShares\":2302000.0,\"disclosureDate\":\"2026-08-20\",\"effectiveDate\":\"2036-06-24\",\"expiredDate\":\"2036-06-24\",\"actualDate\":\"2036-06-24\",\"regis"
+ },
+ "finfo events2 FPT": {
+  "loi": "URLError(TimeoutError('timed out'))"
+ },
+ "finfo dividends FPT": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "finfo corporate_actions FPT": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events FPT": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events2 FPT": {
+  "loi": "<HTTPError 403: 'Forbidden'>"
+ },
+ "vci FPT": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "cafef FPT": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "dnse FPT": {
+  "loi": "<HTTPError 401: 'Unauthorized'>"
+ },
+ "finfo events DHG": {
+  "len": 13226,
+  "dau": "{\"data\":[{\"id\":\"125561.VN\",\"code\":\"DHG\",\"group\":\"investorRight\",\"type\":\"DIVIDEND\",\"newsId\":1.0942648E7,\"typeDesc\":\"Cổ tức bằng tiền\",\"note\":\"Trả cổ tức đợt 2/2025 (5000 đ/cp)\",\"dividend\":5000.0,\"ratio\":50.0,\"divPeriod\":2.0,\"divYear\":2025.0,\"disclosureDate\":\"2026-08-20\",\"effectiveDate\":\"2026-09-14\",\"expiredDate\":\"2026-09-30\",\"actualDate\":\"2026-09-30\",\"locale\":\"VN\"},{\"id\":\"125561.EN_GB\",\"code\":\"DHG\",\"group\":\"investorRight\",\"type\":\"DIVIDEND\",\"newsId\":1.0942648E7,\"typeDesc\":\"Cash Dividend\",\"note\":\"Second Dividend payment 2025 (5000 VND/share)\",\"dividend\":5000.0,\"ratio\":50.0,\"divPeriod\":2.0,\"divYear\":2025.0,\"disclosureDate\":\"2026-08-20\",\"effectiveDate\":\"2026-09-14\",\"expiredDate\":\"2026-09-30\",\"act"
+ },
+ "finfo events2 DHG": {
+  "loi": "URLError(TimeoutError('timed out'))"
+ },
+ "finfo dividends DHG": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "finfo corporate_actions DHG": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events DHG": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "ssi events2 DHG": {
+  "loi": "<HTTPError 403: 'Forbidden'>"
+ },
+ "vci DHG": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "cafef DHG": {
+  "loi": "<HTTPError 404: 'Not Found'>"
+ },
+ "dnse DHG": {
+  "loi": "<HTTPError 401: 'Unauthorized'>"
+ }
+}
