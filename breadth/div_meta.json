@@ -1,0 +1,362 @@
+{
+ "ma": 540,
+ "so_dot": 1497,
+ "loai_su_kien": [
+  [
+   [
+    "meetingRight",
+    "Record date for Annual Meeting"
+   ],
+   2693
+  ],
+  [
+   [
+    "meetingRight",
+    "Chốt quyền ĐHCĐ"
+   ],
+   2693
+  ],
+  [
+   [
+    "MEETING",
+    "Annual General Meeting"
+   ],
+   2471
+  ],
+  [
+   [
+    "MEETING",
+    "Họp ĐHCĐ"
+   ],
+   2471
+  ],
+  [
+   [
+    "DIVIDEND",
+    "Cổ tức bằng tiền"
+   ],
+   1508
+  ],
+  [
+   [
+    "DIVIDEND",
+    "Cash Dividend"
+   ],
+   1508
+  ],
+  [
+   [
+    "updateListed",
+    "Listing additional issuance"
+   ],
+   1353
+  ],
+  [
+   [
+    "updateListed",
+    "NY bổ sung"
+   ],
+   1353
+  ],
+  [
+   [
+    "LISTED",
+    "GD bổ sung"
+   ],
+   1240
+  ],
+  [
+   [
+    "LISTED",
+    "Trading additional issuance"
+   ],
+   1240
+  ],
+  [
+   [
+    "schedDiv",
+    "Dự kiến cổ tức"
+   ],
+   703
+  ],
+  [
+   [
+    "schedDiv",
+    "Dividend schedule"
+   ],
+   703
+  ],
+  [
+   [
+    "noticed",
+    "Under reminder"
+   ],
+   691
+  ],
+  [
+   [
+    "noticed",
+    "Nhắc nhở"
+   ],
+   691
+  ],
+  [
+   [
+    "schedIssue",
+    "Dự kiến phát hành"
+   ],
+   582
+  ],
+  [
+   [
+    "schedIssue",
+    "Schedule of additional issuance"
+   ],
+   582
+  ],
+  [
+   [
+    "POLL",
+    "Shareholders approval"
+   ],
+   451
+  ],
+  [
+   [
+    "POLL",
+    "Lấy ý kiến cổ đông "
+   ],
+   447
+  ],
+  [
+   [
+    "STOCKDIV",
+    "Stock Dividend"
+   ],
+   429
+  ],
+  [
+   [
+    "STOCKDIV",
+    "Cổ tức bằng cổ phiếu"
+   ],
+   429
+  ],
+  [
+   [
+    "alert",
+    "Cảnh báo"
+   ],
+   261
+  ],
+  [
+   [
+    "alert",
+    "Under warning"
+   ],
+   261
+  ],
+  [
+   [
+    "nomargin",
+    "Ineligible stock for margin trading"
+   ],
+   243
+  ],
+  [
+   [
+    "nomargin",
+    "CP không đủ điều kiện GD ký quỹ"
+   ],
+   243
+  ],
+  [
+   [
+    "halt",
+    "Under special monitoring (prohibit trading temporarily)"
+   ],
+   209
+  ],
+  [
+   [
+    "halt",
+    "Kiểm soát đặc biệt (Hạn chế GD)"
+   ],
+   209
+  ],
+  [
+   [
+    "KINDDIV",
+    "Bonus shares"
+   ],
+   176
+  ],
+  [
+   [
+    "KINDDIV",
+    "Cổ phiếu thưởng"
+   ],
+   176
+  ],
+  [
+   [
+    "ISSUE",
+    "Phát hành thêm"
+   ],
+   127
+  ],
+  [
+   [
+    "ISSUE",
+    "Issuance of new share"
+   ],
+   127
+  ],
+  [
+   [
+    "eligibleMargin",
+    "Eligible stock for margin trading"
+   ],
+   116
+  ],
+  [
+   [
+    "eligibleMargin",
+    "CP đủ điều kiện GD ký quỹ"
+   ],
+   116
+  ],
+  [
+   [
+    "control",
+    "Under control (not prohibit trading temporarily)"
+   ],
+   109
+  ],
+  [
+   [
+    "control",
+    "Kiểm soát (Không hạn chế GD)"
+   ],
+   109
+  ],
+  [
+   [
+    "suspend",
+    "Tạm ngừng giao dịch"
+   ],
+   69
+  ],
+  [
+   [
+    "suspend",
+    "Under suspend trading"
+   ],
+   69
+  ],
+  [
+   [
+    "delistedUpcom",
+    "Delisting"
+   ],
+   64
+  ],
+  [
+   [
+    "delistedUpcom",
+    "Huỷ niêm yết"
+   ],
+   64
+  ],
+  [
+   [
+    "lastTradeUpcom",
+    "Last trading day"
+   ],
+   64
+  ],
+  [
+   [
+    "lastTradeUpcom",
+    "Ngày giao dịch cuối cùng"
+   ],
+   64
+  ]
+ ],
+ "truong": {
+  "id": 3016,
+  "code": 3016,
+  "group": 3016,
+  "type": 3016,
+  "newsId": 3016,
+  "typeDesc": 3016,
+  "note": 3016,
+  "dividend": 3008,
+  "ratio": 3010,
+  "divYear": 3014,
+  "disclosureDate": 3016,
+  "effectiveDate": 3012,
+  "expiredDate": 3014,
+  "actualDate": 3014,
+  "locale": 3016,
+  "status": 86,
+  "divPeriod": 1346,
+  "prevDate": 74,
+  "numberOfShares": 2
+ },
+ "mau": [
+  {
+   "id": "124917.VN",
+   "code": "AAA",
+   "group": "investorRight",
+   "type": "DIVIDEND",
+   "newsId": 10916639.0,
+   "typeDesc": "Cổ tức bằng tiền",
+   "note": "Trả cổ tức năm 2025 (300 đ/cp)",
+   "dividend": 300.0,
+   "ratio": 3.0,
+   "divYear": 2025.0,
+   "disclosureDate": "2026-07-10",
+   "effectiveDate": "2026-07-21",
+   "expiredDate": "2026-08-06",
+   "actualDate": "2026-08-06",
+   "locale": "VN"
+  },
+  {
+   "id": "125159.VN",
+   "code": "AAM",
+   "group": "investorRight",
+   "type": "DIVIDEND",
+   "newsId": 10927700.0,
+   "typeDesc": "Cổ tức bằng tiền",
+   "note": "Trả cổ tức đợt 1/2026 (300 đ/cp)",
+   "dividend": 300.0,
+   "ratio": 3.0,
+   "divPeriod": 1.0,
+   "divYear": 2026.0,
+   "disclosureDate": "2026-07-24",
+   "effectiveDate": "2026-08-11",
+   "expiredDate": "2026-08-24",
+   "actualDate": "2026-08-24",
+   "locale": "VN"
+  },
+  {
+   "id": "86564.VN",
+   "code": "AAT",
+   "group": "investorRight",
+   "type": "DIVIDEND",
+   "newsId": 10171494.0,
+   "typeDesc": "Cổ tức bằng tiền",
+   "note": "Trả cổ tức năm 2021 (300 đ/cp)",
+   "dividend": 300.0,
+   "ratio": 3.0,
+   "divYear": 2021.0,
+   "disclosureDate": "2022-06-16",
+   "effectiveDate": "2022-06-23",
+   "expiredDate": "2022-07-15",
+   "actualDate": "2022-07-15",
+   "locale": "VN"
+  }
+ ],
+ "loi": []
+}
