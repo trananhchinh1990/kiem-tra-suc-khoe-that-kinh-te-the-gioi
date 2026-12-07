@@ -109,17 +109,11 @@ with gzip.open(os.path.join(RAW, "co_tuc.json.gz"), "wt") as f:
     json.dump(co_tuc, f, ensure_ascii=False)
 print("dot co tuc:", len(co_tuc))
 
-CP_LOI = []
-# 4b. So co phieu luu hanh hien tai (de tinh von hoa). Thu lan luot nhieu nguon, ghi lai nguon dung duoc.
+CP_LOI, TCBS_HONG = [], [0]
+# 4b. So co phieu luu hanh hien tai (de tinh von hoa). Thu lan luot: VNDirect, SSI, TCBS, ghi lai nguon dung duoc.
 def so_cp(c):
     if c not in hien_hose:
         return c, None
-    try:  # TCBS: outstandingShare tinh bang trieu co phieu
-        j = get("https://apipubaws.tcbs.com.vn/tcanalysis/v1/ticker/%s/overview" % c, 30)
-        if j.get("outstandingShare"):
-            return c, {"cp": float(j["outstandingShare"]) * 1e6, "nguon": "tcbs"}
-    except Exception as e:
-        CP_LOI.append("cp tcbs %s %r" % (c, e))
     if meta[c].get("cp_vnd_stocks"):
         return c, {"cp": float(meta[c]["cp_vnd_stocks"]), "nguon": "vndirect_stocks"}
     try:  # VNDirect: von hoa (itemCode 51003, dong) / gia
@@ -130,6 +124,14 @@ def so_cp(c):
                 return c, {"cp": float(d[0]["value"]) / (gia * 1000), "nguon": "vndirect_von_hoa"}
     except Exception as e:
         CP_LOI.append("cp vnd %s %r" % (c, e))
+    if TCBS_HONG[0] < 15:  # TCBS loi lien tiep thi bo qua cho nhanh
+        try:  # TCBS: outstandingShare tinh bang trieu co phieu
+            j = get("https://apipubaws.tcbs.com.vn/tcanalysis/v1/ticker/%s/overview" % c, 30)
+            if j.get("outstandingShare"):
+                return c, {"cp": float(j["outstandingShare"]) * 1e6, "nguon": "tcbs"}
+        except Exception as e:
+            TCBS_HONG[0] += 1
+            CP_LOI.append("cp tcbs %s %r" % (c, e))
     try:  # SSI
         j = get("https://iboard-query.ssi.com.vn/v2/stock/%s" % c, 30)
         j = j.get("data", j)

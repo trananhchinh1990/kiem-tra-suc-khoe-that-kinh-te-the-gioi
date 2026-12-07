@@ -315,20 +315,21 @@ bang_chung["ghi_chu"] = ("Lợi suất là giá điều chỉnh (đã gồm cổ
 res_meo = None
 pcp = os.path.join(RAW, "co_phieu.json")
 CPd = json.load(open(pcp)) if os.path.exists(pcp) else {}
+D13 = pd.Timestamp("2013-01-01")  # truoc 2013 khong co san theo ngay va thieu ma da huy: chi so dung lai lech (tuong quan thang 0,92) nen khong dung
 if len(CPd) >= 100:
     sh = pd.Series({c: v["cp"] for c, v in CPd.items()}).reindex(P.columns)
     cap = (P * sh).where(E)                          # von hoa xap xi = so cp hien tai x gia dieu chinh
     W_ = cap.shift(1).div(cap.shift(1).sum(axis=1), axis=0).fillna(0)  # ty trong dau phien
     C_ = W_ * R.fillna(0)                            # dong gop tung ma vao loi suat chi so moi phien
     Rc = C_.sum(axis=1)
-    idx_cap = (1 + Rc[dates >= d0]).cumprod() * 100
+    idx_cap = (1 + Rc[dates >= D13]).cumprod() * 100
     # Doi chieu voi VN-Index that (loi suat thang)
     cm = idx_cap.resample("ME").last(); cm.index = cm.index.to_period("M")
     vm = vni_m.reindex(cm.index)
     a, b = cm.pct_change() * 100, vm.pct_change() * 100
     ok_ = a.notna() & b.notna()
     lech = (a - b)[ok_]
-    khop = {"so_thang": int(ok_.sum()), "tuong_quan": r2(np.corrcoef(a[ok_], b[ok_])[0, 1], 3),
+    khop = {"tu": "2013", "so_thang": int(ok_.sum()), "tuong_quan": r2(np.corrcoef(a[ok_], b[ok_])[0, 1], 3),
             "lech_tuyet_doi_trung_vi_diem": r2(lech.abs().median(), 2), "lech_tren_2_diem_%": r2((lech.abs() > 2).mean() * 100, 0)}
     if len(vs):
         rd = Rc.reindex(vs.index).dropna(); vd = vs.pct_change().reindex(rd.index)
@@ -349,11 +350,11 @@ if len(CPd) >= 100:
     bang = [{"ma": c, "ten": ten(c), "ty_trong_%": r2(tt[c], 2), "dong_gop_12t_diem": r2(dg[c], 2), "tang_12t_%": r2(((1 + R[c].iloc[-250:].fillna(0)).prod() - 1) * 100, 1)}
             for c in dg.abs().sort_values(ascending=False).index[:15]]
     Rx = (Rc - C_[X].sum(axis=1)) / (1 - W_[X].sum(axis=1))
-    idx_bo = (1 + Rx[dates >= d0]).cumprod() * 100
+    idx_bo = (1 + Rx[dates >= D13]).cumprod() * 100
     res_ngay["cap"] = al(idx_cap, 2); res_ngay["bo"] = al(idx_bo, 2)
     # Du lieu thang cho top 30 de nguoi dung tu chon ma bo (mua giu trong thang nen cong thuc chinh xac)
     last = dates.to_series().groupby(dates.to_period("M")).max()
-    last = last[last >= d0]
+    last = last[last >= D13 - pd.Timedelta(days=40)]
     capL, PL = cap.reindex(last.values), P.reindex(last.values)
     wm = capL.div(capL.sum(axis=1), axis=0).shift(1)
     rm = (PL / PL.shift(1) - 1).where(capL.shift(1).notna()).fillna(0)
