@@ -39,11 +39,15 @@ def ghi(ten, header, rows):
 
 
 # 1. Danh sach ma co phieu 3 ky tu (ca ma da huy niem yet, de do lan rong khong bi lech song sot)
-meta = {}
+meta, KHOA_STOCKS = {}, []
 for q in ["type:STOCK~status:listed", "type:STOCK~status:delisted", "type:STOCK~floor:HOSE"]:
     for x in get(FINFO + "stocks?q=%s&size=5000" % q)["data"]:
         if x.get("code") and len(x["code"]) == 3:
+            KHOA_STOCKS = KHOA_STOCKS or sorted(x)
             meta[x["code"]] = {k: x.get(k) for k in ("floor", "status", "companyName", "listedDate", "delistedDate")}
+            for k in ("listedShare", "listedShares", "outstandingShare", "issueShare"):
+                if x.get(k):
+                    meta[x["code"]]["cp_vnd_stocks"] = x[k]
 print("so ma:", len(meta))
 
 
@@ -105,6 +109,44 @@ with gzip.open(os.path.join(RAW, "co_tuc.json.gz"), "wt") as f:
     json.dump(co_tuc, f, ensure_ascii=False)
 print("dot co tuc:", len(co_tuc))
 
+CP_LOI = []
+# 4b. So co phieu luu hanh hien tai (de tinh von hoa). Thu lan luot nhieu nguon, ghi lai nguon dung duoc.
+def so_cp(c):
+    if c not in hien_hose:
+        return c, None
+    try:  # TCBS: outstandingShare tinh bang trieu co phieu
+        j = get("https://apipubaws.tcbs.com.vn/tcanalysis/v1/ticker/%s/overview" % c, 30)
+        if j.get("outstandingShare"):
+            return c, {"cp": float(j["outstandingShare"]) * 1e6, "nguon": "tcbs"}
+    except Exception as e:
+        CP_LOI.append("cp tcbs %s %r" % (c, e))
+    if meta[c].get("cp_vnd_stocks"):
+        return c, {"cp": float(meta[c]["cp_vnd_stocks"]), "nguon": "vndirect_stocks"}
+    try:  # VNDirect: von hoa (itemCode 51003, dong) / gia
+        d = get(FINFO + "ratios/latest?filter=itemCode:51003&where=code:%s&order=reportDate&fields=itemCode,value,reportDate" % c, 30)["data"]
+        if d and d[0].get("value") and F[c]:
+            gia = F[c][-1][2]
+            if gia:
+                return c, {"cp": float(d[0]["value"]) / (gia * 1000), "nguon": "vndirect_von_hoa"}
+    except Exception as e:
+        CP_LOI.append("cp vnd %s %r" % (c, e))
+    try:  # SSI
+        j = get("https://iboard-query.ssi.com.vn/v2/stock/%s" % c, 30)
+        j = j.get("data", j)
+        for k in ("listedShare", "outstandingShare", "issueShare"):
+            if isinstance(j, dict) and j.get(k):
+                return c, {"cp": float(j[k]), "nguon": "ssi"}
+    except Exception as e:
+        CP_LOI.append("cp ssi %s %r" % (c, e))
+    return c, None
+
+
+hien_hose = {c for c in hose if F[c] and F[c][-1][1] == "HOSE"}
+with ThreadPoolExecutor(6) as ex:
+    CP = {c: v for c, v in ex.map(so_cp, hose) if v}
+json.dump(CP, open(os.path.join(RAW, "co_phieu.json"), "w"))
+print("so co phieu:", len(CP), "/", len(hien_hose))
+
 # 5. VN-Index tung ngay tu 2000, lay theo tung nam (API gioi han so diem moi lan goi)
 vni = {}
 for ten, base in [("vndirect", "https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX"),
@@ -124,6 +166,7 @@ json.dump(vni, open(os.path.join(RAW, "vnindex_ngay.json"), "w"))
 
 json.dump({"tao_luc": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z", "meta": {c: meta[c] for c in hose},
            "so_ma_hose": len(hose), "finfo_rong": [c for c in hose if not F[c]], "ssi_rong": [c for c in hose if not S[c]],
-           "vnindex_so_ngay": {k: len(v) for k, v in vni.items()}, "loi": LOI},
+           "vnindex_so_ngay": {k: len(v) for k, v in vni.items()}, "khoa_stocks": KHOA_STOCKS,
+           "co_phieu_nguon": {n: sum(1 for v in CP.values() if v["nguon"] == n) for n in {v["nguon"] for v in CP.values()}}, "co_phieu_so_ma_hose": len(hien_hose), "co_phieu_loi_mau": CP_LOI[:8], "co_phieu_so_loi": len(CP_LOI), "loi": LOI},
           open(os.path.join(RAW, "meta.json"), "w"), ensure_ascii=False)
 print("loi:", len(LOI), LOI[:5])

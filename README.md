@@ -14,6 +14,10 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 
 **Hiệu chỉnh theo thị trường.** Ngưỡng thanh khoản lấy theo phân vị lịch sử (sôi động = 20% cao nhất, trầm lắng = 20% thấp nhất). Ngưỡng 60/40 của độ lan rộng được đối chiếu với phân bố lịch sử. Mỗi tiêu chí có bảng "Lịch sử nói gì": trung vị lợi suất 6 và 12 tháng sau, nhóm theo trạng thái lúc mua (chỉ số đồng trọng số HOSE; với tiêu chí mua là lợi suất từng mã).
 
+**Bỏ các mã làm méo.** Dựng lại chỉ số theo vốn hóa từ giá từng mã HOSE (cần số cổ phiếu lưu hành: TCBS, VNDirect hoặc SSI), đối chiếu với VN-Index thật, rồi bỏ 5 mã đóng góp nhiều nhất vào biến động 250 phiên gần nhất (người xem tự chọn thêm/bớt được).
+
+**Mô phỏng 12 tháng (Monte Carlo có điều kiện).** Ghép các đoạn 6 tháng có thật của chỉ số đồng trọng số, chọn theo trạng thái (pha, thanh khoản); tự kiểm tra ngoài mẫu xem kết quả thật có rơi vào vùng 10–90% khoảng 80% số lần không.
+
 **Giao diện.** Tổng quan dạng đèn tín hiệu ở đầu trang; mọi biểu đồ chọn được khung Ngày / Tuần / Tháng / Năm và khoảng 1, 3, 5, 10 năm hoặc tất cả; phần Abstract ở chân trang mô tả cách đánh giá.
 
 ## Tệp
