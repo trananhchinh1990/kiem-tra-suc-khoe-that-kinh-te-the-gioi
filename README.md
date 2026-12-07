@@ -1,20 +1,38 @@
-# Kiểm tra sức khỏe thật của kinh tế thế giới
+# Thực chiến: pha thị trường → thanh khoản → vùng giải ngân
 
-Dashboard tĩnh, chạy miễn phí trên GitHub Pages.
-- **Thế giới**: 7 chỉ số World Bank cho 11 nền kinh tế, so sánh theo năm.
-- **Việt Nam**: so với thế giới + bộ 3 chỉ số lõi (điện so GDP, ICOR, tín dụng/GDP) theo số chính thức 2016–2026.
+Dashboard tĩnh, chạy miễn phí trên GitHub Pages. Đi theo đúng thứ tự ra quyết định đầu tư:
 
-## Chạy miễn phí
-1. Settings → Pages → Source: *Deploy from a branch*, branch `main`, thư mục `/ (root)`.
-2. Actions → "Cap nhat du lieu" → *Run workflow* (lần đầu). Sau đó tự chạy mỗi ngày, ghi `data/world.json`.
-3. Mỗi lần mở trang hoặc bấm F5, trình duyệt tự gọi API World Bank để lấy số mới nhất. `data/world.json` và `data/backtest.json` chỉ là bản lưu dự phòng khi API không gọi được.
-4. Tab *Kịch bản & cảnh báo* tự tải bảng số liệu hơn 200 nền kinh tế và tính tần suất lịch sử ngay trong trình duyệt (lưu 24 giờ, có nút "Tính lại"). Logic giống hệt `backtest.py`.
+1. **Pha thị trường.** Đo bằng hai cách đặt cạnh nhau:
+   - **VN-Index** (giá cuối tháng): pha xấu bắt đầu khi giảm 20% từ đỉnh, kết thúc khi hồi 20% từ đáy.
+   - **Độ lan rộng HOSE**: tỷ lệ cổ phiếu HOSE đang ở pha xấu của riêng nó (cùng quy tắc 20%/20%). Thị trường vào pha xấu khi tỷ lệ cuối tháng ≥ 60%, thoát khi ≤ 40%. Cách đo này không bị VIC hay vài mã lớn chi phối.
+   - Với mỗi cách đo: danh sách các pha xấu trước, số tháng, trung vị, dài nhất, và số pha trước dài hơn pha hiện tại.
+2. **Thanh khoản.** Tổng giá trị khớp lệnh HOSE. So trung bình 20 phiên với trung bình 250 phiên: ≥ 1,2 lần là sôi động, ≤ 0,8 lần là trầm lắng.
+3. **Danh sách mua.** Mọi mã HOSE kèm mức giảm từ đỉnh 1 năm / 3 năm, cổ tức tiền mặt bình quân 3 năm và 12 tháng gần nhất, tỷ suất trên giá hiện tại, thanh khoản. Bộ lọc mặc định: giảm ≥ 20%, tỷ suất ≥ 5%, thanh khoản ≥ 1 tỷ/phiên. Có đánh dấu mã đang cắt cổ tức (bẫy cổ tức).
+4. **Kinh tế thật.** Bộ chỉ số chính thức Việt Nam (GDP, điện, ICOR, tín dụng) và so sánh World Bank.
 
-Số liệu Việt Nam chính thức nằm ở `data/vietnam.json` (sửa tay khi có số mới; ô trống = Chưa tìm thấy).
+Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, tỷ lệ, trung bình, trung vị). Không có mô hình dự báo.
 
-## Giao diện
-- Thẻ tóm tắt Việt Nam ở đầu trang (độ thật, độ bền, tăng trưởng GDP, tín hiệu tín dụng).
-- Chọn chỉ số bằng menu, nước chia nhóm ASEAN / Châu Á lớn / Tham chiếu; mỗi nước giữ màu cố định.
-- Mỗi biểu đồ ghi năm số mới nhất, có chú thích màu, nút tải CSV.
-- Nút **Chia sẻ** sao chép đường dẫn giữ nguyên tab, chỉ số, nước, khung thời gian.
-- Nút sáng/tối/tự động; giao diện điện thoại.
+## Tệp
+
+| Tệp | Việc |
+|---|---|
+| `thi_truong/tai_du_lieu.py` | Tải giá từng mã HOSE (VNDirect finfo từ 2012, SSI từ 2000), cổ tức tiền mặt, VN-Index vào `raw/` (không commit) |
+| `thi_truong/tinh.py` | Tính pha, độ lan rộng, thanh khoản, danh sách mua → `data/thi_truong.json` |
+| `thi_truong/vnindex_thang_luu.json` | VN-Index cuối tháng từ 2000 (bản lưu; từ 2017-08 được ghi đè bằng số tải mới) |
+| `fetch_data.py` | World Bank → `data/world.json` |
+| `data/vietnam.json` | Số chính thức Việt Nam, sửa tay khi có số mới (ô trống = chưa tìm thấy) |
+| `index.html` | Giao diện |
+
+## Tự động
+- `.github/workflows/thi_truong.yml`: 17:40 giờ Việt Nam mỗi ngày giao dịch, tải dữ liệu và ghi `data/thi_truong.json`.
+- `.github/workflows/update.yml`: World Bank mỗi ngày.
+
+Chạy tay: `python3 thi_truong/tai_du_lieu.py raw && python3 thi_truong/tinh.py raw` (cần pandas, numpy).
+
+## Giới hạn đã biết
+- Chưa có PB, PE: chưa tìm được nguồn công khai ổn định.
+- Dữ liệu cổ tức của VNDirect đầy đủ từ 2022, nên chỉ tính bình quân 3 năm.
+- Trước 2013 không có sàn niêm yết theo ngày; độ lan rộng giai đoạn đó dùng sàn ở bản ghi đầu tiên (xấp xỉ).
+- Số pha xấu trong lịch sử ít (8 pha VN-Index, 13 pha độ lan rộng). Các con số so sánh chỉ là mô tả, không phải xác suất.
+
+Đây là công cụ theo dõi, không phải khuyến nghị đầu tư.
