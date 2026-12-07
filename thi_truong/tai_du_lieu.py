@@ -105,12 +105,12 @@ with gzip.open(os.path.join(RAW, "co_tuc.json.gz"), "wt") as f:
     json.dump(co_tuc, f, ensure_ascii=False)
 print("dot co tuc:", len(co_tuc))
 
-# 5. VN-Index tung ngay, lay theo tung nam (API gioi han so diem moi lan goi)
+# 5. VN-Index tung ngay tu 2000, lay theo tung nam (API gioi han so diem moi lan goi)
 vni = {}
 for ten, base in [("vndirect", "https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=VNINDEX"),
                   ("ssi", "https://iboard-api.ssi.com.vn/statistics/charts/history?resolution=1D&symbol=VNINDEX")]:
     ngay = {}
-    for y in range(2017, dt.date.today().year + 1):
+    for y in range(2000, dt.date.today().year + 1):
         a, b = int(dt.datetime(y, 1, 1).timestamp()), int(dt.datetime(y + 1, 1, 1).timestamp())
         try:
             j = get(base + "&from=%d&to=%d" % (a, min(b, den)))

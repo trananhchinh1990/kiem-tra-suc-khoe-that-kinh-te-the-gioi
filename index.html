@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thực chiến: pha thị trường, thanh khoản, vùng giải ngân</title>
-<meta name="description" content="Bảng theo dõi thực chiến cho thị trường chứng khoán Việt Nam: pha xấu của VN-Index và độ lan rộng HOSE, thanh khoản, danh sách cổ phiếu giảm sâu có cổ tức tốt, và kinh tế thật. Số liệu thật, cập nhật mỗi ngày.">
+<meta name="description" content="Bảng theo dõi thực chiến cho chứng khoán Việt Nam: pha xấu theo VN-Index và độ lan rộng HOSE, thanh khoản, danh sách cổ phiếu giảm sâu có cổ tức tốt, kinh tế thật. Số liệu thật, cập nhật mỗi ngày.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Thực chiến: pha thị trường, thanh khoản, vùng giải ngân">
 <meta property="og:description" content="Pha xấu kéo dài bao lâu, thanh khoản đã sôi động chưa, cổ phiếu nào giảm sâu mà cổ tức vẫn tốt. Số liệu thật, cập nhật mỗi ngày.">
@@ -12,61 +12,82 @@
 <meta property="og:url" content="https://trananhchinh1990.github.io/kiem-tra-suc-khoe-that-kinh-te-the-gioi/">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--bg:#f6f6f3;--card:#fff;--ink:#1c1c1a;--ink2:#55554f;--mut:#8a8a84;--line:#e2e2dd;--acc:#0b5cab;--bad:#b3261e;--badbg:#fbe9e7;--good:#1b7a43;--goodbg:#e6f4ea;--warn:#8a5a00;--warnbg:#fff4d6;--band:rgba(179,38,30,.10)}
-@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecece8;--ink2:#b8b8b2;--mut:#80807b;--line:#33332f;--acc:#6aa9ee;--bad:#ff8a80;--badbg:#3a1f1d;--good:#6fcf97;--goodbg:#173022;--warn:#e3b341;--warnbg:#3a3017;--band:rgba(255,138,128,.13)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:0 18px 40px}
-header{padding:22px 0 8px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--ink2);font-size:14px}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 16px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
-nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer}
-nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
-.card h2{font-size:17px;margin:0 0 6px}.note{color:var(--ink2);font-size:13.5px;margin:4px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+:root{--bg:#f5f5f2;--card:#fff;--ink:#1c1c1a;--ink2:#55554f;--mut:#8a8a84;--line:#e2e2dd;--soft:#f1f1ed;--acc:#0b5cab;--acc2:#c2410c;--bad:#b3261e;--badbg:#fbe9e7;--good:#1b7a43;--goodbg:#e6f4ea;--warn:#8a5a00;--warnbg:#fff4d6;--band:rgba(179,38,30,.09)}
+@media(prefers-color-scheme:dark){:root{--bg:#121211;--card:#1c1c1a;--ink:#ecece8;--ink2:#b8b8b2;--mut:#80807b;--line:#30302c;--soft:#252522;--acc:#6aa9ee;--acc2:#f59e5b;--bad:#ff8a80;--badbg:#3a1f1d;--good:#6fcf97;--goodbg:#173022;--warn:#e3b341;--warnbg:#3a3017;--band:rgba(255,138,128,.12)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}.wrap{max-width:1140px;margin:auto;padding:0 18px 40px}
+header{padding:22px 0 6px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--ink2);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 6px}.card h3{font-size:15px;margin:14px 0 6px}.note{color:var(--ink2);font-size:13.5px;margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.ov{border-left:6px solid var(--mut);margin-bottom:0}.ov.bad{border-left-color:var(--bad)}.ov.good{border-left-color:var(--good)}.ov.warn{border-left-color:var(--warn)}
+.ov .lab{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600}
+.ov .val{font-size:22px;font-weight:700;margin:2px 0}.ov .exp{font-size:13.5px;color:var(--ink2)}
+.verdict{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.d-bad{background:var(--bad)}.d-good{background:var(--good)}.d-warn{background:var(--warn)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--ink);padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--acc);color:#fff}
+.tabs button{font-weight:600}.tf{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tf .lb{font-size:13px;color:var(--mut)}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:600;font-size:13px}
 .b-bad{background:var(--badbg);color:var(--bad)}.b-good{background:var(--goodbg);color:var(--good)}.b-warn{background:var(--warnbg);color:var(--warn)}
 .big{font-size:28px;font-weight:700;margin:6px 0 2px}.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin-top:8px}.kv b{font-weight:600}
-.say{background:var(--bg);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14.5px}
+.say{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14.5px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{position:sticky;top:0;background:var(--card);font-weight:600;cursor:pointer;user-select:none}th:first-child,td:first-child,td.l,th.l{text-align:left}
-td.l{white-space:normal;min-width:140px}tr:hover td{background:var(--bg)}
+th{position:sticky;top:0;background:var(--card);font-weight:600}th:first-child,td:first-child,td.l,th.l{text-align:left}
+#t-ds th{cursor:pointer;user-select:none}td.l{white-space:normal;min-width:150px}tr:hover td{background:var(--soft)}
 .neg{color:var(--bad)}.pos{color:var(--good)}.mut{color:var(--mut)}
 .chart{width:100%;height:auto;display:block;margin-top:8px}.chart text{fill:var(--mut);font-size:11px}
-.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;margin:8px 0}
-.filters input[type=number]{width:70px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
-.filters select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.leg{font-size:13px;color:var(--ink2);margin-top:4px}.leg i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin:0 5px 0 12px}.leg i:first-child{margin-left:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;margin:8px 0;padding:10px 12px;background:var(--soft);border-radius:10px}
+.filters input[type=number],.filters select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit}.filters input[type=number]{width:68px}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:8px;font:inherit;cursor:pointer}
+.q{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--line);color:var(--ink2);font-size:11px;text-align:center;line-height:16px;cursor:help;margin-left:4px;font-weight:700;vertical-align:1px}
+.ev td:first-child{white-space:normal}.ev .barc{width:110px}.ev .bx{height:8px;border-radius:4px;background:var(--acc);opacity:.75}.ev .bx.n{background:var(--bad)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:600}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;padding:5px 8px;border-radius:6px;display:none;z-index:9;white-space:nowrap}
-footer{color:var(--mut);font-size:12.5px;margin-top:20px}
-@media(max-width:640px){.hide-sm{display:none}h1{font-size:19px}.big{font-size:24px}}
+.abs{font-size:14.5px}.abs h2{font-size:18px}.abs ol{padding-left:20px;margin:6px 0}.abs li{margin:4px 0}
+footer{color:var(--mut);font-size:12.5px;margin-top:10px}
+@media(max-width:700px){.hide-sm{display:none}h1{font-size:19px}.big{font-size:24px}.tf{margin-left:0}.seg button{padding:6px 10px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <h1>Thực chiến: pha thị trường → thanh khoản → vùng giải ngân</h1>
- <div class="sub">Theo đúng thứ tự ra quyết định: thị trường đang ở pha nào và đã kéo dài bao lâu, dòng tiền đã quay lại chưa, cổ phiếu nào giảm sâu mà cổ tức vẫn tốt. Kinh tế thật làm bối cảnh. Chỉ dùng số liệu thật và phép tính cơ bản.</div>
+ <div class="sub">Ba câu hỏi theo đúng thứ tự ra quyết định: thị trường đang ở pha nào và đã kéo dài bao lâu? Dòng tiền đã quay lại chưa? Cổ phiếu nào giảm sâu mà cổ tức vẫn tốt? Mọi ngưỡng đều được đối chiếu với lịch sử thị trường Việt Nam. <a href="#abstract">Cách đánh giá ↓</a></div>
  <div class="sub" id="asof"></div>
 </header>
-<nav role="tablist">
- <button data-t="pha" class="on">1. Pha thị trường</button>
- <button data-t="tk">2. Thanh khoản</button>
- <button data-t="ds">3. Danh sách mua</button>
- <button data-t="kt">4. Kinh tế thật</button>
-</nav>
+
+<div class="grid3" id="ov">
+ <div class="card ov"><div class="lab">1 · Pha thị trường</div><div class="val">…</div></div>
+ <div class="card ov"><div class="lab">2 · Thanh khoản</div><div class="val">…</div></div>
+ <div class="card ov"><div class="lab">3 · Vùng mua</div><div class="val">…</div></div>
+</div>
+<div class="verdict" id="verdict">Đang tải số liệu…</div>
+
+<div class="bar">
+ <div class="seg tabs" id="tabs"><button data-t="pha" class="on">Pha thị trường</button><button data-t="tk">Thanh khoản</button><button data-t="ds">Danh sách mua</button><button data-t="kt">Kinh tế thật</button></div>
+ <div class="tf" id="tfbox"><span class="lb">Khung</span><div class="seg" id="tf"><button data-v="D">Ngày</button><button data-v="W">Tuần</button><button data-v="M" class="on">Tháng</button><button data-v="Y">Năm</button></div>
+  <span class="lb">Khoảng</span><div class="seg" id="rg"><button data-v="1">1 năm</button><button data-v="3">3 năm</button><button data-v="5">5 năm</button><button data-v="10">10 năm</button><button data-v="0" class="on">Tất cả</button></div></div>
+</div>
 
 <section id="pha">
  <div class="grid">
-  <div class="card" id="c-vni"><h2>VN-Index</h2><div class="note">Đang tải…</div></div>
   <div class="card" id="c-b"><h2>Độ lan rộng HOSE</h2><div class="note">Đang tải…</div></div>
+  <div class="card" id="c-vni"><h2>VN-Index</h2><div class="note">Đang tải…</div></div>
  </div>
- <div class="card" id="c-lech" style="display:none"></div>
- <div class="card"><h2>Độ lan rộng: bao nhiêu % cổ phiếu HOSE đang ở pha xấu</h2>
-  <div class="note">Mỗi cổ phiếu tự có pha xấu riêng: bắt đầu khi giảm 20% từ đỉnh, kết thúc khi hồi 20% từ đáy. Đường là tỷ lệ cổ phiếu đang ở pha xấu. Thị trường vào pha xấu khi tỷ lệ cuối tháng từ 60% trở lên, thoát khi về 40% trở xuống (vùng tô đỏ). Cách đo này không bị một vài mã vốn hóa lớn chi phối.</div>
+ <div class="card"><h2>Bao nhiêu % cổ phiếu HOSE đang ở pha xấu <span class="q" title="Mỗi cổ phiếu có pha xấu riêng: bắt đầu khi giảm 20% từ đỉnh, kết thúc khi hồi 20% từ đáy. Thị trường vào pha xấu khi tỷ lệ cuối tháng ≥ 60%, thoát khi ≤ 40%.">?</span></h2>
+  <div class="note">Vùng tô đỏ là pha xấu của thị trường. Đường đứt đỏ 60%: vào pha xấu (chỉ khoảng 1/5 thời gian lịch sử vượt mức này). Đường đứt xanh 40%: thoát pha xấu (gần mức trung vị lịch sử).</div>
   <svg class="chart" id="g-b"></svg></div>
- <div class="card"><h2>VN-Index cuối tháng</h2>
-  <div class="note">Vùng tô đỏ: pha xấu (giảm 20% từ đỉnh, kết thúc khi hồi 20% từ đáy). Trục giá dạng log để các đợt giảm thời 2000s và hiện nay so được với nhau.</div>
-  <svg class="chart" id="g-vni"></svg></div>
+ <div class="card"><h2>VN-Index so với chỉ số đồng trọng số <span class="q" title="Chỉ số đồng trọng số: trung bình lợi suất mỗi ngày của mọi cổ phiếu HOSE đủ điều kiện, mỗi mã tính như nhau, nên không bị VIC hay vài mã lớn chi phối.">?</span></h2>
+  <div class="note">Cả hai được đưa về 100 tại đầu khoảng đang xem để so sánh. Khi hai đường tách nhau, chỉ số đang bị vài mã vốn hóa lớn kéo đi.</div>
+  <svg class="chart" id="g-vni"></svg><div class="leg"><i style="background:var(--acc)"></i>VN-Index <i style="background:var(--acc2)"></i>Chỉ số đồng trọng số (cổ phiếu "điển hình")</div></div>
+ <div class="card"><h2>Lịch sử nói gì: mua vào lúc này thì 6 và 12 tháng sau ra sao?</h2>
+  <div class="note">Lợi suất của chỉ số đồng trọng số kể từ cuối mỗi tháng trong lịch sử, nhóm theo trạng thái thị trường lúc đó. Trung vị = một nửa số trường hợp tốt hơn, một nửa kém hơn.</div>
+  <div class="tw" id="ev-pha"></div><div class="say" id="ev-pha-say"></div></div>
  <div class="grid">
   <div class="card"><h2>Các pha xấu theo độ lan rộng</h2><div class="tw" id="t-b"></div></div>
   <div class="card"><h2>Các pha xấu của VN-Index</h2><div class="tw" id="t-vni"></div></div>
@@ -75,12 +96,13 @@ footer{color:var(--mut);font-size:12.5px;margin-top:20px}
 
 <section id="tk" style="display:none">
  <div class="card" id="c-tk"><h2>Thanh khoản HOSE</h2><div class="note">Đang tải…</div></div>
- <div class="card"><h2>Giá trị khớp lệnh bình quân mỗi phiên, theo tháng (tỷ đồng)</h2>
-  <div class="note">Tổng giá trị khớp lệnh của các mã đang niêm yết trên HOSE, không gồm giao dịch thỏa thuận.</div>
+ <div class="card"><h2>Giá trị khớp lệnh bình quân mỗi phiên (tỷ đồng)</h2>
+  <div class="note">Tổng giá trị khớp lệnh các mã HOSE, không gồm thỏa thuận; mỗi điểm là bình quân các phiên trong kỳ. Vùng tô đỏ: pha xấu theo độ lan rộng.</div>
   <svg class="chart" id="g-tk"></svg></div>
- <div class="card"><h2>Thanh khoản 20 phiên so với trung bình 1 năm</h2>
-  <div class="note">= trung bình 20 phiên ÷ trung bình 250 phiên, lấy giá trị cuối mỗi tháng. Trên 1,2 (đường xanh) là sôi động, dưới 0,8 (đường đỏ) là trầm lắng. So với chính nó một năm qua nên không bị ảnh hưởng bởi việc thị trường lớn dần. Vùng tô đỏ là pha xấu theo độ lan rộng.</div>
+ <div class="card"><h2>Thanh khoản 20 phiên so với 1 năm <span class="q" title="= trung bình 20 phiên ÷ trung bình 250 phiên. So với chính nó một năm qua nên không bị ảnh hưởng bởi việc thị trường lớn dần.">?</span></h2>
+  <div class="note" id="tk-note"></div>
   <svg class="chart" id="g-tkr"></svg></div>
+ <div class="card"><h2>Lịch sử nói gì</h2><div class="tw" id="ev-tk"></div><div class="say" id="ev-tk-say"></div></div>
 </section>
 
 <section id="ds" style="display:none">
@@ -93,132 +115,218 @@ footer{color:var(--mut);font-size:12.5px;margin-top:20px}
    <label>tính theo <select id="f-yw"><option value="3">bình quân 3 năm</option><option value="1">12 tháng gần nhất</option></select></label>
    <label>Thanh khoản ≥ <input type="number" id="f-tk" value="1" min="0" step="1"> tỷ/phiên</label>
    <label><input type="checkbox" id="f-3n"> trả cổ tức đủ 3 năm</label>
+   <label><input type="checkbox" id="f-cat"> bỏ mã đang cắt cổ tức</label>
    <button class="btn" id="f-csv">Tải CSV</button>
   </div>
   <div class="note" id="ds-count"></div>
   <div class="tw" style="max-height:70vh"><table id="t-ds"></table></div>
-  <div class="note" style="margin-top:10px"><b>⚠ Bẫy cổ tức:</b> tỷ suất cao có thể chỉ vì giá đã sập, còn công ty sắp cắt cổ tức. Hãy so cột "12 tháng" với "bình quân 3 năm". Dấu ⚠ đánh dấu mã có cổ tức 12 tháng gần nhất thấp hơn 70% mức bình quân 3 năm. Cột "Pha riêng" cho biết bản thân cổ phiếu còn ở pha xấu (chưa hồi 20% từ đáy) hay đã thoát.</div>
-  <div class="note" id="ds-cach"></div>
+  <div class="note" style="margin-top:10px"><b>⚠ Bẫy cổ tức:</b> tỷ suất cao có thể chỉ vì giá đã sập, còn công ty sắp cắt cổ tức. Dấu ⚠ đánh dấu mã có cổ tức 12 tháng gần nhất thấp hơn 70% mức bình quân 3 năm.</div>
+  <details><summary>Cách tính các cột</summary><div class="note" id="ds-cach"></div></details>
  </div>
+ <div class="card"><h2>Lịch sử nói gì về tiêu chí mua của bạn</h2>
+  <div class="note">Lợi suất 12 tháng sau (giá điều chỉnh, đã gồm cổ tức) của từng cổ phiếu, kể từ cuối mỗi tháng, nhóm theo tiêu chí lúc mua.</div>
+  <h3>Đủ hai điều kiện (giảm ≥20% và cổ tức ≥5%) <span class="mut" id="ev-mua-gd" style="font-weight:400;font-size:13px"></span></h3><div class="tw" id="ev-mua"></div>
+  <h3>Chỉ xét mức giảm từ đỉnh 1 năm (2008 đến nay)</h3><div class="tw" id="ev-dd"></div>
+  <div class="say" id="ev-ds-say"></div></div>
 </section>
 
 <section id="kt" style="display:none">
  <div class="card"><h2>Bộ chỉ số lõi theo số chính thức Việt Nam</h2>
-  <div class="note">Tăng trưởng GDP, tăng tiêu thụ điện, ICOR và tăng trưởng tín dụng. Điện khó làm giả hơn GDP. ICOR càng thấp thì mỗi đồng đầu tư tạo ra càng nhiều tăng trưởng. Tín dụng tăng nhanh hơn GDP nhiều năm liền thì rủi ro tích tụ. Ô trống = chưa tìm thấy số liệu.</div>
-  <div class="tw" id="t-vn"></div><div class="note" id="vn-note"></div></div>
- <div class="card"><div class="note" id="legend"></div></div>
-  <div class="card"><h2>Tăng trưởng GDP thực (%)</h2><div class="note">World Bank. Việt Nam (đậm) so với thế giới và một số nước châu Á.</div><svg class="chart" id="g-w1"></svg></div>
-  <div class="card"><h2>Tín dụng tư nhân / GDP (%)</h2><div class="note">World Bank (gốc IMF), công bố chậm vài năm.</div><svg class="chart" id="g-w2"></svg></div>
- <div class="card"><h2>Tăng trưởng xuất khẩu thực (%)</h2><div class="note">World Bank. Xuất khẩu được nước nhập khẩu ghi nhận đối chiếu, khó làm đẹp.</div><svg class="chart" id="g-w3"></svg></div>
+  <div class="note">Điện khó làm giả hơn GDP. ICOR càng thấp thì mỗi đồng đầu tư tạo ra càng nhiều tăng trưởng. Tín dụng tăng nhanh hơn GDP nhiều năm liền thì rủi ro tích tụ (ô đỏ: chênh trên 5 điểm %). Ô trống = chưa tìm thấy số liệu.</div>
+  <div class="tw" id="t-vn"></div><details><summary>Nguồn và lưu ý</summary><div class="note" id="vn-note"></div></details></div>
+ <div class="card"><h2>So với thế giới (World Bank, theo năm)</h2><div class="leg" id="legend"></div>
+  <h3>Tăng trưởng GDP thực (%)</h3><svg class="chart" id="g-w1"></svg>
+  <h3>Tín dụng tư nhân / GDP (%)</h3><svg class="chart" id="g-w2"></svg>
+  <h3>Tăng trưởng xuất khẩu thực (%)</h3><div class="note">Xuất khẩu được nước nhập khẩu ghi nhận đối chiếu, khó làm đẹp.</div><svg class="chart" id="g-w3"></svg></div>
 </section>
+
+<div class="card abs" id="abstract">
+ <h2>Abstract: dự án này đánh giá thị trường như thế nào</h2>
+ <p><b>Mục đích.</b> Hỗ trợ một cách đầu tư theo chu kỳ: không đoán đáy, không mua tất cả một lần. Thay vào đó, xác định thị trường đang ở pha nào, chờ dòng tiền xác nhận, và tìm vùng giải ngân rủi ro thấp để mua dần qua một giai đoạn hợp lý. Dự án chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, tỷ lệ, trung bình, trung vị, phân vị). Không có mô hình dự báo.</p>
+ <ol>
+  <li><b>Pha thị trường.</b> Một tài sản vào <i>pha xấu</i> khi giảm 20% từ đỉnh, và thoát khi hồi 20% từ đáy. Quy tắc này áp cho VN-Index (giá cuối tháng) và cho từng cổ phiếu HOSE (giá điều chỉnh hằng ngày). Vì VN-Index bị vài mã vốn hóa lớn như VIC chi phối, thước đo chính là <i>độ lan rộng</i>: tỷ lệ cổ phiếu đang ở pha xấu. Thị trường vào pha xấu khi tỷ lệ cuối tháng ≥ 60% và thoát khi ≤ 40%. Đối chiếu lịch sử từ 2008, mức 60% xấp xỉ 20% thời gian cao nhất, còn 40% gần mức trung vị. Độ dài pha hiện tại được so với các pha trước bằng cách đếm: bao nhiêu pha trước dài hơn, trung vị, dài nhất.</li>
+  <li><b>Thanh khoản.</b> Dòng tiền là xác nhận cần thiết cho một xu hướng tăng thật. Thước đo là tổng giá trị khớp lệnh HOSE bình quân 20 phiên so với bình quân 250 phiên. Ngưỡng không cố định mà lấy theo lịch sử của chính tỷ lệ này: <i>sôi động</i> khi thuộc 20% cao nhất từng có, <i>trầm lắng</i> khi thuộc 20% thấp nhất. Ngưỡng cố định 1,2 trước đây đã bị bỏ vì thị trường vượt mức đó tới khoảng một phần ba thời gian, nên không còn là tín hiệu hiếm.</li>
+  <li><b>Vùng mua.</b> Tiêu chí của người dùng là cổ phiếu giảm ≥ 20% từ đỉnh và có cổ tức tiền mặt bình quân / giá ≥ 5%. Cổ tức được quy về số cổ phiếu hiện tại. Bảng cũng đánh dấu mã đang cắt cổ tức, và cho biết mức giảm hiện tại sâu hơn bao nhiêu phần trăm lịch sử của chính mã đó.</li>
+  <li><b>Kiểm chứng bằng lịch sử.</b> Mỗi tiêu chí đi kèm bảng "Lịch sử nói gì": trung vị lợi suất 6 và 12 tháng sau cùng tỷ lệ trường hợp có lãi, nhóm theo trạng thái lúc mua. Hai kết quả đáng chú ý. Mức giảm từ đỉnh, nếu đứng một mình, không phải tín hiệu mua (cổ phiếu giảm sâu thường tiếp tục kém). Điều kiện cổ tức mới tạo ra khác biệt. Ngoài ra, mua trong pha xấu thường còn lỗ sau 6 tháng nhưng phần lớn có lãi sau 12 tháng. Điều này ủng hộ việc giải ngân dần qua cả pha thay vì dồn vốn một lần.</li>
+  <li><b>Kinh tế thật.</b> GDP, điện, ICOR và tín dụng theo số chính thức Việt Nam, kèm so sánh World Bank, dùng làm bối cảnh để phán đoán pha khó khăn có thể kéo dài 1, 2 hay 5 năm.</li>
+ </ol>
+ <p><b>Giới hạn.</b> Số pha xấu trong lịch sử ít (13 pha theo độ lan rộng, 8 pha VN-Index), nên các so sánh chỉ là mô tả, không phải xác suất. Các tháng trong bảng lịch sử chồng lấn nhau, nên chúng không phải các lần độc lập. Dữ liệu cổ tức chỉ đầy đủ từ 2022, nên kiểm chứng tiêu chí cổ tức mới có khoảng 3 năm. Chưa có PB, PE. Trước 2013, sàn niêm yết được xấp xỉ theo bản ghi đầu tiên. Đây là công cụ theo dõi, không phải khuyến nghị đầu tư.</p>
+</div>
 
 <footer id="foot"></footer>
 </div>
 <div class="tip" id="tip"></div>
 <script>
-const $=s=>document.querySelector(s);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const nf=(v,d=0)=>v==null||!isFinite(v)?"–":v.toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
 const pc=(v,d=1,sign=false)=>v==null?"–":(sign&&v>0?"+":"")+nf(v,d)+"%";
-const ym=s=>{const[a,b]=s.split("-");return b+"/"+a};
-let D=null,W=null,VN=null;
+const ym=s=>{const[a,b]=s.split("-");return b+"/"+a},dmy=s=>s.split("-").reverse().join("/");
+let D=null,W=null,VN=null,TF="M",RG=0,TAB="pha";
 
-/* ---------------- Biểu đồ đường SVG đơn giản ---------------- */
-function chart(el,{x,series,bands=[],hlines=[],log=false,fmt=v=>nf(v),h=300,ymin=null,ymax=null}){
- const w=820,m={l:54,r:12,t:12,b:26},iw=w-m.l-m.r,ih=h-m.t-m.b,n=x.length;
+/* ---------------- Khung thời gian ---------------- */
+function wkey(s){const d=new Date(s+"T00:00:00Z"),k=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-k);return d.toISOString().slice(0,10)}
+const keyOf=(s,tf)=>tf=="D"?s:tf=="W"?wkey(s):tf=="M"?s.slice(0,7):s.slice(0,4);
+const kLabel=(k,tf)=>tf=="D"?dmy(k):tf=="W"?"Tuần "+dmy(k):tf=="M"?ym(k):k;
+function agg(dates,vals,tf,how="last",years=0){
+ let i0=0;if(years){const last=new Date(dates[dates.length-1]);last.setFullYear(last.getFullYear()-years);const c=last.toISOString().slice(0,10);while(i0<dates.length&&dates[i0]<c)i0++}
+ const x=[],v=[];let ck=null,s=0,n=0,lv=null;
+ const push=()=>{if(ck!=null){x.push(ck);v.push(how=="mean"?(n?s/n:null):lv)}};
+ for(let i=i0;i<dates.length;i++){const k=keyOf(dates[i],tf);if(k!==ck){push();ck=k;s=0;n=0;lv=null}const y=vals[i];if(y!=null){s+=y;n++;lv=y}}
+ push();let j=0;while(j<v.length&&v[j]==null)j++;return{x:x.slice(j),v:v.slice(j)}}
+const pStart=(k,tf)=>tf=="Y"?k+"-01":k.slice(0,7),pEnd=(k,tf)=>tf=="Y"?k+"-12":k.slice(0,7);
+function bands(x,tf,pha,cur){const P=pha.map(p=>[p.bat_dau,p.ket_thuc]);if(cur&&cur.trang_thai=="xau")P.push([cur.bat_dau,"9999-12"]);
+ const out=[];for(const[a,b]of P){let i0=-1,i1=-1;x.forEach((k,i)=>{if(pEnd(k,tf)>=a&&pStart(k,tf)<b){if(i0<0)i0=i;i1=i}});if(i0>=0)out.push([i0,i1])}
+ out.sort((p,q)=>p[0]-q[0]);const mg=[];for(const r of out){const l=mg[mg.length-1];if(l&&r[0]<=l[1]+1)l[1]=Math.max(l[1],r[1]);else mg.push([...r])}return mg}
+
+/* ---------------- Biểu đồ đường SVG ---------------- */
+function chart(el,{x,series,bands=[],hlines=[],log=false,fmt=v=>nf(v),h=300,ymin=null,ymax=null,tf="M"}){
+ const w=820,m={l:56,r:14,t:12,b:26},iw=w-m.l-m.r,ih=h-m.t-m.b,n=x.length;
  const all=series.flatMap(s=>s.v).filter(v=>v!=null&&isFinite(v)&&(!log||v>0));
+ if(!all.length){el.setAttribute("viewBox",`0 0 ${w} 60`);el.innerHTML=`<text x="${w/2}" y="34" text-anchor="middle">Chưa có số liệu cho khung này</text>`;return}
  let lo=ymin??Math.min(...all,...hlines.map(l=>l.y)),hi=ymax??Math.max(...all,...hlines.map(l=>l.y));
- const T=log?Math.log10:v=>v;let a=T(lo),b=T(hi);if(a==b){a-=1;b+=1}const pad=(b-a)*.04;if(ymin==null)a-=pad;if(ymax==null)b+=pad;
- const X=i=>m.l+(n<2?0:i/(n-1)*iw),Y=v=>m.t+ih-(T(v)-a)/(b-a)*ih;
- let s=`<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="none"/>`;
- for(const[i0,i1]of bands)s+=`<rect x="${X(i0)}" y="${m.t}" width="${Math.max(2,X(i1)-X(i0))}" height="${ih}" fill="var(--band)"/>`;
- // trục y
- let ticks=[];if(log){for(let e=Math.floor(a);e<=Math.ceil(b);e++)for(const k of[1,2,5]){const v=k*10**e;if(T(v)>=a&&T(v)<=b)ticks.push(v)}}
+ const T=log?Math.log10:v=>v;let a=T(lo),b=T(hi);if(a==b){a-=1;b+=1}const pad=(b-a)*.05;if(ymin==null)a-=pad;if(ymax==null)b+=pad;
+ const X=i=>m.l+(n<2?iw/2:i/(n-1)*iw),Y=v=>m.t+ih-(T(v)-a)/(b-a)*ih;
+ let s="";
+ for(const[i0,i1]of bands){const hw=n>1?iw/(n-1)/2:4;const x0=Math.max(m.l,X(i0)-hw),x1=Math.min(w-m.r,X(i1)+hw);s+=`<rect x="${x0}" y="${m.t}" width="${Math.max(2,x1-x0)}" height="${ih}" fill="var(--band)"/>`}
+ let ticks=[];if(log){for(let e=Math.floor(a);e<=Math.ceil(b);e++)for(const k of[1,2,5]){const v=k*10**e;if(T(v)>=a&&T(v)<=b)ticks.push(v)}if(ticks.length<3){const st=niceStep((hi-lo)/4);ticks=[];for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)ticks.push(v)}}
  else{const st=niceStep((b-a)/5);for(let v=Math.ceil(a/st)*st;v<=b;v+=st)ticks.push(+v.toFixed(10))}
  for(const v of ticks)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`;
- // trục x: mỗi năm hoặc vài năm
- const yrs=x.map((t,i)=>[String(t).slice(0,4),i]).filter(([y,i])=>i==0||String(x[i-1]).slice(0,4)!=y);const every=Math.ceil(yrs.length/12);
- yrs.forEach(([y,i],k)=>{if(k%every==0)s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${y}</text>`});
- for(const l of hlines)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(l.y)}" y2="${Y(l.y)}" stroke="${l.c||"var(--mut)"}" stroke-dasharray="5 4"/>`+(l.t?`<text x="${w-m.r-4}" y="${Y(l.y)-4}" text-anchor="end" style="fill:${l.c||"var(--mut)"}">${l.t}</text>`:"");
+ const yr=k=>k.slice(0,4),nY=new Set(x.map(yr)).size;
+ const marks=x.map((k,i)=>[k,i]).filter(([k,i])=>nY>=3?(i==0||yr(x[i-1])!=yr(k)):(i==0||pStart(x[i-1],tf)!=pStart(k,tf)));
+ if(marks.length>1&&marks[1][1]-marks[0][1]<n*0.05)marks.shift();
+ const every=Math.max(1,Math.ceil(marks.length/12));
+ marks.forEach(([k,i],j)=>{if(j%every==0){const p=pStart(k,tf);s+=`<text x="${X(i)}" y="${h-8}" text-anchor="middle">${nY>=3?yr(k):p.slice(5)+"/"+p.slice(2,4)}</text>`}});
+ for(const l of hlines)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(l.y)}" y2="${Y(l.y)}" stroke="${l.c||"var(--mut)"}" stroke-dasharray="5 4"/>`+(l.t?`<text x="${m.l+4}" y="${Y(l.y)-4}" style="fill:${l.c||"var(--mut)"}">${l.t}</text>`:"");
  for(const se of series){let d="",pen=false;se.v.forEach((v,i)=>{if(v==null||!isFinite(v)||(log&&v<=0)){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
-  s+=`<path d="${d}" fill="none" stroke="${se.c||"var(--acc)"}" stroke-width="${se.w||1.8}" stroke-linejoin="round"/>`}
- s+=`<line id="cur" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mut)" visibility="hidden"/>`;
+  s+=`<path d="${d}" fill="none" stroke="${se.c||"var(--acc)"}" stroke-width="${se.w||1.8}" stroke-linejoin="round"/>`;
+  if(n<=24)se.v.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="2.5" fill="${se.c||"var(--acc)"}"/>`})}
+ s+=`<line class="cur" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="var(--mut)" visibility="hidden"/>`;
  el.setAttribute("viewBox",`0 0 ${w} ${h}`);el.innerHTML=s;
- const tip=$("#tip"),cur=el.querySelector("#cur");
- el.onmousemove=e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*w;const i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/iw*(n-1))));
+ const tip=$("#tip"),cur=el.querySelector(".cur");
+ const mv=(cx,cy)=>{const r=el.getBoundingClientRect(),px=(cx-r.left)/r.width*w;const i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/iw*(n-1))));
   cur.setAttribute("x1",X(i));cur.setAttribute("x2",X(i));cur.setAttribute("visibility","visible");
-  tip.innerHTML=`<b>${x[i].length==7?ym(x[i]):x[i]}</b> `+series.filter(se=>se.v[i]!=null).map(se=>(series.length>1?se.n+": ":"")+fmt(se.v[i])).join(" · ");
-  tip.style.display="block";tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=e.clientY-34+"px"};
- el.onmouseleave=()=>{tip.style.display="none";cur.setAttribute("visibility","hidden")};
+  tip.innerHTML=`<b>${kLabel(x[i],tf)}</b> `+series.filter(se=>se.v[i]!=null).map(se=>(series.length>1?se.n+": ":"")+fmt(se.v[i])).join(" · ");
+  tip.style.display="block";tip.style.left=Math.max(4,Math.min(cx+12,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=cy-36+"px"};
+ el.onmousemove=e=>mv(e.clientX,e.clientY);el.ontouchmove=e=>mv(e.touches[0].clientX,e.touches[0].clientY);
+ el.onmouseleave=el.ontouchend=()=>{tip.style.display="none";cur.setAttribute("visibility","hidden")};
 }
 function niceStep(r){const p=10**Math.floor(Math.log10(r)),f=r/p;return(f<1.5?1:f<3?2:f<7?5:10)*p}
-const bandsFrom=(x,pha,cur)=>{const ix=t=>x.indexOf(t);const b=pha.map(p=>[ix(p.bat_dau),ix(p.ket_thuc)]).filter(([a,c])=>a>=0&&c>=0);if(cur&&cur.trang_thai=="xau"&&ix(cur.bat_dau)>=0)b.push([ix(cur.bat_dau),x.length-1]);return b};
+
+/* ---------------- Bảng "Lịch sử nói gì" ---------------- */
+function evTable(rows,{six=true,base=null,nkey="so_thang",nlab="Số tháng"}={}){
+ const mx=Math.max(...rows.map(r=>Math.abs(r["trung_vi_12t_%"]??0)),1);
+ return `<table class="ev"><tr><th class="l">Lúc mua</th><th>${nlab}</th>${six?"<th>Trung vị 6 tháng sau</th>":""}<th>Trung vị 12 tháng sau</th><th class="hide-sm"></th><th>Tỷ lệ có lãi sau 12 tháng</th></tr>`+
+ rows.map(r=>{const v=r["trung_vi_12t_%"],hl=base!=null&&r.nhan==base;return `<tr style="${hl?"font-weight:600":""}"><td>${r.nhan}</td><td>${nf(r[nkey])}</td>${six?`<td class="${r["trung_vi_6t_%"]<0?"neg":""}">${pc(r["trung_vi_6t_%"],1,true)}</td>`:""}<td class="${v<0?"neg":""}"><b>${pc(v,1,true)}</b></td><td class="hide-sm barc"><div class="bx ${v<0?"n":""}" style="width:${Math.abs(v??0)/mx*100}%"></div></td><td>${r["ty_le_duong_12t_%"]==null?"–":nf(r["ty_le_duong_12t_%"])+"%"}</td></tr>`}).join("")+`</table>`}
+
+/* ---------------- Tổng quan ---------------- */
+function renderOV(){
+ const hb=D.pha.do_lan_rong.hien_tai,hv=D.pha.vnindex.hien_tai,t=D.thanh_khoan,ng=t.nguong_lich_su,E=D.bang_chung;
+ const nBuy=D.danh_sach.ma.filter(r=>r["giam_1n_%"]<=-20&&r["ty_suat_%"]>=5&&r.tt20_ty>=1).length;
+ const c=$$("#ov .ov"),phaBad=hb.trang_thai=="xau";
+ c[0].className="card ov "+(phaBad?"bad":"good");
+ c[0].innerHTML=`<div class="lab">1 · Pha thị trường</div><div class="val">${phaBad?`Pha xấu, tháng thứ ${hb.tuoi_thang}`:"Không ở pha xấu"}</div><div class="exp">${nf(hb["B_%"],0)}% cổ phiếu HOSE đang giảm hơn 20% chưa hồi (cao hơn ${nf(D.pha.do_lan_rong.phan_bo.phan_vi_hien_tai)}% lịch sử). VN-Index ${hv.trang_thai=="xau"?"cũng đang ở pha xấu":`chỉ cách đỉnh ${pc(hv["cach_dinh_%"])}`}.</div>`;
+ const lab={"soi dong":"Sôi động","tram lang":"Trầm lắng","binh thuong":"Bình thường"}[t.danh_gia];
+ c[1].className="card ov "+(t.danh_gia=="soi dong"?"good":t.danh_gia=="tram lang"?"bad":"warn");
+ c[1].innerHTML=`<div class="lab">2 · Thanh khoản</div><div class="val">${lab}</div><div class="exp">20 phiên gần nhất bằng ${nf(t.ty_le,2)} lần bình quân 1 năm, thấp hơn ${nf(100-ng.phan_vi_hien_tai)}% lịch sử từ 2014. Sôi động cần ≥ ${nf(ng.p80,2)} lần.</div>`;
+ c[2].className="card ov "+(nBuy>=10?"good":nBuy>0?"warn":"bad");
+ c[2].innerHTML=`<div class="lab">3 · Vùng mua</div><div class="val">${nBuy} mã đạt tiêu chí</div><div class="exp">Giảm ≥ 20% từ đỉnh 1 năm, cổ tức/giá ≥ 5%, thanh khoản ≥ 1 tỷ/phiên. Nhóm này 2023–2025: trung vị ${pc(E.tieu_chi_mua[3]["trung_vi_12t_%"],1,true)} sau 12 tháng, so với ${pc(E.tieu_chi_mua[0]["trung_vi_12t_%"],1,true)} của mọi mã.</div>`;
+ const tp=E.pha[0],tlBad=t.danh_gia=="tram lang",tlGood=t.danh_gia=="soi dong";let v;
+ if(phaBad&&tlBad)v=`<span class="dot d-bad"></span><b>Thị trường khó khăn, dòng tiền chưa quay lại.</b> Lịch sử: mua trong pha xấu thì 6 tháng sau trung vị ${pc(tp["trung_vi_6t_%"],1,true)}, nhưng 12 tháng sau ${pc(tp["trung_vi_12t_%"],1,true)} (${nf(tp["ty_le_duong_12t_%"])}% trường hợp có lãi). Phù hợp với giải ngân từ từ vào nhóm cổ tức tốt, chưa phải lúc dồn vốn.`;
+ else if(phaBad)v=`<span class="dot d-warn"></span><b>Vẫn trong pha xấu nhưng dòng tiền ${tlGood?"đã sôi động trở lại":"không còn trầm lắng"}.</b> Đây thường là giai đoạn cuối pha. Theo dõi xem độ lan rộng có về dưới 40% không.`;
+ else if(tlGood)v=`<span class="dot d-good"></span><b>Ngoài pha xấu và dòng tiền sôi động:</b> xu hướng tăng được thanh khoản xác nhận.`;
+ else v=`<span class="dot d-warn"></span><b>Ngoài pha xấu nhưng dòng tiền chưa xác nhận.</b> Chưa có tín hiệu xu hướng tăng thật.`;
+ $("#verdict").innerHTML=v+` <span class="mut" style="font-size:13px">(Diễn giải tự động theo quy tắc ở phần Abstract, không phải khuyến nghị.)</span>`;
+}
 
 /* ---------------- Tab 1: Pha ---------------- */
 function phaSay(st,tuoi,ten){
- const n=st.so_pha,dd=st.do_dai_thang,dai=st.so_pha_dai_hon_hien_tai;
- if(!n)return "Chưa có pha xấu nào đã kết thúc để so sánh.";
- let s=`Pha xấu hiện tại đã kéo dài <b>${tuoi} tháng</b>. ${n} pha xấu trước của ${ten} kéo dài: ${dd.join(", ")} tháng (trung vị ${nf(st.trung_vi,1)}, dài nhất ${st.dai_nhat}). `;
- if(dai==0)s+=`<b>Pha này đã dài hơn mọi pha trước</b>, nên lịch sử không cho mốc kết thúc. Đây là trường hợp lạ, cần dựa nhiều hơn vào thanh khoản và kinh tế thật.`;
- else{const con=dd.filter(v=>v>tuoi).map(v=>v-tuoi).sort((a,b)=>a-b);s+=`${dai}/${n} pha trước kéo dài hơn ${tuoi} tháng; nếu pha này giống một trong số đó thì còn thêm ${con.join(", ")} tháng nữa.`}
- return s;
-}
-function renderPha(){
- const v=D.pha.vnindex,b=D.pha.do_lan_rong,hv=v.hien_tai,hb=b.hien_tai;
- // thẻ VN-Index
- let s=`<h2>VN-Index</h2>`;
- if(hv.trang_thai=="xau")s+=`<span class="badge b-bad">Pha xấu</span><div class="big">${nf(hv.gia,0)} điểm</div><div class="kv"><span>Đỉnh</span><b>${nf(hv.dinh_gia,0)} (${ym(hv.dinh)})</b><span>Vào pha xấu</span><b>${ym(hv.bat_dau)}</b><span>Đáy tạm</span><b>${nf(hv.day_gia,0)} (${ym(hv.day_tam)})</b><span>Cần vượt để thoát</span><b>${nf(hv.can_hoi_de_thoat,0)}</b></div><div class="say">${phaSay(v.thong_ke,hv.tuoi_thang,"VN-Index")}</div>`;
- else s+=`<span class="badge b-good">Chưa vào pha xấu</span><div class="big">${nf(hv.gia,0)} điểm <span class="${hv["cach_dinh_%"]<0?"neg":""}" style="font-size:16px">${pc(hv["cach_dinh_%"])} từ đỉnh</span></div><div class="kv"><span>Đỉnh gần nhất</span><b>${nf(hv.dinh_gia,0)} (${ym(hv.dinh)})</b><span>Ngưỡng vào pha xấu (−20%)</span><b>${nf(hv.nguong_vao_pha_xau,0)}</b><span>Giá cuối tháng</span><b>${ym(hv.thang)}</b></div><div class="say">${v.thong_ke.so_pha} pha xấu từ năm 2000, dài ${v.thong_ke.do_dai_thang.join(", ")} tháng (trung vị ${nf(v.thong_ke.trung_vi,1)}).</div>`;
- $("#c-vni").innerHTML=s;
- // thẻ độ lan rộng
- s=`<h2>Độ lan rộng HOSE</h2>`;
- s+=(hb.trang_thai=="xau"?`<span class="badge b-bad">Pha xấu từ ${ym(hb.bat_dau)}</span>`:`<span class="badge b-good">Không ở pha xấu</span>`);
- s+=`<div class="big">${nf(hb["B_%"],1)}% <span style="font-size:16px;font-weight:400">cổ phiếu đang ở pha xấu</span></div><div class="kv"><span>Ngày</span><b>${hb.ngay.split("-").reverse().join("/")}</b><span>Số mã đang tính</span><b>${hb.so_ma}</b><span>Ngưỡng</span><b>vào ≥ 60%, thoát ≤ 40%</b>${hb.trang_thai=="xau"?`<span>Cao nhất trong pha</span><b>${nf(hb["B_cao_nhat_%"],0)}%</b>`:""}</div>`;
- s+=`<div class="say">${hb.trang_thai=="xau"?phaSay(b.thong_ke,hb.tuoi_thang,"độ lan rộng (từ 2008)"):`${b.thong_ke.so_pha} pha xấu từ 2008, dài ${b.thong_ke.do_dai_thang.join(", ")} tháng (trung vị ${nf(b.thong_ke.trung_vi,1)}).`}</div>`;
+ const n=st.so_pha,dd=st.do_dai_thang,dai=st.so_pha_dai_hon_hien_tai;if(!n)return "Chưa có pha xấu nào đã kết thúc để so sánh.";
+ let s=`Pha hiện tại đã kéo dài <b>${tuoi} tháng</b>. ${n} pha xấu trước của ${ten} dài ${dd.join(", ")} tháng (trung vị ${nf(st.trung_vi,1)}, dài nhất ${st.dai_nhat}). `;
+ if(dai==0)s+=`<b>Pha này dài hơn mọi pha trước</b>, nên lịch sử không cho mốc kết thúc. Cần dựa nhiều hơn vào thanh khoản và kinh tế thật.`;
+ else{const con=dd.filter(v=>v>tuoi).map(v=>v-tuoi).sort((a,b)=>a-b);s+=`${dai}/${n} pha trước dài hơn ${tuoi} tháng; nếu giống các pha đó thì còn thêm ${con.join(", ")} tháng.`}
+ return s}
+function renderPhaCards(){
+ const v=D.pha.vnindex,b=D.pha.do_lan_rong,hv=v.hien_tai,hb=b.hien_tai,pb=b.phan_bo;
+ let s=`<h2>Độ lan rộng HOSE <span class="mut" style="font-weight:400;font-size:13px">thước đo chính</span></h2>`+(hb.trang_thai=="xau"?`<span class="badge b-bad">Pha xấu từ ${ym(hb.bat_dau)}</span>`:`<span class="badge b-good">Không ở pha xấu</span>`);
+ s+=`<div class="big">${nf(hb["B_%"],1)}% <span style="font-size:15px;font-weight:400">cổ phiếu đang ở pha xấu</span></div><div class="kv"><span>Ngày</span><b>${dmy(hb.ngay)} · ${hb.so_ma} mã</b><span>So với lịch sử 2008–nay</span><b>cao hơn ${nf(pb.phan_vi_hien_tai)}% số ngày (trung vị ${nf(pb.p50)}%)</b><span>Ngưỡng</span><b>vào ≥ 60%, thoát ≤ 40%</b></div>`;
+ s+=`<div class="say">${hb.trang_thai=="xau"?phaSay(b.thong_ke,hb.tuoi_thang,"độ lan rộng"):`${b.thong_ke.so_pha} pha xấu từ 2008, dài ${b.thong_ke.do_dai_thang.join(", ")} tháng (trung vị ${nf(b.thong_ke.trung_vi,1)}).`}</div>`;
  $("#c-b").innerHTML=s;
- if(hv.trang_thai!=hb.trang_thai){$("#c-lech").style.display="";$("#c-lech").innerHTML=`<h2>Hai thước đo đang lệch nhau</h2><div class="note" style="font-size:14.5px">${hb.trang_thai=="xau"?`VN-Index mới cách đỉnh ${pc(hv["cach_dinh_%"])}, nhưng ${nf(hb["B_%"],0)}% cổ phiếu HOSE đã giảm hơn 20% và chưa hồi. Chỉ số đang được một nhóm nhỏ mã vốn hóa lớn đỡ; với phần lớn cổ phiếu, thị trường đã ở pha xấu ${hb.tuoi_thang} tháng.`:`VN-Index đang ở pha xấu, nhưng phần lớn cổ phiếu đã thoát. Chỉ số đang bị một nhóm nhỏ mã lớn kéo xuống.`}</div>`}
- // biểu đồ
- chart($("#g-b"),{x:b.thang,series:[{n:"Độ lan rộng",v:b["B_%"]}],bands:bandsFrom(b.thang,b.pha,hb),hlines:[{y:60,t:"60%",c:"var(--bad)"},{y:40,t:"40%",c:"var(--good)"}],fmt:v=>nf(v,0)+"%",ymin:0,ymax:100});
- chart($("#g-vni"),{x:v.thang,series:[{n:"VN-Index",v:v.gia}],bands:bandsFrom(v.thang,v.pha,hv),log:true,fmt:v=>nf(v,0)});
- // bảng
+ s=`<h2>VN-Index</h2>`;
+ if(hv.trang_thai=="xau")s+=`<span class="badge b-bad">Pha xấu</span><div class="big">${nf(hv.gia,0)} điểm</div><div class="kv"><span>Đỉnh</span><b>${nf(hv.dinh_gia,0)} (${ym(hv.dinh)})</b><span>Vào pha xấu</span><b>${ym(hv.bat_dau)}</b><span>Đáy tạm</span><b>${nf(hv.day_gia,0)} (${ym(hv.day_tam)})</b><span>Cần vượt để thoát</span><b>${nf(hv.can_hoi_de_thoat,0)}</b></div><div class="say">${phaSay(v.thong_ke,hv.tuoi_thang,"VN-Index")}</div>`;
+ else s+=`<span class="badge b-good">Chưa vào pha xấu</span><div class="big">${nf(hv.gia,0)} <span class="${hv["cach_dinh_%"]<0?"neg":""}" style="font-size:16px">${pc(hv["cach_dinh_%"])} từ đỉnh</span></div><div class="kv"><span>Đỉnh gần nhất</span><b>${nf(hv.dinh_gia,0)} (${ym(hv.dinh)})</b><span>Vào pha xấu nếu dưới</span><b>${nf(hv.nguong_vao_pha_xau,0)}</b></div>`+
+  (hb.trang_thai=="xau"?`<div class="say"><b>Lệch với độ lan rộng:</b> phần lớn cổ phiếu đã ở pha xấu ${hb.tuoi_thang} tháng, nhưng VN-Index được vài mã vốn hóa lớn đỡ. Xem biểu đồ so sánh với chỉ số đồng trọng số bên dưới.</div>`:`<div class="say">${v.thong_ke.so_pha} pha xấu từ năm 2000, dài ${v.thong_ke.do_dai_thang.join(", ")} tháng.</div>`);
+ $("#c-vni").innerHTML=s;
  const tb=(rows,head)=>`<table><tr>${head.map((h,i)=>`<th class="${i==0?"l":""}">${h}</th>`).join("")}</tr>${rows.join("")}</table>`;
  const rb=b.pha.map(p=>`<tr><td>${ym(p.bat_dau)}</td><td>${ym(p.ket_thuc)}</td><td>${p.do_dai_thang}</td><td>${nf(p["B_cao_nhat_%"],0)}%</td><td class="${p["vnindex_trong_pha_%"]<0?"neg":"pos"}">${pc(p["vnindex_trong_pha_%"],1,true)}</td></tr>`);
  if(hb.trang_thai=="xau")rb.push(`<tr style="font-weight:600"><td>${ym(hb.bat_dau)}</td><td>đang diễn ra</td><td>${hb.tuoi_thang}+</td><td>${nf(hb["B_cao_nhat_%"],0)}%</td><td></td></tr>`);
  $("#t-b").innerHTML=tb(rb,["Bắt đầu","Kết thúc","Tháng","Lan rộng max","VN-Index"]);
  const rv=v.pha.map(p=>`<tr><td>${ym(p.dinh)}</td><td>${ym(p.bat_dau)}</td><td>${ym(p.day)}</td><td>${ym(p.ket_thuc)}</td><td>${p.do_dai_thang}</td><td class="neg">${pc(p["do_sau_%"])}</td></tr>`);
  if(hv.trang_thai=="xau")rv.push(`<tr style="font-weight:600"><td>${ym(hv.dinh)}</td><td>${ym(hv.bat_dau)}</td><td>${ym(hv.day_tam)}?</td><td>đang diễn ra</td><td>${hv.tuoi_thang}+</td><td class="neg">${pc((hv.day_gia/hv.dinh_gia-1)*100)}</td></tr>`);
- $("#t-vni").innerHTML=tb(rv,["Đỉnh","Vào pha xấu","Đáy","Thoát","Số tháng","Độ sâu"])+`<div class="note">Số tháng tính từ lúc giảm đủ 20% đến lúc hồi đủ 20% từ đáy.</div>`;
+ $("#t-vni").innerHTML=tb(rv,["Đỉnh","Vào pha","Đáy","Thoát","Tháng","Độ sâu"]);
+ const E=D.bang_chung;
+ $("#ev-pha").innerHTML=evTable([...E.tat_ca,...E.pha,...E.do_lan_rong,...E.ket_hop],{base:"Mọi tháng"});
+ const tp=E.pha[0],tn=E.pha[1];
+ $("#ev-pha-say").innerHTML=`Mua trong pha xấu: 6 tháng sau trung vị <b>${pc(tp["trung_vi_6t_%"],1,true)}</b>, 12 tháng sau <b>${pc(tp["trung_vi_12t_%"],1,true)}</b>. Ngoài pha xấu: ${pc(tn["trung_vi_6t_%"],1,true)} và ${pc(tn["trung_vi_12t_%"],1,true)}. Mua giữa pha xấu thường phải chịu lỗ thêm vài tháng, nên giải ngân dần qua cả pha an toàn hơn dồn vốn một lần. <span class="mut">${E.ghi_chu}</span>`;
+}
+function renderPhaCharts(){
+ const b=D.pha.do_lan_rong,v=D.pha.vnindex,N=D.ngay;
+ const B=agg(N.d,N["B_%"],TF,"last",RG);
+ chart($("#g-b"),{x:B.x,series:[{n:"Độ lan rộng",v:B.v}],bands:bands(B.x,TF,b.pha,b.hien_tai),hlines:[{y:60,t:"60% vào pha xấu",c:"var(--bad)"},{y:40,t:"40% thoát",c:"var(--good)"}],fmt:x=>nf(x,0)+"%",ymin:0,ymax:100,tf:TF});
+ const coNgay=N.vni&&N.vni.some(x=>x!=null),tf2=coNgay?TF:(TF=="D"||TF=="W"?"M":TF);
+ let vx,vv;if(coNgay){const a=agg(N.d,N.vni,TF,"last",RG);vx=a.x;vv=a.v}
+ else{const a=agg(v.thang.map(t=>t+"-28"),v.gia,tf2,"last",RG);vx=a.x;vv=a.v}
+ const e=agg(N.d,N.ew,tf2,"last",RG),em=Object.fromEntries(e.x.map((k,i)=>[k,e.v[i]]));
+ const ev=vx.map(k=>em[k]??null),i0=vv.findIndex((x,i)=>x!=null&&ev[i]!=null);
+ const rb=arr=>i0<0?arr:arr.map(x=>x==null?null:x/arr[i0]*100);
+ chart($("#g-vni"),{x:vx,series:[{n:"VN-Index",v:rb(vv)},{n:"Đồng trọng số",v:rb(ev),c:"var(--acc2)"}],bands:bands(vx,tf2,b.pha,b.hien_tai),log:true,fmt:x=>nf(x,0),tf:tf2});
 }
 
 /* ---------------- Tab 2: Thanh khoản ---------------- */
-function renderTK(){
- const t=D.thanh_khoan,b=D.pha.do_lan_rong,cls=t.danh_gia=="soi dong"?"b-good":t.danh_gia=="tram lang"?"b-bad":"b-warn",lab={"soi dong":"Sôi động","tram lang":"Trầm lắng","binh thuong":"Bình thường"}[t.danh_gia];
- $("#c-tk").innerHTML=`<h2>Thanh khoản HOSE</h2><span class="badge ${cls}">${lab}</span><div class="big">${nf(t.ty_le,2)} lần</div><div class="kv"><span>Trung bình 20 phiên gần nhất</span><b>${nf(t.tb20_ty)} tỷ đồng/phiên</b><span>Trung bình 250 phiên (≈1 năm)</span><b>${nf(t.tb250_ty)} tỷ đồng/phiên</b><span>Phiên cuối (${t.phien_cuoi.split("-").reverse().join("/")})</span><b>${nf(t.phien_cuoi_ty)} tỷ đồng</b></div><div class="say">${t.ty_le>=1.2?"Dòng tiền đang vào mạnh hơn mức bình thường một năm qua. Theo nguyên tắc của bạn, đây là điều kiện cần để tin vào một xu hướng tăng thật.":t.ty_le<=0.8?`Dòng tiền chỉ bằng ${nf(t.ty_le*100,0)}% mức bình quân một năm. Thị trường chưa sôi động, nên chưa có xác nhận xu hướng tăng thật.`:"Dòng tiền ở mức bình thường, chưa đủ để xác nhận xu hướng tăng."}</div><div class="note">Tổng giá trị khớp lệnh các mã HOSE (VNDirect finfo), không gồm thỏa thuận. Quy ước: sôi động khi TB 20 phiên ≥ 1,2 lần TB 250 phiên; trầm lắng khi ≤ 0,8 lần.</div>`;
- chart($("#g-tk"),{x:t.thang,series:[{n:"Tỷ đồng/phiên",v:t.tb_phien_ty}],bands:bandsFrom(t.thang,b.pha,b.hien_tai),fmt:v=>nf(v),log:true});
- chart($("#g-tkr"),{x:t.thang,series:[{n:"TB20/TB250",v:t.ty_le_20_250}],bands:bandsFrom(t.thang,b.pha,b.hien_tai),hlines:[{y:1.2,t:"1,2",c:"var(--good)"},{y:1,c:"var(--line)"},{y:.8,t:"0,8",c:"var(--bad)"}],fmt:v=>nf(v,2)});
+function renderTKCard(){
+ const t=D.thanh_khoan,ng=t.nguong_lich_su,cls=t.danh_gia=="soi dong"?"b-good":t.danh_gia=="tram lang"?"b-bad":"b-warn",lab={"soi dong":"Sôi động","tram lang":"Trầm lắng","binh thuong":"Bình thường"}[t.danh_gia];
+ $("#c-tk").innerHTML=`<h2>Thanh khoản HOSE</h2><span class="badge ${cls}">${lab}</span><div class="big">${nf(t.ty_le,2)} lần <span style="font-size:15px;font-weight:400">bình quân 1 năm</span></div>
+ <div class="kv"><span>Bình quân 20 phiên gần nhất</span><b>${nf(t.tb20_ty)} tỷ đồng/phiên</b><span>Bình quân 250 phiên (≈1 năm)</span><b>${nf(t.tb250_ty)} tỷ đồng/phiên</b><span>Phiên ${dmy(t.phien_cuoi)}</span><b>${nf(t.phien_cuoi_ty)} tỷ đồng</b><span>So với lịch sử từ 2014</span><b>thấp hơn ${nf(100-ng.phan_vi_hien_tai)}% số phiên</b></div>
+ <div class="say">${t.danh_gia=="soi dong"?"Dòng tiền thuộc nhóm mạnh nhất lịch sử. Đây là điều kiện cần để tin vào một xu hướng tăng thật.":t.danh_gia=="tram lang"?`Dòng tiền chỉ bằng ${nf(t.ty_le*100,0)}% mức bình quân một năm, thuộc 20% thấp nhất lịch sử. Chưa có xác nhận xu hướng tăng thật.`:"Dòng tiền ở mức bình thường, chưa đủ để xác nhận xu hướng tăng."}</div>`;
+ $("#tk-note").innerHTML=`Ngưỡng lấy theo lịch sử của chính tỷ lệ này: <b>sôi động ≥ ${nf(ng.p80,2)}</b> (20% thời gian cao nhất), <b>trầm lắng ≤ ${nf(ng.p20,2)}</b> (20% thấp nhất), trung vị ${nf(ng.p50,2)}. Ngưỡng cũ 1,2 bị bỏ vì thị trường vượt mức đó tới ${nf(ng["ty_le_thoi_gian_tren_1_2_%"])}% thời gian. Vùng tô đỏ: pha xấu theo độ lan rộng.`;
+ const E=D.bang_chung;$("#ev-tk").innerHTML=evTable([...E.tat_ca,...E.thanh_khoan],{base:"Mọi tháng"});
+ const tl=E.thanh_khoan;$("#ev-tk-say").innerHTML=`Riêng thanh khoản không cho biết 12 tháng sau tốt hay xấu: ba nhóm có trung vị ${tl.map(r=>pc(r["trung_vi_12t_%"],1,true)).join(", ")}. Vai trò của thanh khoản là <b>xác nhận</b> xu hướng đang diễn ra (sôi động thì 6 tháng sau tốt hơn: ${pc(tl[2]["trung_vi_6t_%"],1,true)}), không phải để đoán đáy.`;
+}
+function renderTKCharts(){
+ const N=D.ngay,b=D.pha.do_lan_rong,ng=D.thanh_khoan.nguong_lich_su;
+ const a=agg(N.d,N.tk_ty,TF,"mean",RG);
+ chart($("#g-tk"),{x:a.x,series:[{n:"Tỷ đồng/phiên",v:a.v}],bands:bands(a.x,TF,b.pha,b.hien_tai),fmt:x=>nf(x),log:RG==0||RG>=5,tf:TF});
+ const r=agg(N.d,N.tk_tl,TF,"last",RG);
+ chart($("#g-tkr"),{x:r.x,series:[{n:"TB20/TB250",v:r.v}],bands:bands(r.x,TF,b.pha,b.hien_tai),hlines:[{y:ng.p80,t:"sôi động "+nf(ng.p80,2),c:"var(--good)"},{y:1,c:"var(--line)"},{y:ng.p20,t:"trầm lắng "+nf(ng.p20,2),c:"var(--bad)"}],fmt:x=>nf(x,2),tf:TF});
 }
 
 /* ---------------- Tab 3: Danh sách mua ---------------- */
 let sortK="ty",sortD=-1;
-const COLS=[["ma","Mã"],["ten","Công ty"],["gia","Giá (nghìn đ)"],["dd","Giảm từ đỉnh"],["dinh","Đỉnh"],["ct","Cổ tức/năm (đ)"],["ty","Tỷ suất 3 năm"],["ty12","Tỷ suất 12 tháng"],["nam","Số năm trả"],["tk","Thanh khoản (tỷ/phiên)"],["pha","Pha riêng"]];
+const COLS=[["ma","Mã",""],["ten","Công ty","hide-sm"],["gia","Giá (nghìn đ)",""],["dd","Giảm từ đỉnh",""],["sau","Sâu hơn lịch sử mã","hide-sm","Mức giảm hiện tại sâu hơn bao nhiêu % số ngày trong lịch sử của chính mã này"],["ct","Cổ tức/năm (đ)","hide-sm"],["ty","Tỷ suất 3 năm",""],["ty12","Tỷ suất 12 tháng",""],["nam","Số năm trả","hide-sm"],["tk","Thanh khoản (tỷ/phiên)",""],["pha","Pha riêng","","Còn ở pha xấu (chưa hồi 20% từ đáy) hay đã thoát"]];
 function dsRows(){
- const dd=+$("#f-dd").value,w=$("#f-ddw").value,y=+$("#f-y").value,yw=$("#f-yw").value,tk=+$("#f-tk").value,du=$("#f-3n").checked;
- return D.danh_sach.ma.map(r=>({ma:r.ma,ten:r.ten||"",gia:r.gia,dd:w=="1"?r["giam_1n_%"]:r["giam_3n_%"],dinh:r.dinh_3n,ct:r.co_tuc_nam_d,ty:r["ty_suat_%"],ty12:r["ty_suat_12t_%"],nam:r.so_nam_tra,tk:r.tt20_ty,pha:r.pha_rieng,
+ const dd=+$("#f-dd").value,w=$("#f-ddw").value,y=+$("#f-y").value,yw=$("#f-yw").value,tk=+$("#f-tk").value,du=$("#f-3n").checked,bc=$("#f-cat").checked;
+ return D.danh_sach.ma.map(r=>({ma:r.ma,ten:r.ten||"",gia:r.gia,dd:w=="1"?r["giam_1n_%"]:r["giam_3n_%"],sau:r["sau_hon_ls_%"],ct:r.co_tuc_nam_d,ty:r["ty_suat_%"],ty12:r["ty_suat_12t_%"],nam:r.so_nam_tra,tk:r.tt20_ty,pha:r.pha_rieng,
   cat:r["ty_suat_%"]>0&&r["ty_suat_12t_%"]<.7*r["ty_suat_%"]}))
-  .filter(r=>r.dd!=null&&-r.dd>=dd&&(yw=="3"?r.ty:r.ty12)>=y&&r.tk>=tk&&(!du||r.nam>=3))
-  .sort((a,b)=>{const x=a[sortK],z=b[sortK];return(typeof x=="string"?x.localeCompare(z):(x??-1e9)-(z??-1e9))*sortD});
-}
+  .filter(r=>r.dd!=null&&-r.dd>=dd&&(yw=="3"?r.ty:r.ty12)>=y&&r.tk>=tk&&(!du||r.nam>=3)&&(!bc||!r.cat))
+  .sort((a,b)=>{const x=a[sortK],z=b[sortK];return(typeof x=="string"?x.localeCompare(z):(x??-1e9)-(z??-1e9))*sortD})}
 function renderDS(){
- const L=D.danh_sach,rows=dsRows();
- $("#ds-note").innerHTML=`Tiêu chí của bạn: giảm hơn 20% từ đỉnh và cổ tức bình quân / giá trên 5%. Không cần là cổ phiếu phòng thủ, miễn tỷ suất đạt. Dữ liệu đến ngày ${L.ngay.split("-").reverse().join("/")}, ${L.so_ma} mã HOSE.`;
- $("#ds-count").innerHTML=`<b>${rows.length}</b> mã đạt bộ lọc. Bấm tiêu đề cột để sắp xếp.`;
- $("#t-ds").innerHTML=`<tr>${COLS.map(([k,t],i)=>`<th data-k="${k}" class="${i<2?"l":""} ${k=="ten"||k=="dinh"?"hide-sm":""}">${t}${sortK==k?(sortD<0?" ▼":" ▲"):""}</th>`).join("")}</tr>`+
-  rows.map(r=>`<tr><td><b>${r.ma}</b></td><td class="l hide-sm">${r.ten}</td><td>${nf(r.gia,2)}</td><td class="neg">${pc(r.dd)}</td><td class="hide-sm">${r.dinh?ym(r.dinh):"–"}</td><td>${nf(r.ct)}</td><td><b>${pc(r.ty,2)}</b></td><td>${pc(r.ty12,2)}${r.cat?' <span title="Cổ tức 12 tháng gần nhất thấp hơn 70% bình quân 3 năm" class="neg">⚠</span>':""}</td><td>${r.nam}</td><td>${nf(r.tk,1)}</td><td class="${r.pha=="xau"?"neg":"pos"}">${r.pha=="xau"?"Xấu":"Đã thoát"}</td></tr>`).join("");
- $("#t-ds").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK==k)sortD=-sortD;else{sortK=k;sortD=k=="ma"||k=="ten"?1:-1}renderDS()});
- $("#ds-cach").innerHTML=`<b>Cách tính.</b> Giảm từ đỉnh = giá điều chỉnh hiện tại so với giá điều chỉnh cao nhất trong 250 phiên (1 năm) hoặc 750 phiên (3 năm). Cổ tức/năm = tổng cổ tức tiền mặt có ngày giao dịch không hưởng quyền trong 3 năm gần nhất, chia 3 (mã mới niêm yết chia số năm thực tế, ít nhất 1), quy về số cổ phiếu hiện tại nếu đã chia cổ tức bằng cổ phiếu hoặc tách. Tỷ suất = cổ tức/năm ÷ giá hiện tại. Thanh khoản = giá trị khớp lệnh bình quân 20 phiên. Nguồn: VNDirect finfo (giá, sự kiện cổ tức; dữ liệu cổ tức đầy đủ từ 2022). Chưa có PB, PE vì chưa tìm được nguồn công khai ổn định.`;
+ const L=D.danh_sach,rows=dsRows(),payers=L.ma.filter(r=>r["ty_suat_%"]>0).map(r=>r["ty_suat_%"]).sort((a,b)=>a-b),med=payers[Math.floor(payers.length/2)];
+ $("#ds-note").innerHTML=`Tiêu chí mặc định là của bạn: giảm hơn 20% từ đỉnh và cổ tức bình quân / giá trên 5%. Không cần là cổ phiếu phòng thủ, miễn tỷ suất đạt. Để so sánh: trung vị tỷ suất của các mã HOSE có trả cổ tức là ${pc(med,2)}. Dữ liệu ngày ${dmy(L.ngay)}, ${L.so_ma} mã.`;
+ $("#ds-count").innerHTML=`<b>${rows.length}</b> mã đạt bộ lọc · bấm tiêu đề cột để sắp xếp`;
+ $("#t-ds").innerHTML=`<tr>${COLS.map(([k,t,c,ti],i)=>`<th data-k="${k}" class="${i<2?"l":""} ${c}" ${ti?`title="${ti}"`:""}>${t}${ti?'<span class="q">?</span>':""}${sortK==k?(sortD<0?" ▼":" ▲"):""}</th>`).join("")}</tr>`+
+  rows.map(r=>`<tr><td><b>${r.ma}</b></td><td class="l hide-sm">${r.ten}</td><td>${nf(r.gia,2)}</td><td class="neg">${pc(r.dd)}</td><td class="hide-sm">${r.sau==null?"–":nf(r.sau)+"%"}</td><td class="hide-sm">${nf(r.ct)}</td><td><b>${pc(r.ty,2)}</b></td><td>${pc(r.ty12,2)}${r.cat?' <span title="Cổ tức 12 tháng gần nhất thấp hơn 70% bình quân 3 năm" class="neg">⚠</span>':""}</td><td class="hide-sm">${r.nam}</td><td>${nf(r.tk,1)}</td><td class="${r.pha=="xau"?"neg":"pos"}">${r.pha=="xau"?"Xấu":"Đã thoát"}</td></tr>`).join("");
+ $$("#t-ds th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK==k)sortD=-sortD;else{sortK=k;sortD=k=="ma"||k=="ten"?1:-1}renderDS()});
 }
-function csv(){const rows=dsRows(),h=["Ma","Cong ty","Gia (nghin d)","Giam tu dinh %","Dinh 3 nam","Co tuc/nam (d)","Ty suat 3 nam %","Ty suat 12 thang %","So nam tra","Thanh khoan ty/phien","Pha rieng"];
+function renderDSStatic(){
+ const E=D.bang_chung,m=E.tieu_chi_mua,g=E.giam_tu_dinh;
+ $("#ev-mua-gd").textContent="("+E.tieu_chi_mua_giai_doan+")";
+ $("#ev-mua").innerHTML=evTable(m,{six:false,nkey:"so_quan_sat",nlab:"Số lượt",base:"Mọi mã HOSE"});
+ $("#ev-dd").innerHTML=evTable(g,{six:false,nkey:"so_quan_sat",nlab:"Số lượt"});
+ $("#ev-ds-say").innerHTML=`<b>Điều kiện cổ tức mới là phần tạo ra khác biệt.</b> Chỉ giảm sâu mà cổ tức thấp thì trung vị ${pc(m[1]["trung_vi_12t_%"],1,true)}, kém mọi mã (${pc(m[0]["trung_vi_12t_%"],1,true)}). Có cổ tức ≥ 5% thì ${pc(m[3]["trung_vi_12t_%"],1,true)} (đã giảm ≥20%) và ${pc(m[2]["trung_vi_12t_%"],1,true)} (chưa giảm). Theo dài hạn từ 2008, cổ phiếu giảm ≥20% thường tiếp tục kém nhóm gần đỉnh (${pc(g[1]["trung_vi_12t_%"],1,true)} so với ${pc(g[0]["trung_vi_12t_%"],1,true)}), nhất là khi thị trường còn trong pha xấu (${pc(g[4]["trung_vi_12t_%"],1,true)}). Vì vậy đừng mua chỉ vì giá đã giảm. Giai đoạn kiểm tra cổ tức mới có khoảng 3 năm, nên kết luận còn yếu.`;
+ $("#ds-cach").innerHTML=`<b>Giảm từ đỉnh</b> = giá điều chỉnh hiện tại so với giá điều chỉnh cao nhất 250 phiên (1 năm) hoặc 750 phiên (3 năm). <b>Sâu hơn lịch sử mã</b> = tỷ lệ số ngày trong lịch sử của mã mà mức giảm từ đỉnh 1 năm nông hơn hiện nay. <b>Cổ tức/năm</b> = tổng cổ tức tiền mặt có ngày giao dịch không hưởng quyền trong 3 năm gần nhất, chia 3 (mã mới niêm yết chia số năm thực tế, ít nhất 1), quy về số cổ phiếu hiện tại nếu đã chia cổ tức cổ phiếu hoặc tách. <b>Tỷ suất</b> = cổ tức/năm ÷ giá hiện tại. <b>Thanh khoản</b> = giá trị khớp lệnh bình quân 20 phiên. Nguồn: VNDirect finfo; dữ liệu cổ tức đầy đủ từ 2022. Chưa có PB, PE vì chưa có nguồn công khai ổn định.`;
+}
+function csv(){const rows=dsRows(),h=["Ma","Cong ty","Gia (nghin d)","Giam tu dinh %","Sau hon lich su ma %","Co tuc/nam (d)","Ty suat 3 nam %","Ty suat 12 thang %","So nam tra","Thanh khoan ty/phien","Pha rieng"];
  const esc=v=>v==null?"":/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
- const t=[h,...rows.map(r=>[r.ma,r.ten,r.gia,r.dd,r.dinh,r.ct,r.ty,r.ty12,r.nam,r.tk,r.pha])].map(r=>r.map(esc).join(",")).join("\n");
+ const t=[h,...rows.map(r=>[r.ma,r.ten,r.gia,r.dd,r.sau,r.ct,r.ty,r.ty12,r.nam,r.tk,r.pha])].map(r=>r.map(esc).join(",")).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+t],{type:"text/csv"}));a.download="danh_sach_mua_"+D.danh_sach.ngay+".csv";a.click()}
 
 /* ---------------- Tab 4: Kinh tế thật ---------------- */
@@ -226,26 +334,37 @@ function renderKT(){
  if(VN){const ys=[];for(let y=2016;y<=2026;y++)ys.push(y);const R=[["Tăng trưởng GDP (%)",VN.gdp],["Tăng tiêu thụ điện (%)",VN.dien_tang],["ICOR",VN.icor],["Tăng trưởng tín dụng (%)",VN.tin_dung_tang]];
   $("#t-vn").innerHTML=`<table><tr><th class="l">Chỉ số</th>${ys.map(y=>`<th>${y}</th>`).join("")}</tr>`+R.map(([t,d])=>`<tr><td>${t}</td>${ys.map(y=>`<td>${d&&d[y]!=null?nf(d[y],2):""}</td>`).join("")}</tr>`).join("")+
   `<tr><td>Tín dụng tăng − GDP tăng (điểm %)</td>${ys.map(y=>{const a=VN.tin_dung_tang[y],g=VN.gdp[y];return `<td class="${a!=null&&g!=null&&a-g>5?"neg":""}">${a!=null&&g!=null?nf(a-g,1):""}</td>`}).join("")}</tr></table>`;
-  $("#vn-note").innerHTML=`Nguồn: ${VN.nguon} Cập nhật tay: ${VN.cap_nhat.split("-").reverse().join("/")}.<br>${(VN.luu_y||[]).join("<br>")}`}
+  $("#vn-note").innerHTML=`Nguồn: ${VN.nguon} Cập nhật tay: ${dmy(VN.cap_nhat)}.<br>${(VN.luu_y||[]).join("<br>")}`}
  if(!W)return;
  const yrs=[];for(let y=2000;y<=new Date().getFullYear();y++)yrs.push(String(y));
  const C=[["VNM","Việt Nam","var(--bad)",2.6],["WLD","Thế giới","var(--ink2)",1.6],["CHN","Trung Quốc","#c58a00",1.2],["IDN","Indonesia","#2a9d8f",1.2],["THA","Thái Lan","#7b61ff",1.2]];
+ $("#legend").innerHTML=C.map(([k,n,c,w])=>`<i style="background:${c};height:${w>2?4:2}px"></i>${n}`).join("");
  const mk=(id,ind,d=1)=>{const I=W.indicators[ind]||{},ss=C.map(([k,n,c,w])=>({n,c,w,v:yrs.map(y=>I[k]&&I[k][y]!=null?I[k][y]:null)}));let n=yrs.length;while(n>1&&ss.every(s=>s.v[n-1]==null))n--;
-  chart($(id),{x:yrs.slice(0,n),series:ss.map(s=>({...s,v:s.v.slice(0,n)})),fmt:v=>nf(v,d),hlines:[{y:0,c:"var(--line)"}],h:280})};
- $("#legend").innerHTML="Màu các đường: "+C.map(([k,n,c,w])=>`<span style="display:inline-block;width:18px;height:${w>2?4:2}px;background:${c};vertical-align:middle;margin:0 5px 0 12px"></span>${n}`).join("");
+  chart($(id),{x:yrs.slice(0,n),series:ss.map(s=>({...s,v:s.v.slice(0,n)})),fmt:v=>nf(v,d),hlines:[{y:0,c:"var(--line)"}],h:260,tf:"Y"})};
  mk("#g-w1","NY.GDP.MKTP.KD.ZG");mk("#g-w2","FD.AST.PRVT.GD.ZS",0);mk("#g-w3","NE.EXP.GNFS.KD.ZG");
 }
 
-/* ---------------- Khởi động ---------------- */
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));
- ["pha","tk","ds","kt"].forEach(id=>$("#"+id).style.display=id==b.dataset.t?"":"none");history.replaceState(null,"","#"+b.dataset.t)});
-["f-dd","f-ddw","f-y","f-yw","f-tk","f-3n"].forEach(id=>$("#"+id).oninput=()=>D&&renderDS());$("#f-csv").onclick=csv;
-const h=location.hash.slice(1);if(["pha","tk","ds","kt"].includes(h))document.querySelector(`nav button[data-t=${h}]`).click();
+/* ---------------- Điều khiển ---------------- */
+function drawCharts(){if(!D)return;if(TAB=="pha")renderPhaCharts();if(TAB=="tk")renderTKCharts()}
+function setTab(t){TAB=t;$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));["pha","tk","ds","kt"].forEach(id=>$("#"+id).style.display=id==t?"":"none");
+ $("#tfbox").style.visibility=t=="pha"||t=="tk"?"visible":"hidden";saveURL();drawCharts()}
+function saveURL(){history.replaceState(null,"","#"+TAB+"&k="+TF+"&r="+RG)}
+$$("#tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$$("#tf button").forEach(b=>b.onclick=()=>{TF=b.dataset.v;$$("#tf button").forEach(x=>x.classList.toggle("on",x==b));
+ if(TF=="D"&&RG==0){RG=3;$$("#rg button").forEach(x=>x.classList.toggle("on",x.dataset.v=="3"))}saveURL();drawCharts()});
+$$("#rg button").forEach(b=>b.onclick=()=>{RG=+b.dataset.v;$$("#rg button").forEach(x=>x.classList.toggle("on",x==b));saveURL();drawCharts()});
+["f-dd","f-ddw","f-y","f-yw","f-tk","f-3n","f-cat"].forEach(id=>$("#"+id).oninput=()=>D&&renderDS());$("#f-csv").onclick=csv;
+(()=>{const h=location.hash.slice(1).split("&"),p=Object.fromEntries(h.slice(1).map(x=>x.split("=")));
+ if(p.k&&"DWMY".includes(p.k)){TF=p.k;$$("#tf button").forEach(x=>x.classList.toggle("on",x.dataset.v==TF))}
+ if(p.r!=null&&["0","1","3","5","10"].includes(p.r)){RG=+p.r;$$("#rg button").forEach(x=>x.classList.toggle("on",x.dataset.v==p.r))}
+ TAB=["pha","tk","ds","kt"].includes(h[0])?h[0]:"pha"})();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawCharts,200)});
 fetch("data/thi_truong.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;
- $("#asof").innerHTML=`Dữ liệu thị trường đến ngày <b>${j.ngay_du_lieu.split("-").reverse().join("/")}</b> · tính lúc ${new Date(j.cap_nhat).toLocaleString("vi-VN")}${j.so_loi_tai?` · <span class="neg">${j.so_loi_tai} lỗi khi tải</span>`:""}`;
- renderPha();renderTK();renderDS()}).catch(e=>{$("#c-vni").innerHTML=`<h2>VN-Index</h2><div class="note neg">Không tải được data/thi_truong.json (${e}).</div>`});
+ $("#asof").innerHTML=`Dữ liệu thị trường đến ngày <b>${dmy(j.ngay_du_lieu)}</b> · tính lúc ${new Date(j.cap_nhat).toLocaleString("vi-VN")}${j.so_loi_tai?` · <span class="neg">${j.so_loi_tai} lỗi khi tải</span>`:""}`;
+ renderOV();renderPhaCards();renderTKCard();renderDS();renderDSStatic();setTab(TAB)})
+ .catch(e=>{$("#verdict").innerHTML=`<span class="neg">Không tải được data/thi_truong.json (${e}).</span>`;console.error(e)});
 Promise.all([fetch("data/world.json").then(r=>r.json()).then(j=>W=j).catch(()=>{}),fetch("data/vietnam.json").then(r=>r.json()).then(j=>VN=j).catch(()=>{})]).then(renderKT);
-$("#foot").innerHTML=`Nguồn: VNDirect finfo và SSI iboard (giá từng mã, cổ tức, sàn niêm yết), VNDirect/DNSE (VN-Index), World Bank, Cục Thống kê, NHNN, EVN. Thị trường cập nhật tự động 17:40 mỗi ngày giao dịch; World Bank cập nhật mỗi ngày. Mã nguồn và cách tính: <a href="https://github.com/trananhchinh1990/kiem-tra-suc-khoe-that-kinh-te-the-gioi">GitHub</a>. Đây là công cụ theo dõi, không phải khuyến nghị đầu tư.`;
+$("#foot").innerHTML=`Nguồn: VNDirect finfo và SSI iboard (giá từng mã, cổ tức, sàn niêm yết), VNDirect/SSI/DNSE (VN-Index), World Bank, Cục Thống kê, NHNN, EVN. Thị trường cập nhật tự động 17:40 mỗi ngày giao dịch. Mã nguồn: <a href="https://github.com/trananhchinh1990/kiem-tra-suc-khoe-that-kinh-te-the-gioi">GitHub</a>.`;
 </script>
 </body>
 </html>

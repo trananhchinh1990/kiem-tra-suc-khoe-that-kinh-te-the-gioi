@@ -10,7 +10,11 @@ Dashboard tĩnh, chạy miễn phí trên GitHub Pages. Đi theo đúng thứ t�
 3. **Danh sách mua.** Mọi mã HOSE kèm mức giảm từ đỉnh 1 năm / 3 năm, cổ tức tiền mặt bình quân 3 năm và 12 tháng gần nhất, tỷ suất trên giá hiện tại, thanh khoản. Bộ lọc mặc định: giảm ≥ 20%, tỷ suất ≥ 5%, thanh khoản ≥ 1 tỷ/phiên. Có đánh dấu mã đang cắt cổ tức (bẫy cổ tức).
 4. **Kinh tế thật.** Bộ chỉ số chính thức Việt Nam (GDP, điện, ICOR, tín dụng) và so sánh World Bank.
 
-Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, tỷ lệ, trung bình, trung vị). Không có mô hình dự báo.
+Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, tỷ lệ, trung bình, trung vị, phân vị). Không có mô hình dự báo.
+
+**Hiệu chỉnh theo thị trường.** Ngưỡng thanh khoản lấy theo phân vị lịch sử (sôi động = 20% cao nhất, trầm lắng = 20% thấp nhất). Ngưỡng 60/40 của độ lan rộng được đối chiếu với phân bố lịch sử. Mỗi tiêu chí có bảng "Lịch sử nói gì": trung vị lợi suất 6 và 12 tháng sau, nhóm theo trạng thái lúc mua (chỉ số đồng trọng số HOSE; với tiêu chí mua là lợi suất từng mã).
+
+**Giao diện.** Tổng quan dạng đèn tín hiệu ở đầu trang; mọi biểu đồ chọn được khung Ngày / Tuần / Tháng / Năm và khoảng 1, 3, 5, 10 năm hoặc tất cả; phần Abstract ở chân trang mô tả cách đánh giá.
 
 ## Tệp
 

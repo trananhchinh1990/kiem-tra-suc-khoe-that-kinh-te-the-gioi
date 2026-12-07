@@ -73,8 +73,10 @@ vni = dict(luu)
 nguon_vni = "ban luu (DNSE truoc 2017-08, VNDirect tu 2017-08)"
 doi_chieu = None
 p = os.path.join(RAW, "vnindex_ngay.json")
+vni_ngay = {}
 if os.path.exists(p):
     nd = json.load(open(p))
+    vni_ngay = {**nd.get("ssi", {}), **nd.get("vndirect", {})}  # uu tien VNDirect, SSI bu cho ngay thieu
     thang = {}
     for ten in ("vndirect", "ssi"):
         m = {}
@@ -182,6 +184,9 @@ for c, g in fi.groupby("code"):
     a1, a3 = A[-250:], A[-750:]
     i3 = len(A) - len(a3) + int(np.argmax(a3))
     tt20 = g.nmvalue.values[-20:].mean() / 1e9
+    dd_ls = (A / pd.Series(A).rolling(250, min_periods=60).max().values - 1)[60:]
+    dd_now = A[-1] / a1.max() - 1
+    sau_hon = float(np.mean(dd_ls > dd_now + 1e-9)) if len(dd_ls) > 250 else None  # ty le ngay trong lich su ma nong hon hien tai
     st, _, xau_ma, ht_ma = zigzag(A)
     # Co tuc: quy ve so co phieu hien tai bang he so chi do co tuc co phieu / tach (bo phan do co tuc tien)
     co_tuc_nam, co_tuc_12t, so_nam, dot = 0.0, 0.0, 0, 0
@@ -215,7 +220,7 @@ for c, g in fi.groupby("code"):
                "dinh_3n": str(pd.Timestamp(D[i3]).date())[:7],
                "co_tuc_nam_d": r2(co_tuc_nam, 0), "ty_suat_%": r2(co_tuc_nam / (gia * 1000) * 100, 2), "so_nam_tra": so_nam, "so_dot": dot,
                "co_tuc_12t_d": r2(co_tuc_12t, 0), "ty_suat_12t_%": r2(co_tuc_12t / (gia * 1000) * 100, 2),
-               "tt20_ty": r2(tt20, 1), "pha_rieng": "xau" if xau_ma else "tot"})
+               "tt20_ty": r2(tt20, 1), "sau_hon_ls_%": r2(sau_hon * 100, 0) if sau_hon is not None else None, "pha_rieng": "xau" if xau_ma else "tot"})
 res_ds = {"so_ma": len(ds), "ngay": str(NGAY_CUOI.date()), "ma": ds,
           "cach_tinh": ("Giam tu dinh = gia dieu chinh hien tai / gia dieu chinh cao nhat 250 hoac 750 phien gan nhat - 1. "
                         "Co tuc nam = tong co tuc tien mat co ngay GDKHQ trong 3 nam gan nhat (ma moi niem yet: so nam that, it nhat 1) chia so nam, "
@@ -223,9 +228,93 @@ res_ds = {"so_ma": len(ds), "ngay": str(NGAY_CUOI.date()), "ma": ds,
                         "Nguon: VNDirect finfo (gia, su kien co tuc); du lieu co tuc day du tu 2022."),
           "chua_co": "PB, PE: chua co nguon cong khai on dinh, chua dua vao."}
 
+# ------------------------------------------------------------------ 4. Chuoi ngay va hieu chinh theo lich su thi truong
+d0 = bm.index[0] - pd.offsets.MonthBegin(1)
+R = P.pct_change(fill_method=None).where(E & E.shift(1, fill_value=False)).clip(-0.3, 0.3)
+ew = (1 + R.mean(axis=1).fillna(0))[dates >= d0].cumprod() * 100  # chi so dong trong so: moi ma nhu nhau
+ngay = dates[dates >= d0]
+tkr = (h.rolling(20).mean() / h.rolling(250).mean()).dropna()
+vs = pd.Series({pd.Timestamp(k): v for k, v in vni_ngay.items()}).sort_index() if vni_ngay else pd.Series(dtype=float)
+al = lambda ser, k=1: [r2(x, k) for x in ser.reindex(ngay).values]
+res_ngay = {"d": [t.strftime("%Y-%m-%d") for t in ngay], "B_%": al(B * 100), "ew": al(ew), "vni": al(vs, 2) if len(vs) else None,
+            "tk_ty": al(h, 0), "tk_tl": al(tkr, 2)}
+
+pv = lambda ser, x: r2(float((ser < x).mean() * 100), 0)
+Bd = B[B.index >= bat_dau].dropna()
+q20, q80 = tkr.quantile(0.2), tkr.quantile(0.8)
+tl_now = tkr.iloc[-1]
+res_tk["nguong_lich_su"] = {"p20": r2(q20), "p50": r2(tkr.median()), "p80": r2(q80), "phan_vi_hien_tai": pv(tkr, tl_now),
+                            "ty_le_thoi_gian_tren_1_2_%": r2((tkr >= 1.2).mean() * 100, 0), "ty_le_thoi_gian_duoi_0_8_%": r2((tkr <= 0.8).mean() * 100, 0),
+                            "tu": str(tkr.index[0].date())}
+res_tk["danh_gia"] = "soi dong" if tl_now >= q80 else "tram lang" if tl_now <= q20 else "binh thuong"
+res_tk["quy_uoc"] = "theo lich su: soi dong khi ty le 20/250 phien thuoc 20% cao nhat tung co, tram lang khi thuoc 20% thap nhat"
+res_b["phan_bo"] = {"p20": r2(Bd.quantile(.2) * 100, 0), "p50": r2(Bd.median() * 100, 0), "p80": r2(Bd.quantile(.8) * 100, 0),
+                    "phan_vi_hien_tai": pv(Bd, B.iloc[-1]), "ty_le_thoi_gian_tren_60_%": r2((Bd >= .6).mean() * 100, 0),
+                    "ty_le_thoi_gian_duoi_40_%": r2((Bd <= .4).mean() * 100, 0)}
+
+# Lich su noi gi: loi suat 12 thang sau cua chi so dong trong so, nhom theo trang thai cuoi thang
+ewm = ew.resample("ME").last()
+f12 = (ewm.shift(-12) / ewm - 1) * 100
+f6 = (ewm.shift(-6) / ewm - 1) * 100
+def nhom(mask, nhan):
+    a, b = f12[mask].dropna(), f6[mask].dropna()
+    return {"nhan": nhan, "so_thang": int(len(a)), "trung_vi_12t_%": r2(a.median(), 1) if len(a) else None,
+            "ty_le_duong_12t_%": r2((a > 0).mean() * 100, 0) if len(a) else None, "trung_vi_6t_%": r2(b.median(), 1) if len(b) else None}
+Bm = B.resample("ME").last().reindex(ewm.index)
+Tm = tkr.resample("ME").last().reindex(ewm.index)
+trong_pha = pd.Series(False, index=ewm.index)
+for p_ in pha_b + ([{"bat_dau": hien_b["bat_dau"], "ket_thuc": "2100-01"}] if hien_b["trang_thai"] == "xau" else []):
+    trong_pha |= (ewm.index.strftime("%Y-%m") >= p_["bat_dau"]) & (ewm.index.strftime("%Y-%m") < p_["ket_thuc"])
+bang_chung = {
+    "tat_ca": [nhom(ewm.notna(), "Mọi tháng")],
+    "do_lan_rong": [nhom((Bm >= lo) & (Bm < hi), "%d–%d%% cổ phiếu ở pha xấu" % (lo * 100, hi * 100)) for lo, hi in ((0, .2), (.2, .4), (.4, .6), (.6, .8), (.8, 1.01))],
+    "pha": [nhom(trong_pha, "Trong pha xấu (độ lan rộng)"), nhom(~trong_pha, "Ngoài pha xấu")],
+    "thanh_khoan": [nhom(Tm <= q20, "Trầm lắng (20% thấp nhất)"), nhom((Tm > q20) & (Tm < q80), "Bình thường"), nhom(Tm >= q80, "Sôi động (20% cao nhất)")],
+    "ket_hop": [nhom(trong_pha & (Tm <= q20), "Pha xấu + thanh khoản trầm lắng"), nhom(trong_pha & (Tm > q20), "Pha xấu + thanh khoản không trầm lắng")],
+}
+# Tieu chi giam tu dinh cua tung ma: loi suat 12 thang sau cua chinh ma do (gia SSI dieu chinh)
+Pm = P.resample("ME").last()
+DDm = (P / P.rolling(250, min_periods=200).max() - 1).resample("ME").last()
+Em = E.resample("ME").last()
+F12 = (Pm.shift(-12) / Pm - 1) * 100
+F12 = F12.where(Em & DDm.notna())
+def nhom_ma(mask, nhan):
+    a = F12.where(mask).stack().dropna()
+    return {"nhan": nhan, "so_quan_sat": int(len(a)), "trung_vi_12t_%": r2(a.median(), 1) if len(a) else None,
+            "ty_le_duong_12t_%": r2((a > 0).mean() * 100, 0) if len(a) else None}
+tp = pd.DataFrame({c: trong_pha.reindex(Pm.index).fillna(False).values for c in Pm.columns}, index=Pm.index)
+bang_chung["giam_tu_dinh"] = [nhom_ma(DDm > -0.2, "Cách đỉnh 1 năm dưới 20%"), nhom_ma((DDm <= -0.2) & (DDm > -0.4), "Giảm 20–40%"),
+                              nhom_ma((DDm <= -0.4) & (DDm > -0.6), "Giảm 40–60%"), nhom_ma(DDm <= -0.6, "Giảm trên 60%"),
+                              nhom_ma((DDm <= -0.2) & tp, "Giảm ≥20% và thị trường trong pha xấu"),
+                              nhom_ma((DDm <= -0.2) & ~tp, "Giảm ≥20% và thị trường ngoài pha xấu")]
+# Tieu chi day du cua ban: giam >= 20% VA co tuc 12 thang / gia >= 5% (du lieu co tuc tu 2022 nen chi kiem duoc 2023 tro di)
+fc = fi.pivot(index="date", columns="code", values="close")
+fa = fi.pivot(index="date", columns="code", values="adclose")
+Cm, Am = fc.resample("ME").last(), fa.resample("ME").last()
+DDa = (fa / fa.rolling(250, min_periods=200).max() - 1).resample("ME").last()
+FA = (Am.shift(-12) / Am - 1) * 100
+ctm = ct.assign(m=ct.date.dt.to_period("M")).groupby(["code", "m"]).dividend.sum().unstack(0).reindex(columns=Cm.columns)
+ctm = ctm.reindex(pd.period_range("2021-01", Cm.index[-1].to_period("M"), freq="M")).fillna(0)
+ttm = ctm.rolling(12).sum()
+ttm.index = ttm.index.to_timestamp("M")
+TS = ttm.reindex(Cm.index) / (Cm * 1000) * 100
+HOm = fi.assign(h=fi.floor == "HOSE").pivot(index="date", columns="code", values="h").resample("ME").last() == True
+ok = (Cm.index >= "2023-01-01")[:, None] & HOm.reindex(Cm.index).fillna(False).values & DDa.notna().values & TS.notna().values
+def nhom_ct(mask, nhan):
+    a = FA.where(pd.DataFrame(mask & ok, index=Cm.index, columns=Cm.columns)).stack().dropna()
+    return {"nhan": nhan, "so_quan_sat": int(len(a)), "trung_vi_12t_%": r2(a.median(), 1) if len(a) else None,
+            "ty_le_duong_12t_%": r2((a > 0).mean() * 100, 0) if len(a) else None}
+dd20, y5 = (DDa <= -0.2).values, (TS >= 5).values
+bang_chung["tieu_chi_mua"] = [nhom_ct(np.ones_like(dd20), "Mọi mã HOSE"), nhom_ct(dd20 & ~y5, "Giảm ≥20%, cổ tức <5%"),
+                              nhom_ct(~dd20 & y5, "Chưa giảm 20%, cổ tức ≥5%"), nhom_ct(dd20 & y5, "Giảm ≥20% và cổ tức ≥5% (tiêu chí của bạn)")]
+bang_chung["tieu_chi_mua_giai_doan"] = "tháng mua 01/2023–%s, lợi suất 12 tháng sau" % (FA.dropna(how="all").index[-1].strftime("%m/%Y"))
+bang_chung["ghi_chu"] = ("Lợi suất là giá điều chỉnh (đã gồm cổ tức). Chỉ số đồng trọng số: mỗi mã HOSE đủ điều kiện tính như nhau. "
+                         "Các tháng chồng lấn nhau nên số tháng không phải số lần độc lập. Mã bị hủy niêm yết giữa chừng không có lợi suất 12 tháng nên bị bỏ.")
+
 out = {"cap_nhat": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ngay_du_lieu": str(NGAY_CUOI.date()),
        "tai_luc": meta_tai.get("tao_luc"), "loi_tai": meta_tai.get("loi", [])[:20], "so_loi_tai": len(meta_tai.get("loi", [])),
-       "pha": {"vnindex": res_vni, "do_lan_rong": res_b}, "thanh_khoan": res_tk, "danh_sach": res_ds}
+       "pha": {"vnindex": res_vni, "do_lan_rong": res_b}, "thanh_khoan": res_tk, "danh_sach": res_ds,
+       "ngay": res_ngay, "bang_chung": bang_chung}
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 print("VN-Index:", hien_vni, "| do lan rong:", hien_b, "| thanh khoan:", res_tk["tb20_ty"], res_tk["tb250_ty"], res_tk["danh_gia"], "| so ma:", len(ds))
