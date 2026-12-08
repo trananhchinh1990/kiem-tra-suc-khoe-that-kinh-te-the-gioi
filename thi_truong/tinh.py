@@ -231,7 +231,17 @@ res_ds = {"so_ma": len(ds), "ngay": str(NGAY_CUOI.date()), "ma": ds,
 # ------------------------------------------------------------------ 4. Chuoi ngay va hieu chinh theo lich su thi truong
 d0 = bm.index[0] - pd.offsets.MonthBegin(1)
 R = P.pct_change(fill_method=None).where(E & E.shift(1, fill_value=False)).clip(-0.3, 0.3)
-ew = (1 + R.mean(axis=1).fillna(0))[dates >= d0].cumprod() * 100  # chi so dong trong so: moi ma nhu nhau
+ew_ngay = (1 + R.mean(axis=1).fillna(0))[dates >= d0].cumprod() * 100  # can bang lai moi ngay (chi de so sanh: phong dai loi suat ma nho bien dong manh)
+# Chi so dong trong so CAN BANG LAI MOI THANG: dau thang chia deu von cho cac ma du dieu kien, giu nguyen den cuoi thang
+per = dates.to_period("M")
+Gm = np.exp(np.log1p(R.fillna(0)).groupby(per).cumsum())           # gia tri tuong doi cua tung ma tu dau thang
+Sm = E.groupby(per).last().shift(1, fill_value=False)             # ma du dieu kien o phien cuoi thang truoc
+S_ = pd.DataFrame(Sm.reindex(per).values, index=dates, columns=E.columns).astype(bool)
+V_ = Gm.where(S_).mean(axis=1)
+cuoi = V_.groupby(per).last().fillna(1.0)
+truoc = cuoi.cumprod().shift(1, fill_value=1.0)
+L_ = V_.fillna(1.0) * truoc.reindex(per).values
+ew = (L_ / L_[dates >= d0].iloc[0] * 100)[dates >= d0]           # chi so dong trong so: moi ma nhu nhau
 ngay = dates[dates >= d0]
 tkr = (h.rolling(20).mean() / h.rolling(250).mean()).dropna()
 vs = pd.Series({pd.Timestamp(k): v for k, v in vni_ngay.items()}).sort_index() if vni_ngay else pd.Series(dtype=float)
@@ -308,7 +318,7 @@ dd20, y5 = (DDa <= -0.2).values, (TS >= 5).values
 bang_chung["tieu_chi_mua"] = [nhom_ct(np.ones_like(dd20), "Mọi mã HOSE"), nhom_ct(dd20 & ~y5, "Giảm ≥20%, cổ tức <5%"),
                               nhom_ct(~dd20 & y5, "Chưa giảm 20%, cổ tức ≥5%"), nhom_ct(dd20 & y5, "Giảm ≥20% và cổ tức ≥5% (tiêu chí của bạn)")]
 bang_chung["tieu_chi_mua_giai_doan"] = "tháng mua 01/2023–%s, lợi suất 12 tháng sau" % (FA.dropna(how="all").index[-1].strftime("%m/%Y"))
-bang_chung["ghi_chu"] = ("Lợi suất là giá điều chỉnh (đã gồm cổ tức). Chỉ số đồng trọng số: mỗi mã HOSE đủ điều kiện tính như nhau. "
+bang_chung["ghi_chu"] = ("Lợi suất là giá điều chỉnh (đã gồm cổ tức). Chỉ số đồng trọng số: danh mục chia đều tiền cho mọi mã HOSE đủ điều kiện, cân bằng lại mỗi tháng. "
                          "Các tháng chồng lấn nhau nên số tháng không phải số lần độc lập. Mã bị hủy niêm yết giữa chừng không có lợi suất 12 tháng nên bị bỏ.")
 
 # ------------------------------------------------------------------ 5. Chi so von hoa dung lai va ban bo cac ma lam meo
@@ -379,56 +389,73 @@ if len(CPd) >= 100:
                "thang": {"t": thang_m, "tong": [r2(x * 100, 3) for x in tong.values], "ma": ma_m, "ten": {c: ten(c) for c in top}}}
 
 # ------------------------------------------------------------------ 6. Mo phong Monte Carlo co dieu kien
-# Ghep cac doan 6 thang CO THAT cua chi so dong trong so; moi doan bat dau tu mot thang co cung trang thai voi diem noi
-# (trong / ngoai pha xau theo do lan rong; thanh khoan tram lang hay khong). Khong gia dinh phan phoi nao.
+# Ghep 2 doan 6 thang CO THAT cua chi so dong trong so. Moi doan bat dau tu mot thang trong lich su co cung trang thai voi diem noi.
+# Trang thai = (trong/ngoai pha xau theo do lan rong, do sau: chi so cach dinh 12 thang > -10%, -10..-25%, < -25%).
+# Bien the nay duoc chon vi sai so ngoai mau thap nhat trong 4 bien the (bang so sanh duoc tinh lai moi ngay).
+# Khong gia dinh phan phoi nao. Neu qua it thoi diem khop (< 12) thi bo bot dieu kien tu cuoi.
 rng = np.random.default_rng(2026)
 mr = ewm.pct_change().values
+lvm = ewm.values
 M = len(mr)
-pha_a = trong_pha.values.astype(bool)
+pha_a = trong_pha.values.astype(int)
 Tv = Tm.values
-tl_a = np.full(M, -1)                                # -1 = chua biet (truoc 2014); quantile tinh theo du lieu den thoi diem do
+tl_a = np.full(M, -1)                                # thanh khoan tram lang (nguong tinh chi voi du lieu den thoi diem do); -1 = chua biet
 for i in range(M):
     past = Tv[:i + 1][~np.isnan(Tv[:i + 1])]
     if len(past) >= 24 and not np.isnan(Tv[i]):
         tl_a[i] = int(Tv[i] <= np.quantile(past, 0.2))
-BL, NMIN2, NMIN1 = 6, 24, 12
+dd_a = np.array([lvm[i] / np.nanmax(lvm[max(0, i - 12):i + 1]) - 1 for i in range(M)])
+ds_a = np.where(dd_a > -0.10, 0, np.where(dd_a > -0.25, 1, 2))
+BL, NMIN = 6, 12
 
-def pool(p, t, han):
-    s = np.arange(1, han - BL + 1)
-    s1 = s[pha_a[s] == p]
-    if t >= 0:
-        s2 = s1[tl_a[s1] == t]
-        if len(s2) >= NMIN2:
-            return s2, "pha+thanh_khoan"
-    return (s1, "pha") if len(s1) >= NMIN1 else (s, "moi_thang")
-
-def mo_phong(han, p, t, n):
-    lv = np.ones((n, 2 * BL))
-    s_, kieu = pool(p, t, han)
-    st = rng.choice(s_, n)
+def mo_phong(han, state, n):
+    def pool(st):
+        s_ = np.arange(1, han - BL + 1)
+        for k in range(len(st), -1, -1):
+            m_ = np.ones(len(s_), bool)
+            for j in range(k):
+                m_ &= state[j][s_] == st[j]
+            if m_.sum() >= NMIN:
+                return s_[m_], k
+        return s_, 0
+    p0, k0 = pool(tuple(sv[han] for sv in state))
+    st = rng.choice(p0, n)
     seg1 = np.array([mr[x + 1:x + 1 + BL] for x in st])
     end = st + BL
+    keys = np.array([tuple(sv[e] for sv in state) for e in end]) if state else np.zeros((n, 0), int)
     seg2 = np.empty_like(seg1)
-    for key in set(zip(pha_a[end], tl_a[end])):
-        m_ = (pha_a[end] == key[0]) & (tl_a[end] == key[1])
-        s2, _ = pool(key[0], key[1], han)
-        seg2[m_] = np.array([mr[x + 1:x + 1 + BL] for x in rng.choice(s2, m_.sum())])
-    lv = np.cumprod(1 + np.hstack([seg1, seg2]), axis=1)
-    return lv, kieu, len(s_)
+    for kk in set(map(tuple, keys)):
+        m_ = np.all(keys == np.array(kk), axis=1) if state else np.ones(n, bool)
+        p2, _ = pool(kk)
+        seg2[m_] = np.array([mr[x + 1:x + 1 + BL] for x in rng.choice(p2, m_.sum())])
+    return np.cumprod(1 + np.hstack([seg1, seg2]), axis=1), k0, len(p0)
 
+Q = np.array([.1, .25, .5, .75, .9])
+def danh_gia(state, n=800):
+    L_, C_, W_ = {6: [], 12: []}, {6: [], 12: []}, {6: [], 12: []}
+    for t in range(60, M - 12):
+        l_, _, _ = mo_phong(t, state, n)
+        for h in (6, 12):
+            y = np.log(lvm[t + h] / lvm[t]); qs = np.log(np.quantile(l_[:, h - 1], Q))
+            L_[h].append(np.mean(np.maximum(Q * (y - qs), (Q - 1) * (y - qs))))
+            C_[h].append((qs[0] <= y <= qs[4])); W_[h].append(qs[4] - qs[0])
+    return {"%d_thang" % h: {"sai_so": r2(np.mean(L_[h]) * 100, 2), "trong_10_90_%": r2(np.mean(C_[h]) * 100, 0),
+                             "do_rong_log_%": r2(np.mean(W_[h]) * 100, 0)} for h in (6, 12)}
+
+BIEN_THE = [("Không điều kiện (mọi tháng)", []), ("Pha", [pha_a]), ("Pha + thanh khoản", [pha_a, tl_a]), ("Pha + độ sâu (đang dùng)", [pha_a, ds_a])]
+so_sanh = [dict(ten=t, **danh_gia(st)) for t, st in BIEN_THE]
+CHON = [pha_a, ds_a]
 han = M - 1
-lv, kieu, n_doan = mo_phong(han, pha_a[han], tl_a[han], 10000)
-PCT = (10, 25, 50, 75, 90)
-quat = {"p%d" % q: [100.0] + [r2(x * 100, 1) for x in np.percentile(lv, q, axis=0)] for q in PCT}
-s_all = np.arange(1, han - BL + 1)
-lvu = np.cumprod(1 + np.array([np.concatenate([mr[a + 1:a + 1 + BL], mr[b + 1:b + 1 + BL]]) for a, b in zip(rng.choice(s_all, 10000), rng.choice(s_all, 10000))]), axis=1)
-# Tu kiem tra ngoai mau: moi thang trong qua khu chi dung du lieu truoc do
+lv, k0, n_doan = mo_phong(han, CHON, 10000)
+quat = {"p%d" % int(q * 100): [100.0] + [r2(x * 100, 1) for x in np.quantile(lv, q, axis=0)] for q in Q}
+lvu, _, _ = mo_phong(han, [], 10000)
+# Tu kiem tra chi tiet cho bien the dang dung
 kt = {6: [], 12: []}
 for t in range(60, M - 12):
-    l_, _, _ = mo_phong(t, pha_a[t], tl_a[t], 1000)
+    l_, _, _ = mo_phong(t, CHON, 1000)
     for h in (6, 12):
-        that = ewm.values[t + h] / ewm.values[t]
-        kt[h].append((np.percentile(l_[:, h - 1], 10), np.percentile(l_[:, h - 1], 90), that, np.percentile(l_[:, h - 1], 50)))
+        that = lvm[t + h] / lvm[t]
+        kt[h].append((np.quantile(l_[:, h - 1], .1), np.quantile(l_[:, h - 1], .9), that, np.quantile(l_[:, h - 1], .5)))
 def tom(v):
     v = np.array(v)
     return {"so_lan": len(v), "trong_10_90_%": r2(np.mean((v[:, 2] >= v[:, 0]) & (v[:, 2] <= v[:, 1])) * 100, 0),
@@ -436,13 +463,13 @@ def tom(v):
             "that_tren_trung_vi_%": r2(np.mean(v[:, 2] > v[:, 3]) * 100, 0)}
 kiem = {"6_thang": tom(kt[6]), "12_thang": tom(kt[12]), "tu": ewm.index[60].strftime("%Y-%m"), "den": ewm.index[M - 13].strftime("%Y-%m")}
 phu = kiem["12_thang"]["trong_10_90_%"]
-res_mc = {"tu_thang": ewm.index[-1].strftime("%Y-%m"), "chi_so": "dong trong so HOSE", "trang_thai": {"pha_xau": bool(pha_a[han]), "tram_lang": int(tl_a[han])},
-          "dieu_kien": kieu, "so_doan_khoi_dau": int(n_doan), "so_duong": 10000, "quat": quat,
+res_mc = {"tu_thang": ewm.index[-1].strftime("%Y-%m"), "chi_so": "dong trong so HOSE, can bang lai moi thang",
+          "trang_thai": {"pha_xau": bool(pha_a[han]), "cach_dinh_12t_%": r2(dd_a[han] * 100, 1), "nhom_do_sau": int(ds_a[han])},
+          "so_dieu_kien_dung": int(k0), "so_doan_khoi_dau": int(n_doan), "so_duong": 10000, "quat": quat,
           "p_tang_6_%": r2(np.mean(lv[:, 5] > 1) * 100, 0), "p_tang_12_%": r2(np.mean(lv[:, 11] > 1) * 100, 0),
           "p_giam_hon_20_12_%": r2(np.mean(lv[:, 11] < 0.8) * 100, 0),
-          "khong_dieu_kien": {"p50_12": r2(np.median(lvu[:, 11]) * 100, 1), "p_tang_12_%": r2(np.mean(lvu[:, 11] > 1) * 100, 0),
-                              "p10_12": r2(np.percentile(lvu[:, 11], 10) * 100, 1), "p90_12": r2(np.percentile(lvu[:, 11], 90) * 100, 1)},
-          "kiem_tra": kiem, "tin_cay": bool(phu is not None and 70 <= phu <= 90)}
+          "khong_dieu_kien": {"p50_12": r2(np.median(lvu[:, 11]) * 100, 1), "p_tang_12_%": r2(np.mean(lvu[:, 11] > 1) * 100, 0)},
+          "kiem_tra": kiem, "so_sanh_bien_the": so_sanh, "tin_cay": bool(phu is not None and 70 <= phu <= 90)}
 
 out = {"cap_nhat": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ngay_du_lieu": str(NGAY_CUOI.date()),
        "tai_luc": meta_tai.get("tao_luc"), "loi_tai": meta_tai.get("loi", [])[:20], "so_loi_tai": len(meta_tai.get("loi", [])),

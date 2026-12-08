@@ -1,6 +1,9 @@
 name: Thi truong HOSE
 on:
-  schedule: [{cron: "40 10 * * 1-5"}]   # 17:40 gio Viet Nam, sau khi dong cua
+  schedule:   # 17:40 gio Viet Nam sau khi dong cua; 2 moc du phong vi GitHub doi khi bo sot lich
+    - cron: "40 10 * * 1-5"
+    - cron: "15 13 * * 1-5"
+    - cron: "20 1 * * 2-6"
   push:
     branches: [main]
     paths: ["thi_truong/*.py", ".github/workflows/thi_truong.yml"]
