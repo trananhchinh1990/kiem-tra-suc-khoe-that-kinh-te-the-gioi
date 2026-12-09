@@ -471,10 +471,133 @@ res_mc = {"tu_thang": ewm.index[-1].strftime("%Y-%m"), "chi_so": "dong trong so 
           "khong_dieu_kien": {"p50_12": r2(np.median(lvu[:, 11]) * 100, 1), "p_tang_12_%": r2(np.mean(lvu[:, 11] > 1) * 100, 0)},
           "kiem_tra": kiem, "so_sanh_bien_the": so_sanh, "tin_cay": bool(phu is not None and 70 <= phu <= 90)}
 
+# ------------------------------------------------------------------ 7. Nhan dinh hang ngay + nhat ky 90 ngay
+# Quy tac (giong phan Abstract): pha xau (do lan rong) x thanh khoan (nguong phan vi lich su).
+NHAN = {"kho_khan": "Thị trường khó khăn, dòng tiền chưa quay lại", "cuoi_pha": "Vẫn trong pha xấu nhưng dòng tiền đã khá hơn",
+        "tang_xac_nhan": "Ngoài pha xấu, dòng tiền sôi động: xu hướng tăng được xác nhận", "chua_xac_nhan": "Ngoài pha xấu nhưng dòng tiền chưa xác nhận"}
+def ma_nhan(xau, tk):
+    return ("kho_khan" if tk == "tram lang" else "cuoi_pha") if xau else ("tang_xac_nhan" if tk == "soi dong" else "chua_xac_nhan")
+# Trang thai pha tung ngay, chi dung du lieu den ngay do: lay trang thai cuoi thang truoc, ap quy tac 60/40 voi B cua ngay do
+Bq = B[B.index >= bat_dau].dropna()
+cuoi_thang, xau_ = {}, False
+for t, v in Bq.resample("ME").last().items():
+    xau_ = True if (not xau_ and v >= .6) else (False if (xau_ and v <= .4) else xau_)
+    cuoi_thang[t.to_period("M")] = xau_
+def xau_ngay(d):
+    truoc = cuoi_thang.get(d.to_period("M") - 1, False)
+    b = B.get(d)
+    if b is None or not np.isfinite(b):
+        return truoc
+    return True if (not truoc and b >= .6) else (False if (truoc and b <= .4) else truoc)
+q20e, q80e = tkr.expanding(250).quantile(.2), tkr.expanding(250).quantile(.8)   # nguong tinh chi voi du lieu den ngay do
+def tk_ngay(d):
+    if d not in tkr.index or pd.isna(q20e.get(d)):
+        return None
+    v = tkr[d]
+    return "soi dong" if v >= q80e[d] else "tram lang" if v <= q20e[d] else "binh thuong"
+p_nd = os.path.join(os.path.dirname(OUT), "nhan_dinh.json")
+nk = json.load(open(p_nd)) if os.path.exists(p_nd) else {"ngay": {}}
+so_ma_mua = sum(1 for r in ds if (r["giam_1n_%"] or 0) <= -20 and (r["ty_suat_%"] or 0) >= 5 and (r["tt20_ty"] or 0) >= 1)
+luc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def ban_ghi(d, nguon):
+    xau, tk = xau_ngay(d), tk_ngay(d)
+    if tk is None:
+        return None
+    return {"nhan_dinh": ma_nhan(xau, tk), "pha_xau": bool(xau), "B_%": r2(B.get(d) * 100, 1), "thanh_khoan": tk, "ty_le_tk": r2(tkr.get(d)),
+            "vnindex": r2(vs.get(d), 2) if len(vs) else None, "nguon": nguon}
+phien = [d for d in dates if d in tkr.index][-90:]
+for d in phien[:-1]:
+    k = str(d.date())
+    if k not in nk["ngay"]:
+        b_ = ban_ghi(d, "tinh_lai")
+        if b_:
+            nk["ngay"][k] = b_
+# Ban ghi hom nay (ngay du lieu): ghi de neu trong ngay chay nhieu lan -> luon giu lan cuoi
+k_nay = str(NGAY_CUOI.date())
+b_ = ban_ghi(NGAY_CUOI if NGAY_CUOI in B.index else dates[-1], "truc_tiep")
+if b_:
+    cu = nk["ngay"].get(k_nay, {})
+    b_.update(so_ma_mua=so_ma_mua, luc=luc, so_lan=(cu.get("so_lan", 0) + 1) if cu.get("nguon") == "truc_tiep" else 1)
+    nk["ngay"][k_nay] = b_
+# Ket qua sau do (tinh lai moi lan): chi so dong trong so va VN-Index sau 5, 20, 60 phien
+vi = {d: i for i, d in enumerate(ew.index)}
+for k, r in nk["ngay"].items():
+    i = vi.get(pd.Timestamp(k))
+    if i is None:
+        continue
+    for n in (5, 20, 60):
+        r["ew_sau_%d_%%" % n] = r2((ew.iloc[i + n] / ew.iloc[i] - 1) * 100, 1) if i + n < len(ew) else None
+        if len(vs) and pd.Timestamp(k) in vs.index:
+            j = vs.index.get_loc(pd.Timestamp(k))
+            r["vni_sau_%d_%%" % n] = r2((vs.iloc[j + n] / vs.iloc[j] - 1) * 100, 1) if j + n < len(vs) else None
+nk["cap_nhat"] = luc
+nk["quy_tac"] = "pha xau theo do lan rong (60/40, trang thai cuoi thang truoc + B cua ngay do) x thanh khoan (TB20/TB250 so voi phan vi 20/80 tinh den ngay do)"
+# Kiem tra dai han: ap dung quy tac cho tung ngay tu khi co nguong thanh khoan, xem chi so dong trong so sau 20/60/120 phien
+ngay_dai = [d for d in q20e.dropna().index if d in B.index and d in ew.index]
+ma_dai = pd.Series({d: ma_nhan(xau_ngay(d), tk_ngay(d)) for d in ngay_dai})
+ewi = ew.reindex(ngay_dai)
+tong_ket = []
+for m_ in ("kho_khan", "cuoi_pha", "chua_xac_nhan", "tang_xac_nhan"):
+    sel = ma_dai == m_
+    r_ = {"ma": m_, "nhan": NHAN[m_], "so_ngay": int(sel.sum())}
+    for n in (20, 60, 120):
+        f_ = (ewi.shift(-n) / ewi - 1)[sel].dropna() * 100
+        r_["sau_%d" % n] = {"trung_vi_%": r2(f_.median(), 1) if len(f_) else None, "ty_le_duong_%": r2((f_ > 0).mean() * 100, 0) if len(f_) else None}
+    tong_ket.append(r_)
+dem_doi = int((ma_dai != ma_dai.shift()).sum() - 1)
+ky = {"kho_khan": "K", "cuoi_pha": "C", "chua_xac_nhan": "N", "tang_xac_nhan": "T"}
+lich_su_dai = {"tu": str(ngay_dai[0].date()), "den": str(ngay_dai[-1].date()), "so_ngay": len(ngay_dai), "so_lan_doi": dem_doi,
+               "tong_ket": tong_ket, "chuoi": "".join(ky[x] for x in ma_dai.values), "ngay_dau": [str(d.date()) for d in ngay_dai][:1]}
+json.dump(nk, open(p_nd, "w"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+hom_nay = nk["ngay"].get(k_nay)
+res_nd = {"ngay": k_nay, **(hom_nay or {}), "nhan": NHAN.get((hom_nay or {}).get("nhan_dinh")), "nhan_ten": NHAN, "lich_su_dai": lich_su_dai,
+          "ngay_chuoi": [str(d.date()) for d in ngay_dai]}
+
+# ------------------------------------------------------------------ 8. Do tin cay tung nguon (doi chieu cheo, tinh lai moi ngay)
+tin_cay = {}
+# a) Gia: loi suat ngay VNDirect (adClose) so voi SSI tren cung ma, cung cac phien co ca hai nguon (250 phien gan nhat)
+mg = fi[["code", "date", "adclose"]].merge(ss[["code", "date", "close"]], on=["code", "date"])
+mg = mg[mg.date >= sorted(mg.date.unique())[-250]].sort_values(["code", "date"])
+rf_, rs_ = mg.groupby("code").adclose.pct_change(), mg.groupby("code").close.pct_change()
+lech_ = ((rf_ - rs_).abs() * 100).dropna()
+tin_cay["gia_vnd_ssi"] = {"so_cap": int(len(lech_)), "khop_trong_0_1_diem_%": r2((lech_ <= 0.1).mean() * 100, 1),
+                          "lech_tren_1_diem_%": r2((lech_ > 1).mean() * 100, 2), "lech_trung_vi_diem": r2(lech_.median(), 3)}
+# b) Co tuc tien mat: buoc nhay he so dieu chinh ngay GDKHQ co khop (gia truoc - co tuc)/gia truoc khong
+ok_ct, tong_ct, them_ct = 0, 0, 0
+for c, g in CT.items():
+    gg = fi[fi.code == c].sort_values("date").dropna(subset=["close", "adclose"])
+    if len(gg) < 3:
+        continue
+    D_, C2, F2 = gg.date.values, gg.close.values, (gg.adclose / gg.close).values
+    for _, e in g[g.date >= "2022-01-01"].iterrows():
+        k = np.searchsorted(D_, np.datetime64(e.date))
+        if k <= 0 or k >= len(D_) or pd.Timestamp(D_[k]) != e.date:
+            continue
+        tong_ct += 1
+        kv = (C2[k - 1] - e.dividend / 1000) / C2[k - 1]
+        ob = F2[k - 1] / F2[k]
+        ok_ct += abs(ob - kv) < 0.003
+        them_ct += ob < kv - 0.003   # gia con dieu chinh them: thuong do co tuc co phieu / dot khac cung ngay
+tin_cay["co_tuc"] = {"so_dot_kiem": tong_ct, "khop_buoc_gia_%": r2(ok_ct / tong_ct * 100, 1) if tong_ct else None,
+                     "dieu_chinh_them_%": r2(them_ct / tong_ct * 100, 1) if tong_ct else None,
+                     "khong_giai_thich_%": r2((tong_ct - ok_ct - them_ct) / tong_ct * 100, 1) if tong_ct else None}
+# c) San niem yet: ma dang o HOSE theo VNDirect
+tin_cay["tai"] = {"so_ma_hose_lich_su": meta_tai.get("so_ma_hose"), "finfo_rong": len(meta_tai.get("finfo_rong", [])), "ssi_rong": len(meta_tai.get("ssi_rong", [])),
+                  "so_loi": len(meta_tai.get("loi", [])), "vnindex_so_ngay": meta_tai.get("vnindex_so_ngay"), "co_phieu_nguon": meta_tai.get("co_phieu_nguon"),
+                  "co_phieu_so_ma_hose": meta_tai.get("co_phieu_so_ma_hose"), "tai_luc": meta_tai.get("tao_luc")}
+tin_cay["vnindex"] = res_vni.get("doi_chieu_vndirect_ssi")
+tin_cay["von_hoa"] = (res_meo or {}).get("khop")
+for f_, k_ in (("world.json", "world_bank"), ("vietnam.json", "vietnam")):
+    try:
+        w_ = json.load(open(os.path.join(os.path.dirname(OUT), f_)))
+        tin_cay[k_] = {"cap_nhat": w_.get("updated") or w_.get("cap_nhat")}
+    except Exception:
+        tin_cay[k_] = None
+
 out = {"cap_nhat": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ngay_du_lieu": str(NGAY_CUOI.date()),
        "tai_luc": meta_tai.get("tao_luc"), "loi_tai": meta_tai.get("loi", [])[:20], "so_loi_tai": len(meta_tai.get("loi", [])),
        "pha": {"vnindex": res_vni, "do_lan_rong": res_b}, "thanh_khoan": res_tk, "danh_sach": res_ds,
-       "ngay": res_ngay, "bang_chung": bang_chung, "bo_ma_meo": res_meo, "mo_phong": res_mc}
+       "ngay": res_ngay, "bang_chung": bang_chung, "bo_ma_meo": res_meo, "mo_phong": res_mc, "nhan_dinh": res_nd, "tin_cay": tin_cay}
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 print("VN-Index:", hien_vni, "| do lan rong:", hien_b, "| thanh khoan:", res_tk["tb20_ty"], res_tk["tb250_ty"], res_tk["danh_gia"], "| so ma:", len(ds))

@@ -21,14 +21,14 @@ jobs:
       - run: pip install pandas numpy
       - run: python3 -I thi_truong/tai_du_lieu.py raw
       - run: python3 -I thi_truong/tinh.py raw
-      - name: Commit du lieu (lay ban moi nhat roi ghi de, thu lai 3 lan)
+      - name: Commit du lieu (lay ban moi nhat roi ghi de, thu lai 3 lan; nhat ky nhan dinh giu lan cuoi moi phien)
         run: |
           git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
-          cp data/thi_truong.json "$RUNNER_TEMP/tt.json"
+          cp data/thi_truong.json data/nhan_dinh.json "$RUNNER_TEMP/"
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp "$RUNNER_TEMP/tt.json" data/thi_truong.json
-            git add data/thi_truong.json
+            cp "$RUNNER_TEMP/thi_truong.json" "$RUNNER_TEMP/nhan_dinh.json" data/
+            git add data/thi_truong.json data/nhan_dinh.json
             if git diff --cached --quiet; then echo "khong doi"; exit 0; fi
             git commit -q -m "Thi truong: cap nhat du lieu" && git push -q origin HEAD:main && exit 0
             sleep 10

@@ -18,7 +18,11 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 
 **Mô phỏng 12 tháng (Monte Carlo có điều kiện).** Ghép các đoạn 6 tháng có thật của chỉ số đồng trọng số, chọn theo trạng thái (pha, thanh khoản); tự kiểm tra ngoài mẫu xem kết quả thật có rơi vào vùng 10–90% khoảng 80% số lần không.
 
-**Giao diện.** Tổng quan dạng đèn tín hiệu ở đầu trang; mọi biểu đồ chọn được khung Ngày / Tuần / Tháng / Năm và khoảng 1, 3, 5, 10 năm hoặc tất cả; phần Abstract ở chân trang mô tả cách đánh giá.
+**Nhận định hằng ngày.** Mỗi phiên lưu đúng một nhận định (chạy nhiều lần trong ngày thì giữ lần cuối) vào `data/nhan_dinh.json`; tab Nhận định hiện 90 phiên gần nhất kèm diễn biến 5/20/60 phiên sau đó, và kiểm tra quy tắc nhận định trên toàn bộ lịch sử từ 2015.
+
+**Nguồn dữ liệu.** Tab riêng liệt kê từng nguồn, cách lấy (tự động / thủ công) và độ tin cậy đo bằng đối chiếu chéo mỗi ngày (giá VNDirect–SSI, cổ tức với bước nhảy giá, VN-Index hai nguồn, chỉ số vốn hóa dựng lại với VN-Index). Phần thủ công duy nhất: `data/vietnam.json`.
+
+**Giao diện.** Tổng quan dạng đèn tín hiệu ở đầu trang; dùng tốt trên máy tính, máy tính bảng và điện thoại (biểu đồ vẽ theo bề rộng thật của màn hình); mọi biểu đồ chọn được khung Ngày / Tuần / Tháng / Năm và khoảng 1, 3, 5, 10 năm hoặc tất cả; phần Abstract ở chân trang mô tả cách đánh giá.
 
 ## Tệp
 
