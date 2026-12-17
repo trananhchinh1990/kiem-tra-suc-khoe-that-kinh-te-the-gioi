@@ -1,0 +1,169 @@
+{
+ "bo": {
+  "danh_muc_ma": {
+   "lan_cuoi": "2026-12-18T01:02:03+07:00",
+   "so_dong_lan_cuoi": 1975
+  },
+  "gia_ssi": {
+   "den_ngay": "2026-12-17",
+   "lan_cuoi": "2026-12-18T01:02:03+07:00",
+   "so_dong_lan_cuoi": 1652079,
+   "tu_ngay": "2000-07-28"
+  },
+  "gia_vndirect": {
+   "den_ngay": "2026-12-17",
+   "lan_cuoi": "2026-12-18T01:02:03+07:00",
+   "so_dong_lan_cuoi": 1500211,
+   "tu_ngay": "2013-01-02"
+  },
+  "khoi_ngoai": {
+   "den_ngay": "2026-12-17",
+   "lan_cuoi": "2026-12-18T01:02:03+07:00",
+   "so_dong_lan_cuoi": 808312,
+   "tu_ngay": "2018-08-30"
+  },
+  "so_co_phieu": {
+   "lan_cuoi": "2026-12-18T01:02:03+07:00",
+   "so_dong_lan_cuoi": 440
+  },
+  "su_kien": {
+   "lan_cuoi": "2026-12-18T01:02:03+07:00",
+   "so_dong_lan_cuoi": 27534,
+   "tong_ban_ghi_nguon": 27534
+  },
+  "vnindex": {
+   "den_ngay": "2026-12-17",
+   "lan_cuoi": "2026-12-18T01:02:03+07:00",
+   "so_dong_lan_cuoi": 7247,
+   "tu_ngay": "2000-07-28"
+  }
+ },
+ "cot": {
+  "danh_muc_ma": [
+   "code",
+   "companyId",
+   "companyName",
+   "companyNameEng",
+   "delistedDate",
+   "faceValue",
+   "floor",
+   "indexCode",
+   "isin",
+   "listedDate",
+   "shortName",
+   "shortNameEng",
+   "status",
+   "taxCode",
+   "type"
+  ],
+  "gia_ssi": [
+   "code",
+   "date",
+   "c",
+   "h",
+   "l",
+   "o",
+   "t",
+   "v"
+  ],
+  "gia_vndirect": [
+   "code",
+   "date",
+   "adAverage",
+   "adChange",
+   "adClose",
+   "adHigh",
+   "adLow",
+   "adOpen",
+   "average",
+   "basicPrice",
+   "ceilingPrice",
+   "change",
+   "close",
+   "floor",
+   "floorPrice",
+   "high",
+   "low",
+   "nmValue",
+   "nmVolume",
+   "open",
+   "pctChange",
+   "ptValue",
+   "ptVolume",
+   "time",
+   "type"
+  ],
+  "khoi_ngoai": [
+   "code",
+   "tradingDate",
+   "buyVal",
+   "buyVol",
+   "currentRoom",
+   "floor",
+   "netVal",
+   "netVol",
+   "sellVal",
+   "sellVol",
+   "totalRoom",
+   "type"
+  ],
+  "so_co_phieu": [
+   "code",
+   "gia_dung_de_chia",
+   "goc_code",
+   "goc_group",
+   "goc_itemCode",
+   "goc_itemName",
+   "goc_ratioCode",
+   "goc_reportDate",
+   "goc_value",
+   "nguon",
+   "so_co_phieu"
+  ],
+  "su_kien": [
+   "code",
+   "type",
+   "effectiveDate",
+   "actualDate",
+   "disclosureDate",
+   "divPeriod",
+   "divYear",
+   "dividend",
+   "expiredDate",
+   "group",
+   "id",
+   "locale",
+   "newsId",
+   "note",
+   "numberOfShares",
+   "prevDate",
+   "price",
+   "ratio",
+   "registerEndDate",
+   "registerStartDate",
+   "status",
+   "tradingEndDate",
+   "tradingStartDate",
+   "typeDesc"
+  ],
+  "vnindex": [
+   "nguon",
+   "date",
+   "c",
+   "h",
+   "l",
+   "o",
+   "t",
+   "v"
+  ]
+ },
+ "lan_chay": [
+  {
+   "ghi_chu": [],
+   "lan_dau": true,
+   "luc": "2026-12-18T01:02:03+07:00",
+   "phien_da_dong_den": "2026-12-17",
+   "so_loi_tai": 0
+  }
+ ]
+}
