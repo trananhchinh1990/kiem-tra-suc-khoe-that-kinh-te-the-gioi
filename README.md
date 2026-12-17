@@ -18,29 +18,29 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `danh_muc_ma`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:02:03+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:14:53+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
 | `code` | Mã |
-| `companyId` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `companyId` | Mã công ty của nguồn |
 | `companyName` | Tên công ty |
-| `companyNameEng` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `companyNameEng` | Tên công ty tiếng Anh |
 | `delistedDate` | Ngày hủy niêm yết |
-| `faceValue` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `faceValue` | Mệnh giá (đồng) |
 | `floor` | Sàn hiện tại |
-| `indexCode` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `indexCode` | Chỉ số mà mã thuộc về (nếu có) |
 | `isin` | Mã ISIN |
 | `listedDate` | Ngày niêm yết |
-| `shortName` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `shortNameEng` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `shortName` | Tên viết tắt |
+| `shortNameEng` | Tên viết tắt tiếng Anh |
 | `status` | listed (đang niêm yết) / delisted (đã hủy) |
-| `taxCode` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `taxCode` | Mã số thuế |
 | `type` | Loại chứng khoán |
 
 ### `gia_ssi`
 
-Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:02:03+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:14:53+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -55,7 +55,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `gia_vndirect`
 
-Đến ngày: 2026-12-17 · từ ngày: 2013-01-02 · lần lưu cuối: 2026-12-18T01:02:03+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2013-01-02 · lần lưu cuối: 2026-12-18T01:14:53+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -87,36 +87,36 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `khoi_ngoai`
 
-Đến ngày: 2026-12-17 · từ ngày: 2018-08-30 · lần lưu cuối: 2026-12-18T01:02:03+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2018-08-30 · lần lưu cuối: 2026-12-18T01:14:53+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
 | `code` | Mã cổ phiếu |
 | `tradingDate` | Ngày giao dịch |
-| `buyVal` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `buyVol` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `currentRoom` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `floor` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `netVal` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `netVol` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `sellVal` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `sellVol` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `totalRoom` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `type` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `buyVal` | Giá trị nhà đầu tư nước ngoài mua (đồng) |
+| `buyVol` | Khối lượng nước ngoài mua (cổ phiếu) |
+| `currentRoom` | Room còn lại cho nước ngoài (cổ phiếu) |
+| `floor` | Sàn niêm yết |
+| `netVal` | Giá trị mua ròng = mua − bán (đồng) |
+| `netVol` | Khối lượng mua ròng (cổ phiếu) |
+| `sellVal` | Giá trị nước ngoài bán (đồng) |
+| `sellVol` | Khối lượng nước ngoài bán (cổ phiếu) |
+| `totalRoom` | Tổng room cho nước ngoài (cổ phiếu) |
+| `type` | Loại chứng khoán |
 
 ### `so_co_phieu`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:02:03+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:14:53+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
 | `code` | Mã |
 | `gia_dung_de_chia` | Giá đóng cửa dùng để chia (nghìn đồng) |
-| `goc_code` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `goc_group` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `goc_code` | Mã do nguồn trả về |
+| `goc_group` | Nhóm chỉ tiêu của nguồn |
 | `goc_itemCode` | Mã chỉ tiêu của nguồn (51003 = vốn hóa) |
-| `goc_itemName` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `goc_ratioCode` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `goc_itemName` | Tên chỉ tiêu của nguồn |
+| `goc_ratioCode` | Mã tỷ số của nguồn |
 | `goc_reportDate` | Ngày của số liệu vốn hóa |
 | `goc_value` | Vốn hóa do nguồn trả về (đồng) |
 | `nguon` | Nguồn dùng được (vndirect_von_hoa, ssi, tcbs) |
@@ -124,38 +124,38 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `su_kien`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:02:03+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:14:53+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
 | `code` | Mã cổ phiếu |
 | `type` | Loại sự kiện (DIVIDEND, AGM, ...) |
 | `effectiveDate` | Ngày giao dịch không hưởng quyền / hiệu lực |
-| `actualDate` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `disclosureDate` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `divPeriod` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `actualDate` | Ngày thực hiện thực tế |
+| `disclosureDate` | Ngày công bố thông tin |
+| `divPeriod` | Kỳ cổ tức (đợt trong năm) |
 | `divYear` | Năm tài chính của cổ tức |
 | `dividend` | Cổ tức tiền mặt (đồng / cổ phiếu) |
 | `expiredDate` | Ngày thanh toán / hết hạn |
-| `group` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `id` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `locale` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `group` | Nhóm sự kiện của nguồn (ví dụ investorRight: quyền cổ đông) |
+| `id` | Mã sự kiện của nguồn |
+| `locale` | Ngôn ngữ bản tin (VN, EN) |
 | `newsId` | Mã bản tin của nguồn |
 | `note` | Ghi chú của nguồn |
-| `numberOfShares` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `prevDate` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `price` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `numberOfShares` | Số cổ phiếu liên quan (phát hành, niêm yết bổ sung, ...) |
+| `prevDate` | Ngày liên quan trước đó do nguồn ghi |
+| `price` | Giá liên quan (ví dụ giá phát hành, nghìn đồng) |
 | `ratio` | Tỷ lệ (cổ tức cổ phiếu, phát hành thêm) |
-| `registerEndDate` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `registerStartDate` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `status` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `tradingEndDate` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
-| `tradingStartDate` | Giữ nguyên tên trường của nguồn (chưa có mô tả chính thức) |
+| `registerEndDate` | Ngày kết thúc đăng ký / chốt quyền |
+| `registerStartDate` | Ngày bắt đầu đăng ký |
+| `status` | Trạng thái sự kiện |
+| `tradingEndDate` | Ngày kết thúc giao dịch quyền |
+| `tradingStartDate` | Ngày bắt đầu giao dịch (với niêm yết bổ sung) |
 | `typeDesc` | Mô tả loại sự kiện |
 
 ### `vnindex`
 
-Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:02:03+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:14:53+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
