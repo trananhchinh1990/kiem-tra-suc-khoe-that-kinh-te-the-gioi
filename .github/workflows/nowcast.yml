@@ -14,6 +14,6 @@ jobs:
       - run: pip install numpy scipy
       - run: python3 nowcast/build_vn.py
       - run: |
-          git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nowcast/*.json
           git diff --cached --quiet || (git commit -m "Nowcast: ket qua theta VN" && git pull --rebase && git push)
