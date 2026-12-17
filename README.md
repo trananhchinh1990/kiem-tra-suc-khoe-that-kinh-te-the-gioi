@@ -24,9 +24,21 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 
 **Dữ liệu thô.** Mọi dữ liệu tải về, đủ mọi trường API, được lưu tự động vào nhánh [`du-lieu-tho`](../../tree/du-lieu-tho) (bản gốc theo năm + phần thêm mỗi ngày), kèm từ điển trường trong README của nhánh đó. Script: `thi_truong/luu_tho.py`.
 
-**Nhận định hằng ngày.** Mỗi phiên lưu đúng một nhận định (chạy nhiều lần trong ngày thì giữ lần cuối) vào `data/nhan_dinh.json`; tab Nhận định hiện 90 phiên gần nhất kèm diễn biến 5/20/60 phiên sau đó, và kiểm tra quy tắc nhận định trên toàn bộ lịch sử từ 2015.
+**Nhận định hằng ngày.** Mỗi phiên lưu đúng một nhận định (chạy nhiều lần trong ngày thì giữ lần cuối) vào `data/nhan_dinh.json`; tab Nhận định hiện 90 phiên gần nhất kèm diễn biến 5/20/60 phiên sau đó, và kiểm tra quy tắc nhận định trên toàn bộ lịch sử từ 2014.
 
 **Nguồn dữ liệu.** Tab riêng liệt kê từng nguồn, cách lấy (tự động / thủ công) và độ tin cậy đo bằng đối chiếu chéo mỗi ngày (giá VNDirect–SSI, cổ tức với bước nhảy giá, VN-Index hai nguồn, chỉ số vốn hóa dựng lại với VN-Index). Phần thủ công duy nhất: `data/vietnam.json`.
+
+**Cập nhật 18/12/2026: kiểm chứng "chu kỳ méo mó, không lặp lại".**
+- Mọi thống kê, mô phỏng, kiểm chứng chỉ dùng dữ liệu **từ 2010** (thập niên 2000 biến động gấp đôi, là thị trường khác) và được **tách theo giai đoạn** 2010–2015, 2016–2019, 2020–nay.
+- **Khó khăn còn kéo dài bao lâu:** đếm trên ~4.000 đợt pha xấu của từng cổ phiếu từ 2010; tỷ lệ thoát trong 3/6/12/24 tháng theo tuổi đợt và trạng thái thị trường (mã hủy niêm yết khi chưa thoát = không thoát).
+- **Chỉ báo lệch:** lợi suất 250 phiên của VN-Index trừ của cổ phiếu trung vị; bảng theo năm.
+- **Cổ tức 2013–2021 suy ra** từ bước nhảy giá điều chỉnh (kiểm chứng với sự kiện thật từ 2022: đúng ~95%, bắt được ~82%); tiêu chí mua được kiểm tra 01/2014–nay, tách giai đoạn.
+- **P/E, P/B, ROE** (VNDirect, chỉ tiêu tìm tự động theo tên; chỉ để xem thêm).
+- **Bản v2 chạy ngầm** (khai báo 18/12/2026): thêm chỉ báo hồi lan rộng, chấm điểm song song với v1.
+- **Kiểm tra giải ngân dần** (một lần / 6 / 12 tháng khi vào pha xấu) trên chỉ số đầu tư được.
+- **Mô phỏng** tự chọn cách khớp có sai số ngoài mẫu thấp nhất mỗi ngày.
+- **Cảnh báo GitHub issue** khi nhận định đổi hoặc dữ liệu bất thường; **tác vụ hằng tháng** đề xuất cập nhật lãi suất và số vĩ mô bằng pull request.
+- Trang **Tóm tắt** mặc định: 4 con số + 3 điều nên biết.
 
 **Giao diện.** Tổng quan dạng đèn tín hiệu ở đầu trang; dùng tốt trên máy tính, máy tính bảng và điện thoại (biểu đồ vẽ theo bề rộng thật của màn hình); mọi biểu đồ chọn được khung Ngày / Tuần / Tháng / Năm và khoảng 1, 3, 5, 10 năm hoặc tất cả; phần Abstract ở chân trang mô tả cách đánh giá.
 
@@ -35,7 +47,10 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 | Tệp | Việc |
 |---|---|
 | `thi_truong/tai_du_lieu.py` | Tải giá từng mã HOSE (VNDirect finfo từ 2012, SSI từ 2000), cổ tức tiền mặt, VN-Index vào `raw/` (không commit) |
-| `thi_truong/tinh.py` | Tính pha, độ lan rộng, thanh khoản, danh sách mua → `data/thi_truong.json` |
+| `thi_truong/tinh.py` | Tính pha, độ lan rộng, thanh khoản, danh sách mua, bằng chứng, mô phỏng, nhận định → `data/thi_truong.json`, `data/nhan_dinh.json` |
+| `thi_truong/luu_tho.py` | Lưu dữ liệu thô (mọi trường) vào nhánh `du-lieu-tho` |
+| `thi_truong/tu_kho.py` | Dựng lại `raw/` từ nhánh `du-lieu-tho`, không cần gọi API: `python3 thi_truong/tu_kho.py <kho> raw` |
+| `thi_truong/canh_bao.py` | So kết quả mới với lần trước, viết nội dung GitHub issue khi nhận định đổi / dữ liệu bất thường |
 | `thi_truong/vnindex_thang_luu.json` | VN-Index cuối tháng từ 2000 (bản lưu; từ 2017-08 được ghi đè bằng số tải mới) |
 | `fetch_data.py` | World Bank → `data/world.json` |
 | `data/vietnam.json` | Số chính thức Việt Nam, sửa tay khi có số mới (ô trống = chưa tìm thấy) |
@@ -48,8 +63,8 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 Chạy tay: `python3 thi_truong/tai_du_lieu.py raw && python3 thi_truong/tinh.py raw` (cần pandas, numpy).
 
 ## Giới hạn đã biết
-- Chưa có PB, PE: chưa tìm được nguồn công khai ổn định.
-- Dữ liệu cổ tức của VNDirect đầy đủ từ 2022, nên chỉ tính bình quân 3 năm.
+- P/E, P/B, ROE phụ thuộc việc tìm được mã chỉ tiêu của VNDirect; nếu nguồn không trả về thì cột để trống, không ước lượng.
+- Sự kiện cổ tức của VNDirect đầy đủ từ 2022; trước đó cổ tức là số suy ra từ giá (bỏ sót ngày vừa trả tiền vừa chia cổ phiếu).
 - Trước 2013 không có sàn niêm yết theo ngày; độ lan rộng giai đoạn đó dùng sàn ở bản ghi đầu tiên (xấp xỉ).
 - Số pha xấu trong lịch sử ít (8 pha VN-Index, 13 pha độ lan rộng). Các con số so sánh chỉ là mô tả, không phải xác suất.
 

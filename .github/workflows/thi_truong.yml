@@ -8,7 +8,7 @@ on:
     branches: [main]
     paths: ["thi_truong/*.py", ".github/workflows/thi_truong.yml"]
   workflow_dispatch: {}
-permissions: {contents: write}
+permissions: {contents: write, issues: write}
 concurrency: {group: thi-truong, cancel-in-progress: false}
 jobs:
   run:
@@ -20,6 +20,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install pandas numpy
       - run: python3 -I thi_truong/tai_du_lieu.py raw
+      - run: cp data/thi_truong.json "$RUNNER_TEMP/thi_truong_cu.json"
       - run: python3 -I thi_truong/tinh.py raw
       - name: Commit du lieu (lay ban moi nhat roi ghi de, thu lai 3 lan; nhat ky nhan dinh giu lan cuoi moi phien)
         run: |
@@ -34,6 +35,18 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Canh bao qua GitHub issue (nhan dinh doi, du lieu bat thuong)
+        continue-on-error: true
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 -I thi_truong/canh_bao.py "$RUNNER_TEMP/thi_truong_cu.json" data/thi_truong.json data/nhan_dinh.json "$RUNNER_TEMP/cb"
+          for f in "$RUNNER_TEMP"/cb/*.md; do
+            [ -e "$f" ] || continue
+            tieu_de=$(head -n1 "$f")
+            if gh issue list --state open --search "\"$tieu_de\" in:title" --json title -q '.[].title' | grep -Fxq "$tieu_de"; then echo "da co: $tieu_de"; continue; fi
+            tail -n +3 "$f" > "$f.body"
+            gh issue create --title "$tieu_de" --body-file "$f.body" || echo "khong tao duoc issue"
+          done
       - name: Luu du lieu tho (moi truong API) vao nhanh du-lieu-tho
         continue-on-error: true
         run: |

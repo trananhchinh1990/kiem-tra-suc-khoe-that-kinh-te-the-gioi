@@ -20,7 +20,7 @@ RAW, KHO = sys.argv[1], sys.argv[2]
 DD = os.path.join(RAW, "day_du")
 BO = {  # ten file trong raw/day_du -> cot ngay (None = anh chup, luu nguyen moi ngay)
     "gia_vndirect.csv.gz": "date", "gia_ssi.csv.gz": "date", "vnindex.csv.gz": "date", "khoi_ngoai.csv.gz": "tradingDate",
-    "su_kien.csv.gz": "su_kien", "danh_muc_ma.csv.gz": None, "so_co_phieu.csv.gz": None,
+    "su_kien.csv.gz": "su_kien", "danh_muc_ma.csv.gz": None, "so_co_phieu.csv.gz": None, "dinh_gia.csv.gz": None,
 }
 VN = dt.timezone(dt.timedelta(hours=7))
 bay_gio = dt.datetime.now(VN)
@@ -146,6 +146,9 @@ NGHIA = {
                    "sellVal": "Giá trị nước ngoài bán (đồng)", "sellVol": "Khối lượng nước ngoài bán (cổ phiếu)", "netVal": "Giá trị mua ròng = mua − bán (đồng)",
                    "netVol": "Khối lượng mua ròng (cổ phiếu)", "currentRoom": "Room còn lại cho nước ngoài (cổ phiếu)", "totalRoom": "Tổng room cho nước ngoài (cổ phiếu)",
                    "floor": "Sàn niêm yết", "type": "Loại chứng khoán"},
+    "dinh_gia": {"code": "Mã cổ phiếu", "itemCode": "Mã chỉ tiêu của nguồn (tìm tự động theo tên: P/E, P/B, ROE)", "itemName": "Tên chỉ tiêu của nguồn",
+                 "ratioCode": "Mã tỷ số của nguồn", "value": "Giá trị chỉ tiêu (P/E, P/B: lần; ROE: theo cách ghi của nguồn, thường là tỷ lệ)",
+                 "reportDate": "Ngày của số liệu", "group": "Nhóm chỉ tiêu của nguồn"},
 }
 dong = ["# Kho dữ liệu thô", "",
         "Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi ngày (mọi trường API trả về, không làm tròn, không bỏ cột), "

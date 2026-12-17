@@ -246,6 +246,53 @@ if KN:
             KN += lst
     ghi_day_du("khoi_ngoai.csv.gz", KN, cot_dau=("code", "tradingDate"))
 print("khoi ngoai:", len(KN), "ban ghi;", len(KN_LOI), "loi", KN_LOI[:2])
+
+# 4d. Chi so dinh gia (P/E, P/B, ROE) tu VNDirect ratios. Ma chi tieu khong duoc cong bo nen DO TIM: hoi mot ma mau,
+# doc ten tung chi tieu tra ve, chon chi tieu co ten khop. Khong tim thay thi ghi lai nhung gi nguon tra ve, khong bia.
+import re
+DG_LOI, DG_MAU, DG_MA = [], [], {}
+TIM = {"pe": re.compile(r"(^|[^a-z])(p/?e|price.?to.?earn|pe_?ratio)([^a-z]|$)", re.I),
+       "pb": re.compile(r"(^|[^a-z])(p/?b|price.?to.?book|pb_?ratio)([^a-z]|$)", re.I),
+       "roe": re.compile(r"(^|[^a-z])roa?e([^a-z]|$)", re.I)}
+UNG_VIEN = list(range(51001, 51061)) + list(range(52001, 52021)) + list(range(53001, 53021)) + list(range(57060, 57080))
+for mau in ("VNM", "FPT", "HPG"):
+    for url in (FINFO + "ratios/latest?where=code:%s&order=reportDate&size=500" % mau,
+                FINFO + "ratios/latest?filter=itemCode:%s&where=code:%s&order=reportDate" % (",".join(map(str, UNG_VIEN)), mau)):
+        try:
+            DG_MAU += get(url, 30).get("data") or []
+        except Exception as e:
+            DG_LOI.append("ratios mau %s %r" % (mau, e))
+    if DG_MAU:
+        break
+for x in DG_MAU:
+    ten = " ".join(str(x.get(k) or "") for k in ("ratioCode", "itemName"))
+    for k, rx in TIM.items():
+        if k not in DG_MA and rx.search(ten) and isinstance(x.get("value"), (int, float)):
+            DG_MA[k] = {"itemCode": x.get("itemCode"), "ratioCode": x.get("ratioCode"), "itemName": x.get("itemName")}
+json.dump({"ma_chi_tieu_tim_duoc": DG_MA, "mau": [{k: x.get(k) for k in ("itemCode", "ratioCode", "itemName", "value", "reportDate")} for x in DG_MAU],
+           "loi": DG_LOI}, open(os.path.join(DD, "chi_tieu_mau.json"), "w"), ensure_ascii=False)
+DG = []
+if DG_MA:
+    ma_ct = ",".join(str(v["itemCode"]) for v in DG_MA.values())
+    def dinh_gia(c):
+        try:
+            return get(FINFO + "ratios/latest?filter=itemCode:%s&where=code:%s&order=reportDate" % (ma_ct, c), 30).get("data") or []
+        except Exception as e:
+            DG_LOI.append("ratios %s %r" % (c, e))
+            return []
+    with ThreadPoolExecutor(6) as ex:
+        for lst in ex.map(dinh_gia, sorted(hien_hose)):
+            DG += lst
+    nguoc = {str(v["itemCode"]): k for k, v in DG_MA.items()}
+    gon = {}
+    for x in DG:
+        k = nguoc.get(str(x.get("itemCode")))
+        if k and isinstance(x.get("value"), (int, float)):
+            gon.setdefault(x["code"], {})[k] = x["value"]
+            gon[x["code"]]["ngay_" + k] = x.get("reportDate")
+    json.dump({"ma_chi_tieu": DG_MA, "ma": gon}, open(os.path.join(RAW, "dinh_gia.json"), "w"), ensure_ascii=False)
+    ghi_day_du("dinh_gia.csv.gz", DG, cot_dau=("code", "itemCode"))
+print("dinh gia: chi tieu tim duoc", DG_MA, "| ban ghi", len(DG), "| loi", len(DG_LOI), DG_LOI[:2])
 print("so co phieu:", len(CP), "/", len(hien_hose))
 
 # 5. VN-Index tung ngay tu 2000, lay theo tung nam (API gioi han so diem moi lan goi)
@@ -273,6 +320,7 @@ json.dump({"tao_luc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:
            "so_ma_hose": len(hose), "finfo_rong": [c for c in hose if not F[c]], "ssi_rong": [c for c in hose if not S[c]],
            "vnindex_so_ngay": {k: len(v) for k, v in vni.items()}, "khoa_stocks": KHOA_STOCKS,
            "co_phieu_nguon": {n: sum(1 for v in CP.values() if v["nguon"] == n) for n in {v["nguon"] for v in CP.values()}}, "co_phieu_so_ma_hose": len(hien_hose), "co_phieu_loi_mau": CP_LOI[:8], "co_phieu_so_loi": len(CP_LOI), "loi": LOI,
-           "khoi_ngoai_so_ban_ghi": len(KN), "khoi_ngoai_loi_mau": KN_LOI[:5], "khoi_ngoai_so_loi": len(KN_LOI), "cot_gia_vndirect": COT_FINFO},
+           "khoi_ngoai_so_ban_ghi": len(KN), "khoi_ngoai_loi_mau": KN_LOI[:5], "khoi_ngoai_so_loi": len(KN_LOI), "cot_gia_vndirect": COT_FINFO,
+           "dinh_gia_chi_tieu": DG_MA, "dinh_gia_so_ban_ghi": len(DG), "dinh_gia_loi_mau": DG_LOI[:5]},
           open(os.path.join(RAW, "meta.json"), "w"), ensure_ascii=False)
 print("loi:", len(LOI), LOI[:5])
