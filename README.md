@@ -18,7 +18,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `danh_muc_ma`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:38:18+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:52:49+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -38,9 +38,23 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 | `taxCode` | Mã số thuế |
 | `type` | Loại chứng khoán |
 
+### `dinh_gia`
+
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:52:49+07:00
+
+| Trường | Ý nghĩa |
+|---|---|
+| `code` | Mã cổ phiếu |
+| `itemCode` | Mã chỉ tiêu của nguồn (tìm tự động theo tên: P/E, P/B, ROE) |
+| `group` | Nhóm chỉ tiêu của nguồn |
+| `itemName` | Tên chỉ tiêu của nguồn |
+| `ratioCode` | Mã tỷ số của nguồn |
+| `reportDate` | Ngày của số liệu |
+| `value` | Giá trị chỉ tiêu (P/E, P/B: lần; ROE: theo cách ghi của nguồn, thường là tỷ lệ) |
+
 ### `gia_ssi`
 
-Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:38:18+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:52:49+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -55,7 +69,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `gia_vndirect`
 
-Đến ngày: 2026-12-17 · từ ngày: 2013-01-02 · lần lưu cuối: 2026-12-18T01:38:18+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2013-01-02 · lần lưu cuối: 2026-12-18T01:52:49+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -87,7 +101,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `khoi_ngoai`
 
-Đến ngày: 2026-12-17 · từ ngày: 2018-08-30 · lần lưu cuối: 2026-12-18T01:38:18+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2018-08-30 · lần lưu cuối: 2026-12-18T01:52:49+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -106,7 +120,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `so_co_phieu`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:38:18+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:52:49+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -124,7 +138,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `su_kien`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:38:18+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:52:49+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -155,7 +169,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `vnindex`
 
-Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:38:18+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:52:49+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
