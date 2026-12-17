@@ -18,7 +18,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `danh_muc_ma`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:14:53+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:38:18+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -40,7 +40,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `gia_ssi`
 
-Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:14:53+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:38:18+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -55,7 +55,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `gia_vndirect`
 
-Đến ngày: 2026-12-17 · từ ngày: 2013-01-02 · lần lưu cuối: 2026-12-18T01:14:53+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2013-01-02 · lần lưu cuối: 2026-12-18T01:38:18+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -87,7 +87,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `khoi_ngoai`
 
-Đến ngày: 2026-12-17 · từ ngày: 2018-08-30 · lần lưu cuối: 2026-12-18T01:14:53+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2018-08-30 · lần lưu cuối: 2026-12-18T01:38:18+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -106,7 +106,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `so_co_phieu`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:14:53+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:38:18+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -124,7 +124,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `su_kien`
 
-Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:14:53+07:00
+Đến ngày: – · từ ngày: – · lần lưu cuối: 2026-12-18T01:38:18+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -155,7 +155,7 @@ Nhánh này lưu **nguyên văn** dữ liệu mà hệ thống tải về mỗi 
 
 ### `vnindex`
 
-Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:14:53+07:00
+Đến ngày: 2026-12-17 · từ ngày: 2000-07-28 · lần lưu cuối: 2026-12-18T01:38:18+07:00
 
 | Trường | Ý nghĩa |
 |---|---|
