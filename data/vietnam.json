@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-01",
+ "cap_nhat": "2026-12-18",
  "gdp": {
   "2016": 6.69,
   "2017": 6.94,
@@ -99,5 +99,16 @@
   "2024": 134,
   "2025": 146
  },
- "tin_dung_gdp_nhnn_nguon": "Tổng tín dụng/GDP theo định nghĩa NHNN (gồm cả doanh nghiệp nhà nước), khác định nghĩa 'tín dụng tư nhân' của World Bank. 2020–2022: Kiểm toán Nhà nước qua VietNamNet (vietnamnet.vn/en/credit-growth-sparks-concerns-2156264.html); 2024: WB qua VCCI; 2025: NHNN qua The Investor. 2023: Chưa tìm thấy."
+ "tin_dung_gdp_nhnn_nguon": "Tổng tín dụng/GDP theo định nghĩa NHNN (gồm cả doanh nghiệp nhà nước), khác định nghĩa 'tín dụng tư nhân' của World Bank. 2020–2022: Kiểm toán Nhà nước qua VietNamNet (vietnamnet.vn/en/credit-growth-sparks-concerns-2156264.html); 2024: WB qua VCCI; 2025: NHNN qua The Investor. 2023: Chưa tìm thấy.",
+ "lai_suat_tiet_kiem_12t": {
+  "gia_tri": 5.4,
+  "don_vi": "%/năm",
+  "ngan_hang": "Vietcombank",
+  "hinh_thuc": "tiền gửi tiết kiệm cá nhân, lĩnh lãi cuối kỳ, kỳ hạn 12 tháng",
+  "ngay_so_lieu": "2026-11-14",
+  "ngay_nhap": "2026-12-18",
+  "nguon": "Simplize, bảng lãi suất Vietcombank cập nhật 14/11/2026",
+  "url": "https://simplize.vn/lai-suat/VIETCOMBANK",
+  "ghi_chu": "Mốc ngân hàng lớn, rủi ro thấp nhất. Cùng thời điểm, nhiều ngân hàng nhỏ niêm yết 6–7%/năm kỳ hạn 12 tháng (tiền gửi trực tuyến). Nhập tay: cập nhật khi Vietcombank đổi biểu lãi suất."
+ }
 }

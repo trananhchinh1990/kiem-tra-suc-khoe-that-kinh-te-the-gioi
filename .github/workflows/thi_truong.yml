@@ -34,3 +34,21 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Luu du lieu tho (moi truong API) vao nhanh du-lieu-tho
+        continue-on-error: true
+        run: |
+          git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin du-lieu-tho >/dev/null 2>&1; then
+            git fetch -q --depth=1 origin du-lieu-tho
+            git worktree add -q --detach "$RUNNER_TEMP/kho" FETCH_HEAD
+          else
+            git worktree add -q --detach "$RUNNER_TEMP/kho"
+            (cd "$RUNNER_TEMP/kho" && git checkout -q --orphan du-lieu-tho && git rm -rqf --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +)
+          fi
+          python3 -I thi_truong/luu_tho.py raw "$RUNNER_TEMP/kho"
+          cd "$RUNNER_TEMP/kho"
+          git add -A
+          if git diff --cached --quiet; then echo "kho: khong co gi moi"; exit 0; fi
+          git commit -q -m "Du lieu tho: $(date -u +%F)"
+          git -c push.negotiate=true push -q origin HEAD:refs/heads/du-lieu-tho
+          du -sh . ; git log --oneline -1

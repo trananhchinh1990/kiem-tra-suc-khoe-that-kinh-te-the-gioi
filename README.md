@@ -18,6 +18,12 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 
 **Mô phỏng 12 tháng (Monte Carlo có điều kiện).** Ghép các đoạn 6 tháng có thật của chỉ số đồng trọng số, chọn theo trạng thái (pha, thanh khoản); tự kiểm tra ngoài mẫu xem kết quả thật có rơi vào vùng 10–90% khoảng 80% số lần không.
 
+**Kiểm chứng sát thực tế (từ 18/12/2026).** Nền kiểm chứng là *chỉ số đầu tư được*: 100 mã HOSE thanh khoản nhất, chia đều tiền đầu mỗi tháng, trừ phí 0,2% mỗi chiều. Mọi bảng lịch sử ghi số đợt độc lập và khoảng tin cậy 90% (lấy mẫu lại theo đợt / theo tháng mua). Tiêu chí mua: lọc thanh khoản ≥ 1 tỷ/phiên, trừ 0,4% phí mua + bán, ngưỡng cổ tức = max(5%, lãi tiết kiệm 12 tháng Vietcombank). Độ lan rộng có thêm bản theo trọng số thanh khoản để so sánh.
+
+**Quy tắc nhận định v1 đóng băng từ 18/12/2026**, chấm điểm bằng nhật ký ghi trực tiếp, xem lại 18/06/2027. Lãi suất, tín dụng, khối ngoại là bối cảnh, chưa vào quy tắc.
+
+**Dữ liệu thô.** Mọi dữ liệu tải về, đủ mọi trường API, được lưu tự động vào nhánh [`du-lieu-tho`](../../tree/du-lieu-tho) (bản gốc theo năm + phần thêm mỗi ngày), kèm từ điển trường trong README của nhánh đó. Script: `thi_truong/luu_tho.py`.
+
 **Nhận định hằng ngày.** Mỗi phiên lưu đúng một nhận định (chạy nhiều lần trong ngày thì giữ lần cuối) vào `data/nhan_dinh.json`; tab Nhận định hiện 90 phiên gần nhất kèm diễn biến 5/20/60 phiên sau đó, và kiểm tra quy tắc nhận định trên toàn bộ lịch sử từ 2015.
 
 **Nguồn dữ liệu.** Tab riêng liệt kê từng nguồn, cách lấy (tự động / thủ công) và độ tin cậy đo bằng đối chiếu chéo mỗi ngày (giá VNDirect–SSI, cổ tức với bước nhảy giá, VN-Index hai nguồn, chỉ số vốn hóa dựng lại với VN-Index). Phần thủ công duy nhất: `data/vietnam.json`.
