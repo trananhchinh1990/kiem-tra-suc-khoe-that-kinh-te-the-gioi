@@ -23,7 +23,7 @@ jobs:
       - run: python3 -I thi_truong/tinh.py raw
       - name: Commit du lieu (lay ban moi nhat roi ghi de, thu lai 3 lan; nhat ky nhan dinh giu lan cuoi moi phien)
         run: |
-          git config user.name "dashboard-bot"; git config user.email "bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp data/thi_truong.json data/nhan_dinh.json "$RUNNER_TEMP/"
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
