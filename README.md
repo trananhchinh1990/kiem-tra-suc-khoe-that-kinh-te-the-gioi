@@ -37,7 +37,8 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 - **Bản v2 chạy ngầm** (khai báo 18/12/2026): thêm chỉ báo hồi lan rộng, chấm điểm song song với v1.
 - **Kiểm tra giải ngân dần** (một lần / 6 / 12 tháng khi vào pha xấu) trên chỉ số đầu tư được.
 - **Mô phỏng** tự chọn cách khớp có sai số ngoài mẫu thấp nhất mỗi ngày.
-- **Cảnh báo GitHub issue** khi nhận định đổi hoặc dữ liệu bất thường; **tác vụ hằng tháng** đề xuất cập nhật lãi suất và số vĩ mô bằng pull request.
+- **Cảnh báo GitHub issue** khi nhận định đổi hoặc dữ liệu bất thường.
+- **Cập nhật số thủ công bằng dòng lệnh** (bạn tự chạy, không tốn token): xem mục "Cập nhật tay" bên dưới.
 - Trang **Tóm tắt** mặc định: 4 con số + 3 điều nên biết.
 
 **Giao diện.** Tổng quan dạng đèn tín hiệu ở đầu trang; dùng tốt trên máy tính, máy tính bảng và điện thoại (biểu đồ vẽ theo bề rộng thật của màn hình); mọi biểu đồ chọn được khung Ngày / Tuần / Tháng / Năm và khoảng 1, 3, 5, 10 năm hoặc tất cả; phần Abstract ở chân trang mô tả cách đánh giá.
@@ -61,6 +62,16 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 - `.github/workflows/update.yml`: World Bank mỗi ngày.
 
 Chạy tay: `python3 thi_truong/tai_du_lieu.py raw && python3 thi_truong/tinh.py raw` (cần pandas, numpy).
+
+## Cập nhật tay (lãi suất, GDP, tín dụng, điện, ICOR)
+```bash
+python3 thi_truong/cap_nhat_tay.py xem        # số hiện tại, bao lâu chưa cập nhật, trang cần kiểm
+python3 thi_truong/cap_nhat_tay.py thu-lay    # thử đọc lãi suất Vietcombank để đối chiếu (chỉ in, không ghi)
+python3 thi_truong/cap_nhat_tay.py lai-suat 5.2 --ngay 2027-01-02 --nguon "Vietcombank, biểu lãi suất 02/01/2027" --git
+python3 thi_truong/cap_nhat_tay.py so gdp 2026 8.95 --nguon "Cục Thống kê, thông cáo 06/01/2027" --git
+```
+`--git` tự add/commit/push; bỏ đi nếu muốn tự commit. Mỗi lần ghi lưu giá trị cũ → mới và nguồn vào `lich_su_sua` trong `data/vietnam.json`.
+Muốn Claude tìm số giúp (tốn token, chỉ khi bạn gõ): `claude -p "$(cat thi_truong/nhac_cap_nhat_prompt.md)"`; lời nhắc chỉ in bảng và dòng lệnh để bạn tự chạy, không sửa file.
 
 ## Giới hạn đã biết
 - P/E, P/B, ROE phụ thuộc việc tìm được mã chỉ tiêu của VNDirect; nếu nguồn không trả về thì cột để trống, không ước lượng.
