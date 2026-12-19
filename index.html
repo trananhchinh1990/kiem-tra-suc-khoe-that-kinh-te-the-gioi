@@ -59,6 +59,7 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--acc);font-size:14px;f
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;cursor:pointer}
 .chip.on{background:var(--bad);border-color:var(--bad);color:#fff}.chip small{opacity:.75}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}.kpi{background:var(--soft);border-radius:10px;padding:10px 12px}.kpi b{display:block;font-size:24px}.kpi span{font-size:13px;color:var(--ink2)}
+.btn-cn{display:inline-block;margin-left:4px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;color:var(--acc);text-decoration:none;font-size:13px;white-space:nowrap}.btn-cn:hover{background:var(--soft)}
 .warnbox{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:8px}
 footer{color:var(--mut);font-size:12.5px;margin-top:10px}
 .strip{display:flex;gap:2px;flex-wrap:wrap;margin:8px 0}.strip i{flex:1 0 6px;max-width:12px;height:22px;border-radius:2px}
@@ -650,6 +651,20 @@ function renderV2(){const N=D.nhan_dinh||{},Q=N.quy_tac_v2,C=N.cham_diem_truc_ti
  (L&&L.tong_ket_v2?`<h3>Trên lịch sử (chỉ là dấu hiệu, v2 khác v1 ở ${L.so_ngay_v2_khac_v1} phiên)</h3><div class="tw"><table><tr><th class="l">Nhận định</th><th>v1: phiên · đợt · sau 120 phiên</th><th>v2: phiên · đợt · sau 120 phiên</th></tr>`+L.tong_ket.map((a,i)=>{const b=L.tong_ket_v2[i];return `<tr><td class="l"><span class="dot c-${a.ma}"></span>${NDT[a.ma]}</td><td>${nf(a.so_ngay)} · ${a.so_dot} · ${o(a.sau_120["trung_vi_%"])}</td><td>${nf(b.so_ngay)} · ${b.so_dot} · ${o(b.sau_120["trung_vi_%"])}</td></tr>`}).join("")+`</table></div><div class="note">Chỉ báo hồi lan rộng hiếm khi bật khi thị trường đang ở pha xấu, nên trên lịch sử v2 gần như trùng v1. Giá trị thật của nó (báo thoát pha sớm hơn hay không) chỉ thấy được khi pha hiện tại kết thúc.</div>`:"")+
  (C?`<h3>Chấm điểm trực tiếp v2 (từ ${dmy(C.tu)}: ${C.so_phien} phiên)</h3><div class="tw"><table><tr><th class="l">Nhận định v2</th><th>Số phiên</th><th>Sau 20</th><th>Sau 60</th><th>Sau 120</th></tr>`+C.theo_nhan_dinh.map(r=>`<tr><td class="l"><span class="dot c-${r.ma}"></span>${NDT[r.ma]}</td><td>${r.so_phien}</td>${[20,60,120].map(n=>`<td>${r["sau_"+n].so_co_ket_qua} / ${o(r["sau_"+n]["trung_vi_%"])}</td>`).join("")}</tr>`).join("")+`</table></div>`:"")}
 
+/* ---------------- Dòng trạng thái + nút chạy cập nhật ---------------- */
+const WF="https://github.com/trananhchinh1990/kiem-tra-suc-khoe-that-kinh-te-the-gioi/actions/workflows/thi_truong.yml";
+function trangThai(j){
+ // gio Viet Nam (UTC+7), khong phu thuoc mui gio may xem
+ const vn=new Date(Date.now()+7*3600e3),iso=d=>d.toISOString().slice(0,10),thuTu=d=>d.getUTCDay(),phut=vn.getUTCHours()*60+vn.getUTCMinutes();
+ const lui=d=>{d=new Date(d);do d.setUTCDate(d.getUTCDate()-1);while(thuTu(d)==0||thuTu(d)==6);return d};
+ const toi=d=>{d=new Date(d);do d.setUTCDate(d.getUTCDate()+1);while(thuTu(d)==0||thuTu(d)==6);return d};
+ const ngayLe=thuTu(vn)==0||thuTu(vn)==6,daQua=!ngayLe&&phut>=17*60+40;
+ const canCo=iso(daQua?vn:lui(vn)),tiep=daQua||ngayLe?toi(vn):vn;
+ const cham=j.ngay_du_lieu<canCo;
+ const lich=iso(tiep)==iso(vn)?"17:40 hôm nay":"17:40 "+["CN","T2","T3","T4","T5","T6","T7"][thuTu(tiep)]+" "+dmy(iso(tiep)).slice(0,5);
+ return `<span class="${cham?"neg":""}">Dữ liệu đến phiên <b>${dmy(j.ngay_du_lieu)}</b>${cham?` · <b>đang chậm</b>: lẽ ra đã có phiên ${dmy(canCo)} (trừ khi đó là ngày nghỉ lễ)`:""}</span> · tính lúc ${new Date(j.cap_nhat).toLocaleString("vi-VN")}${j.so_loi_tai?` · <span class="neg">${j.so_loi_tai} lỗi khi tải</span>`:""} · lần cập nhật tự động tiếp theo: ${lich} `+
+  `<a class="btn-cn" href="${WF}" target="_blank" rel="noopener" title="Mở trang workflow trên GitHub. Bấm nút xanh 'Run workflow' (chỉ chủ repo bấm được), khoảng 10–12 phút sau tải lại trang này.">↻ Chạy cập nhật ngay</a>`}
+
 /* ---------------- Điều khiển ---------------- */
 function drawCharts(){if(!D)return;if(TAB=="nd"&&NK)renderND();if(TAB=="pha"){renderPhaCharts();renderMeoChart();renderLechChart()}if(TAB=="mc")renderMC();if(TAB=="tk")renderTKCharts()}
 function setTab(t){TAB=t;$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));["tt","nd","pha","tk","ds","kt","mc","ng"].forEach(id=>$("#"+id).style.display=id==t?"":"none");$("#ov").style.display="none";$("#verdict").style.display=t=="tt"?"":"none";
@@ -667,7 +682,7 @@ $$("#rg button").forEach(b=>b.onclick=()=>{RG=+b.dataset.v;$$("#rg button").forE
  TAB=["tt","nd","pha","tk","ds","kt","mc","ng"].includes(h[0])?h[0]:"tt"})();
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawCharts,200)});
 fetch("data/thi_truong.json?"+Date.now()).then(r=>r.json()).then(j=>{D=j;
- $("#asof").innerHTML=`Dữ liệu thị trường đến ngày <b>${dmy(j.ngay_du_lieu)}</b> · tính lúc ${new Date(j.cap_nhat).toLocaleString("vi-VN")}${j.so_loi_tai?` · <span class="neg">${j.so_loi_tai} lỗi khi tải</span>`:""}`;
+ $("#asof").innerHTML=trangThai(j);
  renderOV();renderPhaCards();renderMeoStatic();renderTKCard();renderDS();renderDSStatic();renderNguon();renderSV();renderLech();renderGD();renderGN();renderTT();renderAbs();setTab(TAB);
  renderNDThem();fetch("data/nhan_dinh.json?"+Date.now()).then(r=>r.json()).then(n=>{NK=n;renderND();renderV2()}).catch(e=>{$("#nd-bang").innerHTML=`<tr><td class="neg">Chưa có nhật ký nhận định (${e}).</td></tr>`})})
  .catch(e=>{$("#verdict").innerHTML=`<span class="neg">Không tải được data/thi_truong.json (${e}).</span>`;console.error(e)});
