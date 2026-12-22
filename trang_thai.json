@@ -1,44 +1,44 @@
 {
  "bo": {
   "danh_muc_ma": {
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
    "so_dong_lan_cuoi": 1975
   },
   "dinh_gia": {
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
    "so_dong_lan_cuoi": 1288
   },
   "gia_ssi": {
-   "den_ngay": "2026-12-21",
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
-   "so_dong_lan_cuoi": 0,
+   "den_ngay": "2026-12-22",
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
+   "so_dong_lan_cuoi": 385,
    "tu_ngay": "2000-07-28"
   },
   "gia_vndirect": {
-   "den_ngay": "2026-12-21",
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
-   "so_dong_lan_cuoi": 0,
+   "den_ngay": "2026-12-22",
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
+   "so_dong_lan_cuoi": 476,
    "tu_ngay": "2013-01-02"
   },
   "khoi_ngoai": {
-   "den_ngay": "2026-12-21",
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
-   "so_dong_lan_cuoi": 0,
+   "den_ngay": "2026-12-22",
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
+   "so_dong_lan_cuoi": 412,
    "tu_ngay": "2018-08-30"
   },
   "so_co_phieu": {
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
    "so_dong_lan_cuoi": 440
   },
   "su_kien": {
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
-   "so_dong_lan_cuoi": 2,
-   "tong_ban_ghi_nguon": 27528
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
+   "so_dong_lan_cuoi": 28,
+   "tong_ban_ghi_nguon": 27532
   },
   "vnindex": {
-   "den_ngay": "2026-12-21",
-   "lan_cuoi": "2026-12-22T14:48:54+07:00",
-   "so_dong_lan_cuoi": 0,
+   "den_ngay": "2026-12-22",
+   "lan_cuoi": "2026-12-23T00:51:42+07:00",
+   "so_dong_lan_cuoi": 2,
    "tu_ngay": "2000-07-28"
   }
  },
@@ -253,6 +253,13 @@
    "lan_dau": false,
    "luc": "2026-12-22T14:48:54+07:00",
    "phien_da_dong_den": "2026-12-21",
+   "so_loi_tai": 0
+  },
+  {
+   "ghi_chu": [],
+   "lan_dau": false,
+   "luc": "2026-12-23T00:51:42+07:00",
+   "phien_da_dong_den": "2026-12-22",
    "so_loi_tai": 0
   }
  ]
