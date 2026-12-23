@@ -1,0 +1,289 @@
+{
+ "tai_luc": "2026-12-23T04:21:04+00:00",
+ "nguon": {
+  "fred_GDPC1": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
+   "ok": true,
+   "so_dong": 319,
+   "cot": [
+    "observation_date",
+    "GDPC1"
+   ]
+  },
+  "fred_INDPRO": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=INDPRO",
+   "ok": true,
+   "so_dong": 1295,
+   "cot": [
+    "observation_date",
+    "INDPRO"
+   ]
+  },
+  "fred_PCEC96": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEC96",
+   "ok": true,
+   "so_dong": 238,
+   "cot": [
+    "observation_date",
+    "PCEC96"
+   ]
+  },
+  "fred_SAHMREALTIME": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SAHMREALTIME",
+   "ok": true,
+   "so_dong": 804,
+   "cot": [
+    "observation_date",
+    "SAHMREALTIME"
+   ]
+  },
+  "fred_ICSA": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
+   "ok": true,
+   "so_dong": 3128,
+   "cot": [
+    "observation_date",
+    "ICSA"
+   ]
+  },
+  "fred_CPIAUCSL": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL",
+   "ok": true,
+   "so_dong": 959,
+   "cot": [
+    "observation_date",
+    "CPIAUCSL"
+   ]
+  },
+  "fred_CP0000EZ19M086NEST": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP0000EZ19M086NEST",
+   "ok": true,
+   "so_dong": 360,
+   "cot": [
+    "observation_date",
+    "CP0000EZ19M086NEST"
+   ]
+  },
+  "fred_T10Y3M": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
+   "ok": true,
+   "so_dong": 11732,
+   "cot": [
+    "observation_date",
+    "T10Y3M"
+   ]
+  },
+  "fred_DFII10": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
+   "ok": true,
+   "so_dong": 6253,
+   "cot": [
+    "observation_date",
+    "DFII10"
+   ]
+  },
+  "fred_DTWEXBGS": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+   "ok": true,
+   "so_dong": 5470,
+   "cot": [
+    "observation_date",
+    "DTWEXBGS"
+   ]
+  },
+  "fred_NFCI": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
+   "ok": true,
+   "so_dong": 2919,
+   "cot": [
+    "observation_date",
+    "NFCI"
+   ]
+  },
+  "fred_BAA10Y": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
+   "ok": true,
+   "so_dong": 10688,
+   "cot": [
+    "observation_date",
+    "BAA10Y"
+   ]
+  },
+  "fred_VIXCLS": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
+   "ok": true,
+   "so_dong": 9645,
+   "cot": [
+    "observation_date",
+    "VIXCLS"
+   ]
+  },
+  "fred_DCOILBRENTEU": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
+   "ok": true,
+   "so_dong": 10325,
+   "cot": [
+    "observation_date",
+    "DCOILBRENTEU"
+   ]
+  },
+  "fred_PCOPPUSDM": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCOPPUSDM",
+   "ok": true,
+   "so_dong": 419,
+   "cot": [
+    "observation_date",
+    "PCOPPUSDM"
+   ]
+  },
+  "fred_PFOODINDEXM": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PFOODINDEXM",
+   "ok": true,
+   "so_dong": 419,
+   "cot": [
+    "observation_date",
+    "PFOODINDEXM"
+   ]
+  },
+  "fred_USREC": {
+   "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
+   "ok": true,
+   "so_dong": 2064,
+   "cot": [
+    "observation_date",
+    "USREC"
+   ]
+  },
+  "bis_lai_suat": {
+   "url": "https://stats.bis.org/api/v1/data/WS_CBPOL/M..?format=csv&startPeriod=1999-01",
+   "ok": true,
+   "so_dong": 12911,
+   "cot": [
+    "FREQ",
+    "REF_AREA",
+    "UNIT_MEASURE",
+    "UNIT_MULT",
+    "TIME_FORMAT",
+    "COMPILATION",
+    "DECIMALS",
+    "SOURCE_REF",
+    "SUPP_INFO_BREAKS",
+    "TITLE",
+    "TIME_PERIOD",
+    "OBS_VALUE",
+    "OBS_STATUS",
+    "OBS_CONF",
+    "OBS_PRE_BREAK"
+   ]
+  },
+  "bis_lam_phat": {
+   "url": "https://stats.bis.org/api/v1/data/WS_LONG_CPI/M..771?format=csv&startPeriod=1999-01",
+   "ok": true,
+   "so_dong": 20648,
+   "cot": [
+    "FREQ",
+    "REF_AREA",
+    "UNIT_MEASURE",
+    "UNIT_MULT",
+    "TIME_FORMAT",
+    "BREAKS",
+    "COVERAGE",
+    "DECIMALS",
+    "TITLE_TS",
+    "TIME_PERIOD",
+    "OBS_VALUE",
+    "OBS_CONF",
+    "OBS_PRE_BREAK",
+    "OBS_STATUS"
+   ]
+  },
+  "bis_no": {
+   "url": "https://stats.bis.org/api/v1/data/WS_TC/Q.US+CN+XM+JP+GB+KR+IN+TH+MY+ID+DE+BR+MX+TR+PH+5A+5R+4T.C+P+G+H+N.A.M.770.A?format=csv&startPeriod=1999-Q1",
+   "ok": true,
+   "so_dong": 8054,
+   "cot": [
+    "FREQ",
+    "BORROWERS_CTY",
+    "TC_BORROWERS",
+    "TC_LENDERS",
+    "VALUATION",
+    "UNIT_TYPE",
+    "TC_ADJUST",
+    "COLLECTION",
+    "DECIMALS",
+    "UNIT_MULT",
+    "UNIT_MEASURE",
+    "TITLE_TS",
+    "TIME_PERIOD",
+    "OBS_VALUE",
+    "OBS_STATUS",
+    "OBS_PRE_BREAK",
+    "OBS_CONF"
+   ]
+  },
+  "bis_chenh_tin_dung": {
+   "url": "https://stats.bis.org/api/v1/data/WS_CREDIT_GAP/Q..P.A.C?format=csv&startPeriod=1999-Q1",
+   "ok": true,
+   "so_dong": 4641,
+   "cot": [
+    "FREQ",
+    "BORROWERS_CTY",
+    "TC_BORROWERS",
+    "TC_LENDERS",
+    "CG_DTYPE",
+    "COLLECTION",
+    "DECIMALS",
+    "UNIT_MEASURE",
+    "UNIT_MULT",
+    "TIME_FORMAT",
+    "TITLE_TS",
+    "TIME_PERIOD",
+    "OBS_VALUE",
+    "OBS_STATUS",
+    "OBS_CONF",
+    "OBS_PRE_BREAK"
+   ]
+  },
+  "oecd_cli": {
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.LI...AA...H?startPeriod=1999-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+   "ok": true,
+   "so_dong": 7370,
+   "cot": [
+    "STRUCTURE",
+    "STRUCTURE_ID",
+    "STRUCTURE_NAME",
+    "ACTION",
+    "REF_AREA",
+    "Reference area",
+    "FREQ",
+    "Frequency of observation",
+    "MEASURE",
+    "Measure",
+    "UNIT_MEASURE",
+    "Unit of measure",
+    "ACTIVITY",
+    "Economic activity",
+    "ADJUSTMENT",
+    "Adjustment",
+    "TRANSFORMATION",
+    "Transformation",
+    "TIME_HORIZ",
+    "Time horizon",
+    "METHODOLOGY",
+    "Calculation methodology",
+    "TIME_PERIOD",
+    "Time period",
+    "OBS_VALUE",
+    "Observation value",
+    "OBS_STATUS",
+    "Observation status",
+    "UNIT_MULT",
+    "Unit multiplier",
+    "DECIMALS",
+    "Decimals",
+    "BASE_PER",
+    "Base period"
+   ]
+  }
+ }
+}
