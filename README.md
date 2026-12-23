@@ -1,6 +1,34 @@
-# Thực chiến: pha thị trường → thanh khoản → vùng giải ngân
+# Kiểm tra sức khỏe thật: kinh tế thế giới và chứng khoán Việt Nam
 
-Dashboard tĩnh, chạy miễn phí trên GitHub Pages. Đi theo đúng thứ tự ra quyết định đầu tư:
+Dashboard tĩnh trên GitHub Pages, gồm **hai nhánh tách riêng**. Nút ở đầu trang chuyển qua lại; trang chủ mở lại nhánh xem lần trước (lần đầu: nhánh 1).
+
+| | Nhánh 1 · Kinh tế thế giới | Nhánh 2 · Chứng khoán Việt Nam |
+|---|---|---|
+| Trang | `the-gioi.html` | `viet-nam.html` |
+| Mã xử lý | `the_gioi/` | `thi_truong/` |
+| Kết quả | `data/the_gioi.json`, `data/world.json` | `data/thi_truong.json`, `data/nhan_dinh.json`, `data/vietnam.json` |
+| Lịch tự chạy | `the_gioi.yml`: 09:17 mỗi ngày | `thi_truong.yml`: 17:40 ngày giao dịch |
+| Nguồn | FRED, OECD, BIS, World Bank | VNDirect, SSI, DNSE, số chính thức nhập tay |
+
+Dùng chung: `chung/giao-dien.css`, `chung/chung.js` (biểu đồ, sáng/tối). `index.html` chỉ chuyển hướng. Dữ liệu gốc của cả hai nhánh nằm ở nhánh git `du-lieu-tho`.
+
+# Nhánh 1 · Kinh tế thế giới
+
+25 chỉ báo trong 7 nhóm: tăng trưởng, việc làm, lạm phát, tiền tệ và lãi suất, căng thẳng tài chính, nợ tăng nóng, hàng hóa.
+
+1. Mỗi chỉ báo so với ngưỡng cố định: xanh 0, vàng 50, đỏ 100. Ngưỡng và tỷ lệ thời gian từng đỏ ghi ngay trên trang; khai báo trong `DS` của `the_gioi/tinh.py`.
+2. Điểm nhóm = trung bình các chỉ báo. **Điểm yếu** = trung bình 7 nhóm, nặng như nhau.
+3. "Yếu" khi điểm trong 20% tháng cao nhất từ 2000, "khỏe" khi trong 20% thấp nhất.
+
+Chỉ dùng số đã công bố, không dùng dự báo, không nhập tay. Nguồn lỗi thì giữ số cũ và ghi rõ.
+
+**Giới hạn.** Lịch sử dùng số đã sửa lại sau này. Nhiều chỉ báo là của Mỹ. Từ 2000 chỉ có 3 đợt suy thoái Mỹ, nên điểm này mô tả hiện tại, không phải công cụ dự báo.
+
+Chạy tay: `python3 the_gioi/world_bank.py && python3 the_gioi/tai_du_lieu.py raw_tg && python3 the_gioi/tinh.py raw_tg` (cần pandas, numpy).
+
+# Nhánh 2 · Chứng khoán Việt Nam
+
+Đi theo đúng thứ tự ra quyết định đầu tư:
 
 1. **Pha thị trường.** Đo bằng hai cách đặt cạnh nhau:
    - **VN-Index** (giá cuối tháng): pha xấu bắt đầu khi giảm 20% từ đỉnh, kết thúc khi hồi 20% từ đáy.
@@ -53,13 +81,13 @@ Chỉ dùng số liệu thật có nguồn và phép tính cơ bản (đếm, t�
 | `thi_truong/tu_kho.py` | Dựng lại `raw/` từ nhánh `du-lieu-tho`, không cần gọi API: `python3 thi_truong/tu_kho.py <kho> raw` |
 | `thi_truong/canh_bao.py` | So kết quả mới với lần trước, viết nội dung GitHub issue khi nhận định đổi / dữ liệu bất thường |
 | `thi_truong/vnindex_thang_luu.json` | VN-Index cuối tháng từ 2000 (bản lưu; từ 2017-08 được ghi đè bằng số tải mới) |
-| `fetch_data.py` | World Bank → `data/world.json` |
+| `the_gioi/world_bank.py` | World Bank → `data/world.json` |
 | `data/vietnam.json` | Số chính thức Việt Nam, sửa tay khi có số mới (ô trống = chưa tìm thấy) |
-| `index.html` | Giao diện |
+| `viet-nam.html` | Giao diện |
 
 ## Tự động
 - `.github/workflows/thi_truong.yml`: 17:40 giờ Việt Nam mỗi ngày giao dịch, tải dữ liệu và ghi `data/thi_truong.json`.
-- `.github/workflows/update.yml`: World Bank mỗi ngày.
+- `.github/workflows/the_gioi.yml`: nhánh 1 và World Bank, 09:17 mỗi ngày.
 
 Chạy tay: `python3 thi_truong/tai_du_lieu.py raw && python3 thi_truong/tinh.py raw` (cần pandas, numpy).
 

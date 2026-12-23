@@ -1,0 +1,49 @@
+name: Kinh te the gioi
+on:
+  schedule: [{cron: "17 2 * * *"}]   # moi ngay 09:17 gio Viet Nam
+  push:
+    branches: [main]
+    paths: ["the_gioi/*.py", ".github/workflows/the_gioi.yml"]
+  workflow_dispatch: {}
+permissions: {contents: write}
+concurrency: {group: the-gioi, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pandas numpy
+      - run: python3 -I the_gioi/world_bank.py   # nguon phu theo nam; loi thi giu so cu
+        continue-on-error: true
+      - run: python3 -I the_gioi/tai_du_lieu.py raw_tg
+      - run: python3 -I the_gioi/tinh.py raw_tg
+      - name: Commit du lieu
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/world.json data/the_gioi.json "$RUNNER_TEMP/"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/world.json" "$RUNNER_TEMP/the_gioi.json" data/
+            git add data/world.json data/the_gioi.json
+            if git diff --cached --quiet; then echo "khong doi"; exit 0; fi
+            git commit -q -m "The gioi: cap nhat du lieu" && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+      - name: Luu du lieu goc (moi truong) vao nhanh du-lieu-tho, thu muc the_gioi
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            rm -rf "$RUNNER_TEMP/kho"; git worktree prune
+            git fetch -q --depth=1 origin du-lieu-tho && git worktree add -q --detach "$RUNNER_TEMP/kho" FETCH_HEAD
+            mkdir -p "$RUNNER_TEMP/kho/the_gioi"; cp raw_tg/*.csv raw_tg/meta.json the_gioi/TRUONG.md "$RUNNER_TEMP/kho/the_gioi/"
+            cd "$RUNNER_TEMP/kho"; git add -A the_gioi
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "The gioi - du lieu goc: $(date -u +%F)"
+            if git push -q origin HEAD:refs/heads/du-lieu-tho; then git log --oneline -1; exit 0; fi
+            cd "$GITHUB_WORKSPACE"; sleep 15
+          done
+          exit 1

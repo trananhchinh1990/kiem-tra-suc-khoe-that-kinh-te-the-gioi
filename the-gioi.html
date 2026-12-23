@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinh tế thế giới · Kiểm tra sức khỏe thật</title>
+<meta name="description" content="Sức khỏe kinh tế thế giới bằng số liệu thật: tăng trưởng, việc làm, lạm phát, lãi suất, căng thẳng tài chính, nợ, hàng hóa. Nguồn FRED, OECD, BIS, World Bank.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kinh tế thế giới · Kiểm tra sức khỏe thật">
+<meta property="og:description" content="25 chỉ báo thật từ FRED, OECD, BIS: chỗ nào ổn, chỗ nào đang xấu đi.">
+<meta property="og:image" content="https://trananhchinh1990.github.io/kiem-tra-suc-khoe-that-kinh-te-the-gioi/og.png">
+<meta property="og:url" content="https://trananhchinh1990.github.io/kiem-tra-suc-khoe-that-kinh-te-the-gioi/the-gioi.html">
+<meta name="theme-color" content="#f5f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="og.png">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="chung/giao-dien.css">
+<style>
+.nhomg{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin:0 0 14px}
+.nhomg button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mut);border-radius:12px;padding:10px 12px}
+.nhomg button:hover{background:var(--soft)}.nhomg button:focus-visible{outline:3px solid var(--acc)}
+.nhomg .n0{border-top-color:var(--good)}.nhomg .n1{border-top-color:var(--warn)}.nhomg .n2{border-top-color:var(--bad)}
+.nhomg span{display:block;font-size:13px;color:var(--ink2)}.nhomg b{display:block;font-size:18px}
+#t-cb tr[data-id]{cursor:pointer}#t-cb tr.nh td{background:var(--soft);font-weight:600;text-align:left}#t-cb tr.sel td{background:var(--soft)}
+#t-cb td:first-child{white-space:normal;min-width:170px}#t-cb td:first-child button{all:unset;cursor:pointer;color:var(--acc)}#t-cb td:first-child button:focus-visible{outline:2px solid var(--acc)}
+.ds{margin:6px 0;padding-left:18px}.ds li{margin:5px 0}.ngay{color:var(--mut);font-size:12.5px}
+#n-chips .chip.on{background:var(--soft);color:var(--ink);border-color:var(--ink2);font-weight:600}#n-chips .chip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body data-nhanh="the-gioi">
+<div class="wrap">
+<nav class="nhanh" aria-label="Chọn nhánh">
+ <a href="the-gioi.html" class="on" aria-current="page"><b>1 · Kinh tế thế giới</b><small>Tăng trưởng, lạm phát, lãi suất, nợ</small></a>
+ <a href="viet-nam.html"><b>2 · Chứng khoán Việt Nam</b><small>Pha thị trường, thanh khoản, danh sách mua</small></a>
+</nav>
+<header>
+ <button class="btn theme" id="theme" title="Đổi giao diện sáng / tối"></button>
+ <h1 style="padding-right:150px">Kinh tế thế giới đang khỏe hay yếu?</h1>
+ <div class="sub">Mỗi chỉ báo có ngưỡng xanh, vàng, đỏ khai báo sẵn. Chỉ dùng số đã công bố, không dùng dự báo.</div>
+ <div class="sub" id="asof">Đang tải số liệu…</div>
+</header>
+
+<div class="bar">
+ <div class="seg tabs" id="tabs"><button data-t="tt" class="on">Tóm tắt</button><button data-t="cb">Từng chỉ báo</button><button data-t="nuoc">So sánh các nước</button><button data-t="ng">Nguồn và cách tính</button></div>
+ <div class="tf" id="tfbox"><span class="lb">Khoảng</span><div class="seg" id="rg"><button data-v="3">3 năm</button><button data-v="5">5 năm</button><button data-v="10">10 năm</button><button data-v="0" class="on">Từ 2000</button></div></div>
+</div>
+
+<section id="tt">
+ <div class="verdict" id="verdict" style="margin-top:0">Đang tải số liệu…</div>
+ <div class="nhomg" id="nhom"></div>
+ <div class="grid">
+  <div class="card"><h2>Đang ở mức đỏ</h2><div id="do"></div></div>
+  <div class="card"><h2>Đổi màu trong 6 tháng qua</h2><div id="doi"></div></div>
+ </div>
+ <div class="card"><h2>Điểm yếu từ năm 2000</h2>
+  <div class="note">0 là mọi nhóm đều xanh, 100 là mọi nhóm đều đỏ. Trên đường đứt đỏ là yếu, dưới đường đứt xanh là khỏe. Vùng tô là lúc Mỹ suy thoái (theo NBER).</div>
+  <svg class="chart" id="g-diem"></svg><div class="say" id="diem-say"></div></div>
+ <div class="card"><h2>Điểm này báo trước được suy thoái không?</h2><div class="tw" id="dc"></div><div class="note" id="dc-note"></div></div>
+</section>
+
+<section id="cb" style="display:none">
+ <div class="card" id="cb-ct"><h2 id="cb-ten"></h2><div class="note" id="cb-mt"></div><svg class="chart" id="g-cb"></svg><div class="note" id="cb-qt"></div></div>
+ <div class="card"><h2>Tất cả chỉ báo</h2><div class="note">Bấm vào tên để xem biểu đồ. "Cao hơn % lịch sử" so với chính nó từ năm 2000 (hoặc từ khi có số).</div><div class="tw"><table id="t-cb"></table></div></div>
+</section>
+
+<section id="nuoc" style="display:none">
+ <div class="card"><h2 id="n-ten">So sánh theo thời gian</h2>
+  <div class="filters"><label>Chỉ tiêu <select id="n-ct"><option value="cli">Chỉ báo dẫn dắt (OECD)</option><option value="lam_phat">Lạm phát (% so cùng kỳ)</option><option value="lai_suat">Lãi suất điều hành (%)</option><option value="no">Tổng nợ ngoài khu vực tài chính (% GDP)</option></select></label></div>
+  <div class="chips" id="n-chips"></div><svg class="chart" id="g-n"></svg><div class="note" id="n-note"></div></div>
+ <div class="card"><h2>Số mới nhất từng nước</h2><div class="note">Trống là nguồn không có số cho nước đó. Việt Nam không có trong bộ dữ liệu tháng của OECD và BIS, nên chỉ có số năm của World Bank.</div><div class="tw"><table id="t-n"></table></div></div>
+</section>
+
+<section id="ng" style="display:none">
+ <div class="card"><h2>Cách tính</h2><ol style="padding-left:20px">
+  <li><b>Từng chỉ báo.</b> So số mới nhất với ngưỡng cố định: xanh 0 điểm, vàng 50, đỏ 100. Ngưỡng Sahm và ngưỡng tín dụng nóng lấy từ mốc của người lập ra; các ngưỡng còn lại do dashboard này chọn. Tab "Từng chỉ báo" ghi rõ mỗi ngưỡng và tỷ lệ thời gian nó từng đỏ.</li>
+  <li><b>Nợ tăng nóng</b> đo nợ tư nhân có tăng nhanh hơn xu hướng của chính nước đó không, không đo nợ nhiều hay ít. Mức nợ so với GDP xem ở tab "So sánh các nước".</li>
+  <li><b>Từng nhóm.</b> Trung bình điểm các chỉ báo trong nhóm. Dưới 34 là ổn, 34–66 là cần chú ý, trên 66 là xấu.</li>
+  <li><b>Tổng hợp.</b> Trung bình bảy nhóm, mỗi nhóm nặng như nhau, để nhóm nhiều chỉ báo không lấn át. Thế giới "yếu" khi điểm nằm trong 20% tháng cao nhất từ 2000, "khỏe" khi nằm trong 20% thấp nhất.</li>
+  <li><b>Độ trễ.</b> Mỗi chỉ báo dùng số công bố gần nhất. Số quá cũ (theo tháng: hơn 4 tháng; theo quý: hơn 10 tháng sau ngày cuối kỳ) bị loại khỏi điểm.</li>
+  <li><b>Giới hạn.</b> Lịch sử tính trên số đã được sửa lại sau này, nên đẹp hơn những gì biết được lúc đó. Nhiều chỉ báo là của Mỹ vì Mỹ có số nhanh và dài nhất. Dữ liệu từ 2000 chỉ có 3 đợt suy thoái Mỹ, quá ít để tính xác suất.</li></ol></div>
+ <div class="card"><h2>Nguồn dữ liệu</h2><div class="note">Tất cả lấy tự động mỗi ngày, không có số nhập tay. Nguồn nào lỗi thì giữ số cũ và ghi rõ, không ước lượng.</div><div class="tw"><table class="src" id="t-ng"></table></div></div>
+</section>
+
+<footer id="foot"></footer>
+</div>
+<div class="tip" id="tip"></div>
+<script src="chung/chung.js"></script>
+<script>
+const REPO="https://github.com/trananhchinh1990/kiem-tra-suc-khoe-that-kinh-te-the-gioi",TABS=["tt","cb","nuoc","ng"];
+const TT=[["b-good","Xanh"],["b-warn","Vàng"],["b-bad","Đỏ"]],MUC=d=>d==null?null:d<34?0:d<=66?1:2,TENMUC=["Ổn","Cần chú ý","Xấu"];
+const MAU=["#0b7fc4","#d1495b","#c58a00","#2a9d8f","#7b61c4","#8a6d3b"];
+let J=null,TAB="tt",RG=0,CB="cli_g20",NCT="cli",NSEL=["USA","CHN","JPN","EMU"];
+const cb=id=>J.chi_bao.find(c=>c.id==id),so=(c,v)=>v==null?"–":nf(v,c.so_le),kyhan=s=>s.length>7?dmy(s):ym(s);
+const dv=c=>c.don_vi.startsWith("%")?"%":"",sv=(c,v)=>v==null?"–":((c.don_vi.includes("cùng kỳ")||c.id=="that_chat")&&v>0?"+":"")+so(c,v)+dv(c);
+const bd=t=>t==null?'<span class="badge" style="background:var(--soft)">Số cũ</span>':`<span class="badge ${TT[t][0]}">${TT[t][1]}</span>`;
+const cat=(t,v)=>{if(!RG)return[t,v];const n=RG*12+1;return[t.slice(-n),v.slice(-n)]};
+const vung=t=>((J.doi_chieu||{}).vung||[]).map(([a,b])=>{const i=t.findIndex(k=>k>=a);let j=-1;t.forEach((k,x)=>{if(k<b)j=x});return[i,j]}).filter(([i,j])=>i>=0&&j>=i);
+
+function renderTT(){
+ const T=J.tong_hop,d6=T.diem-T.truoc_6_thang,huong=d6>=10?"và đang xấu đi":d6<=-10?"và đang tốt lên":"và gần như đi ngang";
+ const ten={yeu:["d-bad","Yếu hơn bình thường"],binh_thuong:["d-warn","Ở mức bình thường"],khoe:["d-good","Khỏe hơn bình thường"]}[T.nhan_dinh];
+ const xau=J.nhom.filter(g=>MUC(g.diem)).sort((a,b)=>b.diem-a.diem).map(g=>g.ten.toLowerCase()),on=J.nhom.filter(g=>MUC(g.diem)===0).map(g=>g.ten.toLowerCase());
+ $("#verdict").innerHTML=`<div><span class="dot ${ten[0]}"></span><b style="font-size:19px">${ten[1]} ${huong}</b></div>
+  Điểm yếu <b>${nf(T.diem,0)}/100</b>, cao hơn ${nf(T.phan_vi)}% số tháng từ 2000; 6 tháng trước là ${nf(T.truoc_6_thang,0)}. ${xau.length?`Chỗ cần để ý: <b>${xau.join(", ")}</b>. `:""}${on.length?`Còn ổn: ${on.join(", ")}.`:""}`;
+ $("#nhom").innerHTML=J.nhom.map(g=>{const m=MUC(g.diem),d=g.diem==null||g.truoc_6_thang==null?null:g.diem-g.truoc_6_thang;return `<button class="n${m??""}" data-n="${g.id}"><span>${g.ten}</span><b>${m==null?"Chưa có số":TENMUC[m]}</b><span>${nf(g.diem)}/100${d==null?"":d==0?", như 6 tháng trước":`, ${d>0?"tăng":"giảm"} ${nf(Math.abs(d))} so 6 tháng trước`}</span></button>`}).join("");
+ $$("#nhom button").forEach(b=>b.onclick=()=>{CB=J.chi_bao.filter(c=>c.nhom==b.dataset.n).sort((a,b)=>(b.trang_thai??-1)-(a.trang_thai??-1))[0].id;setTab("cb");scrollTo(0,0)});
+ const li=(c,x)=>`<li><a href="#cb" data-cb="${c.id}">${c.ten}</a>: <b>${sv(c,c.gia_tri)}</b> <span class="ngay">(${kyhan(c.ngay)})</span>${x}</li>`;
+ const R=J.chi_bao.filter(c=>c.trang_thai==2);
+ $("#do").innerHTML=R.length?`<ul class="ds">${R.map(c=>li(c,`<div class="note">6 tháng trước: ${sv(c,c.truoc_6_thang)}. ${c.vi_sao}.</div>`)).join("")}</ul>`:'<div class="note">Không có chỉ báo nào đỏ.</div>';
+ const X=J.chi_bao.filter(c=>c.trang_thai!=null&&c.trang_thai_6t!=null&&c.trang_thai!=c.trang_thai_6t).sort((a,b)=>(b.trang_thai-b.trang_thai_6t)-(a.trang_thai-a.trang_thai_6t));
+ $("#doi").innerHTML=X.length?`<ul class="ds">${X.map(c=>li(c,` · ${TT[c.trang_thai_6t][1]} → <b class="${c.trang_thai>c.trang_thai_6t?"neg":"pos"}">${TT[c.trang_thai][1]}</b>`)).join("")}</ul>`:'<div class="note">Không có chỉ báo nào đổi màu.</div>';
+ $$("[data-cb]").forEach(a=>a.onclick=e=>{e.preventDefault();CB=a.dataset.cb;setTab("cb");scrollTo(0,0)});
+ const Z=J.doi_chieu;if(Z){
+  $("#dc").innerHTML=`<table><tr><th>Điểm yếu lúc đó</th><th>Số tháng</th><th>Mỹ suy thoái trong 12 tháng sau</th></tr>${Z.bang.map(b=>`<tr><td>${b.nhan}</td><td>${b.so_thang}</td><td>${b.co_suy_thoai_12t} tháng (${nf(b.co_suy_thoai_12t/b.so_thang*100)}%)</td></tr>`).join("")}</table>`;
+  $("#dc-note").innerHTML=`Chỉ tính các tháng Mỹ chưa suy thoái. Chỉ có ${Z.so_dot_suy_thoai} đợt suy thoái từ 2000 nên bảng này là tham khảo, không phải xác suất. Điểm này chủ yếu cho biết <b>tình hình hiện tại</b>: trung bình ${nf(Z.trong_suy_thoai)} khi Mỹ đang suy thoái, ${nf(Z.ngoai_suy_thoai)} khi không.`}
+}
+function veDiem(){const T=J.tong_hop,[t,v]=cat(T.chuoi.t,T.chuoi.v);
+ chart($("#g-diem"),{x:t,series:[{n:"Điểm yếu",v,w:2}],bands:vung(t),hlines:[{y:T.p80,c:"var(--bad)"},{y:T.p20,c:"var(--good)"}],fmt:x=>nf(x,0),ymin:0,h:280});
+ const mx=T.chuoi.v.indexOf(Math.max(...T.chuoi.v));$("#diem-say").innerHTML=`Cao nhất từ 2000: <b>${nf(T.chuoi.v[mx],0)}</b> (${ym(T.chuoi.t[mx])}). Hiện tại: <b>${nf(T.diem,0)}</b>. Trung vị: ${nf(T.trung_vi,0)}.`}
+function renderCB(){
+ $("#t-cb").innerHTML=`<tr><th>Chỉ báo</th><th>Trạng thái</th><th>Mới nhất</th><th>Kỳ số liệu</th><th>6 tháng trước</th><th>1 năm trước</th><th>Cao hơn % lịch sử</th><th title="Tỷ lệ thời gian từ 2000 mà chỉ báo ở mức đỏ">Từng đỏ</th></tr>`+
+ J.nhom.map(g=>`<tr class="nh"><td colspan="8">${g.ten}</td></tr>`+J.chi_bao.filter(c=>c.nhom==g.id).map(c=>`<tr data-id="${c.id}"><td><button>${c.ten}</button></td><td>${bd(c.trang_thai)}</td><td><b>${sv(c,c.gia_tri)}</b></td><td>${kyhan(c.ngay)}${c.giu_so_cu?' <span class="neg" title="Nguồn lỗi ở lần tải gần nhất">giữ số cũ</span>':""}</td><td>${sv(c,c.truoc_6_thang)}</td><td>${sv(c,c.truoc_1_nam)}</td><td>${nf(c.phan_vi)}%</td><td>${nf(c["lich_su_%"][2])}%</td></tr>`).join("")).join("");
+ $$("#t-cb tr[data-id]").forEach(r=>r.onclick=()=>{CB=r.dataset.id;veCB();saveURL();$("#cb-ct").scrollIntoView({block:"start"})})}
+function veCB(){const c=cb(CB)||J.chi_bao[0],[t,v]=cat(c.chuoi.t,c.chuoi.v);
+ $$("#t-cb tr[data-id]").forEach(r=>r.classList.toggle("sel",r.dataset.id==c.id));
+ $("#cb-ten").innerHTML=`${c.ten} ${bd(c.trang_thai)}`;$("#cb-mt").innerHTML=`<b>${sv(c,c.gia_tri)}</b> (${c.don_vi}), kỳ ${kyhan(c.ngay)}. ${c.vi_sao}.`;
+ $("#cb-qt").innerHTML=`<b>Ngưỡng:</b> ${c.quy_tac}. <b>Nguồn:</b> <a href="${c.url}" target="_blank" rel="noopener">${c.nguon}</a>. Vùng tô là lúc Mỹ suy thoái.`;
+ const lo=Math.min(...v),hi=Math.max(...v),h=c.id.startsWith("cli_")&&c.id!="cli_giam"?[{y:100,t:"xu hướng dài hạn"}]:lo<0&&hi>0?[{y:0}]:[];
+ const full=[],fv=[];const m=Object.fromEntries(t.map((k,i)=>[k,v[i]]));/* giu dung khoang cach thang; quy thi noi thang */
+ if(c.tan_suat=="Q"){full.push(...t);fv.push(...v)}else{let[y,mo]=t[0].split("-").map(Number);for(;;){const k=y+"-"+String(mo).padStart(2,"0");if(k>t[t.length-1])break;full.push(k);fv.push(m[k]??null);if(++mo>12){mo=1;y++}}}
+ chart($("#g-cb"),{x:full,series:[{n:c.ten,v:fv,w:2}],bands:vung(full),hlines:h,fmt:x=>nf(x,Math.max(c.so_le,hi-lo<3?1:0))+dv(c),h:300})}
+const NT={cli:["Chỉ báo dẫn dắt của OECD","100 là xu hướng dài hạn. Dưới 100 và đang giảm là chu kỳ đang suy giảm.",2],lam_phat:["Lạm phát so cùng kỳ","Nguồn BIS.",1],lai_suat:["Lãi suất điều hành của ngân hàng trung ương","Nguồn BIS, mức cuối tháng. Đức dùng lãi suất của khu vực euro.",2],no:["Tổng nợ của nhà nước, doanh nghiệp và hộ gia đình","Nguồn BIS, theo quý, chậm khoảng 6 tháng.",0]};
+function veNuoc(){
+ const co=J.nuoc.filter(n=>n.chuoi[NCT]);let sel=NSEL.filter(m=>co.some(n=>n.ma==m));if(!sel.length)sel=[co[0].ma];const u=NCT=="cli"?"":"%";
+ $("#n-ten").textContent=NT[NCT][0];{const k=J.nuoc.filter(n=>!n.chuoi[NCT]&&!(NCT=="lai_suat"&&n.ma=="DEU")).map(n=>n.ten);$("#n-note").textContent=NT[NCT][1]+(k.length?` Nguồn không có số cho: ${k.join(", ")}.`:"")}$("#n-ct").value=NCT;
+ const mau=m=>MAU[sel.indexOf(m)%MAU.length];
+ $("#n-chips").innerHTML=co.map(n=>`<button class="chip ${sel.includes(n.ma)?"on":""}" data-m="${n.ma}" aria-pressed="${sel.includes(n.ma)}">${sel.includes(n.ma)?`<i style="background:${mau(n.ma)}"></i>`:""}${n.ten}</button>`).join("");
+ $$("#n-chips .chip").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(sel.includes(m)){if(sel.length>1)NSEL=sel.filter(x=>x!=m)}else NSEL=[...sel,m].slice(-6);veNuoc();saveURL()});
+ const S=sel.map(m=>co.find(n=>n.ma==m)),all=[...new Set(S.flatMap(n=>n.chuoi[NCT].t))].sort(),t=RG?all.slice(-(RG*(NCT=="no"?4:12)+1)):all;
+ chart($("#g-n"),{x:t,series:S.map(n=>{const m=Object.fromEntries(n.chuoi[NCT].t.map((k,i)=>[k,n.chuoi[NCT].v[i]]));return{n:n.ten,v:t.map(k=>m[k]??null),c:mau(n.ma),w:2}}),hlines:NCT=="cli"?[{y:100}]:NCT=="lam_phat"?[{y:0}]:[],fmt:x=>nf(x,NT[NCT][2]>1&&!RG&&NCT=="cli"?1:NT[NCT][2]>1?1:NT[NCT][2])+u,h:320})}
+function renderNuoc(){
+ const cuoi=(n,k)=>{const s=n.chuoi[k];return s?[s.v[s.v.length-1],s.t[s.t.length-1],s.v]:null},o=(x,d,u="%")=>x?`<td title="Kỳ ${ym(x[1])}">${nf(x[0],d)}${u}</td>`:'<td class="mut">–</td>';
+ const PH=n=>{const c=cuoi(n,"cli");if(!c)return'<td class="mut">–</td>';const a=c[0],b=c[2][c[2].length-7],[k,t]=a>=100?(a>b?["b-good","Mở rộng"]:["b-warn","Đi xuống"]):(a>b?["b-warn","Phục hồi"]:["b-bad","Suy giảm"]);return `<td><span class="badge ${k}">${t}</span></td>`};
+ $("#t-n").innerHTML=`<tr><th>Nước</th><th title="Theo chỉ báo dẫn dắt OECD: trên/dưới 100, tăng/giảm so 6 tháng trước">Chu kỳ</th><th>Lạm phát</th><th>Lãi suất</th><th title="Lãi suất điều hành trừ lạm phát">Lãi suất thực</th><th>Nợ / GDP</th><th>GDP thực (năm)</th></tr>`+J.nuoc.map(n=>{const l=cuoi(n,"lam_phat"),r=cuoi(n,"lai_suat");const lt=l||(n.cpi_wb?[n.cpi_wb.v,n.cpi_wb.nam]:null);
+  return `<tr><td>${n.ten}</td>${PH(n)}${l?o(l,1):n.cpi_wb?`<td>${nf(n.cpi_wb.v,1)}% <span class="ngay">(${n.cpi_wb.nam})</span></td>`:'<td class="mut">–</td>'}${o(r,2)}${l&&r?`<td class="${r[0]-l[0]<0?"neg":""}">${nf(r[0]-l[0],1)}%</td>`:'<td class="mut">–</td>'}${o(cuoi(n,"no"),0)}${n.gdp_wb?`<td>${nf(n.gdp_wb.v,1)}% <span class="ngay">(${n.gdp_wb.nam})</span></td>`:'<td class="mut">–</td>'}</tr>`}).join("")}
+function renderNG(){
+ const g=[["FRED (Fed St. Louis)","fred_","https://fred.stlouisfed.org","Số liệu Mỹ, giá hàng hóa, tỷ giá, thị trường. Tổng hợp từ BEA, BLS, Fed, EIA, IMF, Eurostat"],["BIS (Ngân hàng Thanh toán Quốc tế)","bis_","https://data.bis.org","Lãi suất điều hành, lạm phát, nợ, tín dụng nóng theo nước"],["OECD","oecd_","https://data-explorer.oecd.org","Chỉ báo dẫn dắt chu kỳ kinh tế theo nước"]];
+ $("#t-ng").innerHTML=`<tr><th class="l">Nguồn</th><th class="l">Dùng cho</th><th class="l">Lần tải gần nhất</th></tr>`+g.map(([t,p,u,d])=>{const k=Object.entries(J.nguon).filter(([a])=>a.startsWith(p)),l=k.filter(([,v])=>!v.ok);return `<tr><td class="l"><a href="${u}" target="_blank" rel="noopener">${t}</a></td><td class="l">${d}</td><td class="l">${l.length?`<span class="neg">${l.length}/${k.length} bộ lỗi: ${l.map(([a])=>a.replace(p,"")).join(", ")}</span>`:`<span class="ok">đủ ${k.length}/${k.length} bộ</span>`}</td></tr>`}).join("")+`<tr><td class="l"><a href="https://data.worldbank.org" target="_blank" rel="noopener">World Bank</a></td><td class="l">GDP thực và lạm phát theo năm của từng nước. Chậm 1–2 năm, không vào điểm</td><td class="l">xem cột năm trong bảng</td></tr>`}
+function ve(){if(!J)return;if(TAB=="tt")veDiem();if(TAB=="cb")veCB();if(TAB=="nuoc")veNuoc()}
+function saveURL(){history.replaceState(null,"","#"+TAB+"&r="+RG+(TAB=="cb"?"&c="+CB:TAB=="nuoc"?"&m="+NCT+"&n="+NSEL.join("."):""))}
+function setTab(t){TAB=t;$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==t));TABS.forEach(i=>$("#"+i).style.display=i==t?"":"none");$("#tfbox").style.display=t=="ng"?"none":"";saveURL();ve()}
+$$("#tabs button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$$("#rg button").forEach(b=>b.onclick=()=>{RG=+b.dataset.v;$$("#rg button").forEach(x=>x.classList.toggle("on",x==b));saveURL();ve()});
+$("#n-ct").onchange=e=>{NCT=e.target.value;veNuoc();saveURL()};
+(()=>{const h=location.hash.slice(1).split("&"),p=Object.fromEntries(h.slice(1).map(x=>x.split("=")));if(TABS.includes(h[0]))TAB=h[0];
+ if(["0","3","5","10"].includes(p.r)){RG=+p.r;$$("#rg button").forEach(x=>x.classList.toggle("on",x.dataset.v==p.r))}if(p.c)CB=p.c;if(NT[p.m])NCT=p.m;if(p.n)NSEL=p.n.split(".")})();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(ve,200)});
+fetch("data/the_gioi.json?"+Date.now()).then(r=>r.json()).then(j=>{J=j;
+ const gio=(Date.now()-new Date(j.cap_nhat))/36e5,loi=Object.values(j.nguon).filter(v=>!v.ok).length;
+ $("#asof").innerHTML=`<span class="${gio>50?"neg":""}">Cập nhật ${new Date(j.cap_nhat).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}${gio>50?" · <b>đang chậm</b>":""}</span>${loi?` · <span class="neg">${loi} bộ số lỗi, đang giữ số cũ</span>`:""} · tự động khoảng 9:17 sáng mỗi ngày <a class="btn-cn" href="${REPO}/actions/workflows/the_gioi.yml" target="_blank" rel="noopener" title="Mở trang workflow trên GitHub. Bấm 'Run workflow' (chỉ chủ repo bấm được), khoảng 2 phút sau tải lại trang này.">↻ Chạy cập nhật ngay</a>`;
+ renderTT();renderCB();renderNuoc();renderNG();setTab(TAB)}).catch(e=>{$("#asof").textContent="";$("#verdict").innerHTML=`<span class="neg">Không tải được data/the_gioi.json (${e}).</span>`;console.error(e)});
+$("#foot").innerHTML=`Nguồn: FRED, BIS, OECD, World Bank. Đây là công cụ theo dõi, không phải khuyến nghị đầu tư. Mã nguồn: <a href="${REPO}">GitHub</a>.`;
+</script>
+</body>
+</html>

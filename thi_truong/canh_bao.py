@@ -16,7 +16,7 @@ doc = lambda p: json.load(open(p)) if os.path.exists(p) else {}
 cu, moi, nk = doc(cu_p), doc(moi_p), doc(nd_p)
 TEN = {"kho_khan": "Thị trường khó khăn", "cuoi_pha": "Cuối pha xấu", "tang_xac_nhan": "Tăng được xác nhận", "chua_xac_nhan": "Chưa xác nhận"}
 TK = {"tram lang": "trầm lắng", "binh thuong": "bình thường", "soi dong": "sôi động"}
-URL = "https://trananhchinh1990.github.io/kiem-tra-suc-khoe-that-kinh-te-the-gioi/"
+URL = "https://trananhchinh1990.github.io/kiem-tra-suc-khoe-that-kinh-te-the-gioi/viet-nam.html"
 
 # 1. Nhan dinh doi
 ngay = sorted(k for k, r in (nk.get("ngay") or {}).items() if r.get("nhan_dinh"))
