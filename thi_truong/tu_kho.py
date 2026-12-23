@@ -64,7 +64,7 @@ if len(dg) and {"itemCode", "value"} <= set(dg.columns):
     nhan = {}
     for r in dg.to_dict("records"):
         ten = (str(r.get("ratioCode") or "") + " " + str(r.get("itemName") or "")).upper()
-        k = "pe" if ("P/E" in ten or "PRICE_TO_EARN" in ten) else "pb" if ("P/B" in ten or "PRICE_TO_BOOK" in ten) else "roe" if "ROE" in ten else None
+        k = "pe" if ("P/E" in ten or "PRICE_TO_EARN" in ten) else "pb" if ("P/B" in ten or "PRICE_TO_BOOK" in ten) else "roe" if ("ROE" in ten or "ROAE" in ten) else None
         if k and r.get("value") not in ("", None):
             nhan.setdefault(r["code"], {})[k] = float(r["value"]); nhan[r["code"]]["ngay_" + k] = r.get("reportDate")
     json.dump({"ma_chi_tieu": {}, "ma": nhan}, open(os.path.join(RAW, "dinh_gia.json"), "w"), ensure_ascii=False)

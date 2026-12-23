@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cap nhat tay cac so khong co API (lai suat tiet kiem, GDP, tin dung, dien, ICOR) trong data/vietnam.json.
+"""Cap nhat tay cac so khong co API (lai suat tiet kiem, GDP, dien, ban le thuc, tin dung) trong data/vietnam.json.
 
 Ban tu chay khi muon, khong ton token. Script khong tu doan so: chi ghi so ban nhap, kem nguon.
 
@@ -10,7 +10,8 @@ Ban tu chay khi muon, khong ton token. Script khong tu doan so: chi ghi so ban n
   python3 thi_truong/cap_nhat_tay.py lai-suat 5.2 --ngay 2027-01-02 --nguon "Vietcombank, bieu lai suat 02/01/2027" [--url ...]
       Ghi lai suat 12 thang moi.
   python3 thi_truong/cap_nhat_tay.py so gdp 2026 8.95 --nguon "Cuc Thong ke, thong cao 06/01/2027"
-      Ghi mot so theo nam. Chuoi: gdp | tin_dung_tang | dien_tang | icor.
+      Ghi mot so theo nam. Chuoi: gdp | dien_tang | ban_le_thuc | tin_dung_tang | tin_dung_gdp_nhnn.
+      So chua du nam thi them --ky "9 thang"; khi co so ca nam, ghi lai khong co --ky la ghi chu tu xoa.
 
 Moi lan ghi: cap nhat truong cap_nhat, them mot dong vao lich_su_sua (gia tri cu -> moi, nguon, ngay nhap).
 Sau do tu commit/push (hoac them --git de script lam giup: git add + commit + push).
@@ -19,11 +20,11 @@ import argparse, datetime as dt, json, os, re, subprocess, sys, urllib.request
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEP = os.path.join(GOC, "data", "vietnam.json")
-CHUOI = {"gdp": "Tăng trưởng GDP (%)", "tin_dung_tang": "Tăng trưởng tín dụng (%)", "dien_tang": "Tăng tiêu thụ điện (%)", "icor": "ICOR"}
+CHUOI = {"gdp": "Tăng trưởng GDP (%)", "tin_dung_tang": "Tăng trưởng tín dụng (%)", "dien_tang": "Tăng tiêu thụ điện (%)", "ban_le_thuc": "Bán lẻ thực, đã trừ giá (%)", "tin_dung_gdp_nhnn": "Tín dụng / GDP (%)"}
 TRANG = [
     ("Lãi suất 12 tháng Vietcombank (chính thức)", "https://www.vietcombank.com.vn/vi-VN/KHCN/Cong-cu-Tien-ich/KHCN---Lai-suat"),
     ("Lãi suất 12 tháng Vietcombank (tổng hợp)", "https://simplize.vn/lai-suat/VIETCOMBANK"),
-    ("GDP, ICOR: Cục Thống kê (thông cáo quý / năm)", "https://www.nso.gov.vn/"),
+    ("GDP, bán lẻ: Cục Thống kê (thông cáo quý / năm)", "https://www.nso.gov.vn/"),
     ("Tín dụng: Ngân hàng Nhà nước (họp báo, thống kê)", "https://www.sbv.gov.vn/"),
     ("Điện: EVN (tin tức)", "https://www.evn.com.vn/"),
 ]
@@ -118,13 +119,17 @@ def so(a):
         sys.exit("Chuỗi phải là một trong: " + ", ".join(CHUOI))
     if not 1990 <= a.nam <= dt.date.today().year + 1:
         sys.exit("Năm không hợp lệ.")
-    if not -30 < a.gia_tri < 60:
+    if not (0 < a.gia_tri < 300 if a.chuoi == "tin_dung_gdp_nhnn" else -30 < a.gia_tri < 60):
         sys.exit("Giá trị %s ngoài khoảng hợp lý. Kiểm lại." % a.gia_tri)
     d = doc()
     s = d.setdefault(a.chuoi, {})
     cu = s.get(str(a.nam))
     s[str(a.nam)] = a.gia_tri
     d[a.chuoi] = dict(sorted(s.items()))
+    ky = d.setdefault("ky_so_lieu", {}).setdefault(a.chuoi, {})
+    ky.pop(str(a.nam), None)
+    if a.ky:
+        ky[str(a.nam)] = a.ky
     ghi(d, {"muc": a.chuoi, "nam": a.nam, "cu": cu, "moi": a.gia_tri, "nguon": a.nguon})
     if a.ghi_chu:
         d = doc(); d.setdefault("luu_y", []).append(a.ghi_chu)
@@ -145,6 +150,6 @@ q.add_argument("--git", action="store_true", help="tự git add/commit/push"); q
 q = sp.add_parser("so", help="ghi một số theo năm")
 q.add_argument("chuoi"); q.add_argument("nam", type=int); q.add_argument("gia_tri", type=float)
 q.add_argument("--nguon", required=True); q.add_argument("--ghi-chu", dest="ghi_chu", help="thêm một dòng vào lưu ý (ví dụ: số lũy kế 9 tháng)")
-q.add_argument("--git", action="store_true"); q.set_defaults(f=so)
+q.add_argument("--ky", help="số chưa đủ năm, ví dụ: \"9 tháng\""); q.add_argument("--git", action="store_true"); q.set_defaults(f=so)
 a = p.parse_args()
 a.f(a)

@@ -4,7 +4,7 @@
 Canh bao khi:
   - nhan dinh (v1) cua phien moi khac phien truoc;
   - du lieu co dau hieu hong: thieu muc, so ma giam dot ngot, nhieu loi tai, ngay du lieu khong tien len qua 4 ngay lam viec,
-    chi so dung lai lech VN-Index (khong dat), do tin cay gia VNDirect/SSI giam.
+    do tin cay gia VNDirect/SSI giam.
 Chay: python3 thi_truong/canh_bao.py <thi_truong_cu.json> <thi_truong_moi.json> <nhan_dinh.json> <thu_muc_ra>
 Ghi <thu_muc_ra>/canh_bao_<loai>.md (dong dau la tieu de issue). Khong co gi bat thuong thi khong ghi file nao.
 """
@@ -27,18 +27,18 @@ if len(ngay) >= 2:
             "Nhận định đổi %s: %s → %s\n\n" % (ngay[-1], TEN.get(a["nhan_dinh"]), TEN.get(b["nhan_dinh"])) +
             "- Phiên trước (%s): %s, độ lan rộng %s%%, thanh khoản %s\n" % (ngay[-2], TEN.get(a["nhan_dinh"]), a.get("B_%"), TK.get(a.get("thanh_khoan"), a.get("thanh_khoan"))) +
             "- Phiên mới (%s): %s, độ lan rộng %s%%, thanh khoản %s (tỷ lệ %s)\n" % (ngay[-1], TEN.get(b["nhan_dinh"]), b.get("B_%"), TK.get(b.get("thanh_khoan"), b.get("thanh_khoan")), b.get("ty_le_tk")) +
-            "- Bản chạy ngầm v2: %s\n\nXem: %s\n" % (TEN.get(b.get("nhan_dinh_v2")), URL))
+            "\nXem: %s\n" % URL)
 
 # 2. Suc khoe du lieu
 van_de = []
-for k in ("pha", "thanh_khoan", "danh_sach", "ngay", "bang_chung", "mo_phong", "nhan_dinh", "tin_cay"):
-    if k not in moi:
+for k in ("ket_luan", "danh_sach", "roe", "kiem_chung", "phan_ky", "ngay", "tin_cay"):
+    if not moi.get(k):
         van_de.append("Thiếu mục `%s` trong kết quả mới" % k)
 def so(d, *duong):
     for k in duong:
         d = (d or {}).get(k) if isinstance(d, dict) else None
     return d
-for ten, duong in (("số mã trong danh sách mua", ("danh_sach", "so_ma")), ("số mã đo độ lan rộng", ("pha", "do_lan_rong", "hien_tai", "so_ma"))):
+for ten, duong in (("số mã trong danh sách mua", ("danh_sach", "so_ma")), ("số mã đo sức khỏe thị trường", ("ket_luan", "so_ma")), ("số mã có ROE", ("roe", "so_ma"))):
     a, b = so(cu, *duong), so(moi, *duong)
     if a and b is not None and b < 0.85 * a:
         van_de.append("%s giảm đột ngột: %s → %s" % (ten.capitalize(), a, b))
@@ -49,9 +49,6 @@ if nd:
     tre = (dt.date.today() - dt.date.fromisoformat(nd)).days
     if tre > 6:
         van_de.append("Ngày dữ liệu mới nhất là %s (%d ngày trước): nguồn có thể đã ngừng cập nhật" % (nd, tre))
-kh = so(moi, "tin_cay", "von_hoa")
-if kh and kh.get("dat") is False:
-    van_de.append("Chỉ số dựng lại không còn khớp VN-Index (tương quan %s, lệch trung vị %s điểm)" % (kh.get("tuong_quan"), kh.get("lech_tuyet_doi_trung_vi_diem")))
 g = so(moi, "tin_cay", "gia_vnd_ssi")
 if g and g.get("khop_trong_0_1_diem_%") is not None and g["khop_trong_0_1_diem_%"] < 97:
     van_de.append("Giá VNDirect và SSI khớp kém: %s%% cặp lệch ≤ 0,1 điểm (thường ≈ 99,5%%)" % g["khop_trong_0_1_diem_%"])
@@ -61,5 +58,5 @@ if cot_cu and cot_moi and set(cot_cu) - set(cot_moi):
 if van_de:
     open(os.path.join(ra, "canh_bao_du_lieu.md"), "w").write(
         "Dữ liệu cần kiểm tra %s\n\n" % (nd or dt.date.today().isoformat()) + "\n".join("- " + x for x in van_de) +
-        "\n\nCác con số trên trang có thể sai cho tới khi xử lý. Xem tab Nguồn dữ liệu: %s\n" % URL)
+        "\n\nCác con số trên trang có thể sai cho tới khi xử lý. Xem mục Nguồn dữ liệu: %s\n" % URL)
 print("canh bao:", sorted(os.listdir(ra)))
