@@ -1,5 +1,5 @@
 {
- "tai_luc": "2026-12-24T12:36:49+00:00",
+ "tai_luc": "2026-12-24T12:43:22+00:00",
  "nguon": {
   "fred_GDPC1": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
@@ -175,9 +175,32 @@
    "loi": "HTTPError: HTTP Error 503: Service Unavailable | <html>\r\n  <head>\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\r\n    <style type=\"text/css\">\r\n      body {\r\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-s"
   },
   "bis_tin_dung_rong": {
-   "url": "https://stats.bis.org/api/v1/data/WS_TC/Q..P+H.A.M.770.A?format=csv",
-   "ok": false,
-   "loi": "HTTPError: HTTP Error 503: Service Unavailable | <html>\r\n  <head>\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\r\n    <style type=\"text/css\">\r\n      body {\r\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-s"
+   "url": "https://data.bis.org/static/bulk/WS_TC_csv_flat.zip",
+   "ok": true,
+   "so_dong": 17155,
+   "cot": [
+    "STRUCTURE",
+    "STRUCTURE_ID",
+    "ACTION",
+    "FREQ",
+    "BORROWERS_CTY",
+    "TC_BORROWERS",
+    "TC_LENDERS",
+    "VALUATION",
+    "UNIT_TYPE",
+    "TC_ADJUST",
+    "TIME_PERIOD",
+    "OBS_VALUE",
+    "COLLECTION",
+    "UNIT_MULT",
+    "UNIT_MEASURE",
+    "TITLE_TS",
+    "DECIMALS",
+    "OBS_STATUS",
+    "OBS_PRE_BREAK",
+    "OBS_CONF"
+   ],
+   "ghi_chu": "tep tron bo, vi API loi"
   },
   "oecd_cli": {
    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.LI...AA...H?startPeriod=1999-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
