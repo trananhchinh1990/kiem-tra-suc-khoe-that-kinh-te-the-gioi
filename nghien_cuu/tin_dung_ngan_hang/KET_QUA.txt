@@ -1,0 +1,24 @@
+=== PHEP THU CHINH
+Tat ca nuoc co du so, tin dung ngan hang
+   nuoc 42 (euro 11, moi_noi 16, phat_trien 15), nam 2002-2022, tuong quan -0.255, p mot phia 0.0000, he so -0.0509 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.273..-0.239
+   thieu so nen bo: LU
+KET LUAN THEO GIAO THUC: XAC NHAN
+=== PHU
+S1. Rieng nhom moi noi (dung cho Viet Nam)
+   nuoc 16 (moi_noi 16), nam 2002-2022, tuong quan -0.194, p mot phia 0.0209, he so -0.0587 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.240..-0.154
+LUAT DUNG CHO VIET NAM: DUOC DUNG LAM DEN THEO DOI
+S2. 30 nuoc 'moi' cua phep thu truoc
+   nuoc 29 (euro 10, moi_noi 8, phat_trien 11), nam 2002-2022, tuong quan -0.304, p mot phia 0.0000, he so -0.0570 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.326..-0.283
+   thieu so nen bo: LU
+S3. 13 nuoc 'cu'
+   nuoc 12 (moi_noi 8, phat_trien 4), nam 2002-2022, tuong quan -0.160, p mot phia 0.1283, he so -0.0420 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.221..-0.104
+   thieu so nen bo: DE
+S4. Thoi ky truoc: 1973-1998
+   nuoc 25 (euro 8, moi_noi 5, phat_trien 12), nam 1973-1998, tuong quan -0.224, p mot phia 0.0016, he so -0.0755 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.249..-0.201
+   thieu so nen bo: FI IE IT LU CZ HK IL AR BR CL CN CO ID MX PL RU SA TR
+S5. Tu 2010
+   nuoc 43 (euro 12, moi_noi 16, phat_trien 15), nam 2010-2022, tuong quan -0.224, p mot phia 0.0002, he so -0.0346 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.242..-0.208
+S6a. Cung mau nuoc: tin dung ngan hang
+   nuoc 42 (euro 11, moi_noi 16, phat_trien 15), nam 2002-2022, tuong quan -0.255, p mot phia 0.0000, he so -0.0509 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.273..-0.239
+S6b. Cung mau nuoc: tin dung moi nguon
+   nuoc 42 (euro 11, moi_noi 16, phat_trien 15), nam 2002-2022, tuong quan -0.219, p mot phia 0.0004, he so -0.0282 diem %/nam cho +1 diem % GDP, bo tung nuoc -0.237..-0.202

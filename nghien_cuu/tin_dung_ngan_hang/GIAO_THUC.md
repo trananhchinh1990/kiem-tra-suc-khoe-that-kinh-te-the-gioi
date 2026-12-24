@@ -30,3 +30,13 @@ Thiếu một trong hai: kết luận là không đủ cơ sở.
 
 ## Phép thử phụ
 S1 đến S6 trong `cham_nh.py`. Ngoài S1 (dùng trong luật trên), chỉ để hiểu thêm.
+
+## Sửa đổi sau khi chốt
+- Mã chấm: không sửa.
+- Đường tải: API của BIS vẫn báo lỗi 503, dùng tệp trọn bộ chính thức (`WS_TC_csv_flat.zip`).
+
+## Kết quả (chấm một lần, 25/12/2026)
+**Xác nhận.** 42 nước, tương quan −0,255, p < 0,0001. Nhóm mới nổi (16 nước) −0,194, p = 0,021. Theo luật đã chốt: được dùng làm đèn theo dõi, không phải dự báo. Đầy đủ trong `KET_QUA.txt`.
+
+Thử phá sau khi chấm (ngoài giao thức): kiểm soát tăng trưởng 3 năm trước, nhóm mới nổi −0,19 (p = 0,02); bỏ năm gốc dính 2008–09 và 2020, −0,19 (p = 0,045).
+Chưa mô phỏng lại phần tương quan giả do cách tính cho bộ số ngân hàng.
