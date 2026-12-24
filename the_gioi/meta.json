@@ -1,5 +1,5 @@
 {
- "tai_luc": "2026-12-24T12:43:22+00:00",
+ "tai_luc": "2026-12-24T23:41:25+00:00",
  "nguon": {
   "fred_GDPC1": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
@@ -40,7 +40,7 @@
   "fred_ICSA": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
    "ok": true,
-   "so_dong": 3128,
+   "so_dong": 3129,
    "cot": [
     "observation_date",
     "ICSA"
@@ -67,7 +67,7 @@
   "fred_T10Y3M": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
    "ok": true,
-   "so_dong": 11733,
+   "so_dong": 11734,
    "cot": [
     "observation_date",
     "T10Y3M"
@@ -103,7 +103,7 @@
   "fred_BAA10Y": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
    "ok": true,
-   "so_dong": 10689,
+   "so_dong": 10690,
    "cot": [
     "observation_date",
     "BAA10Y"
@@ -112,7 +112,7 @@
   "fred_VIXCLS": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
    "ok": true,
-   "so_dong": 9646,
+   "so_dong": 9647,
    "cot": [
     "observation_date",
     "VIXCLS"
@@ -178,6 +178,34 @@
    "url": "https://data.bis.org/static/bulk/WS_TC_csv_flat.zip",
    "ok": true,
    "so_dong": 17155,
+   "cot": [
+    "STRUCTURE",
+    "STRUCTURE_ID",
+    "ACTION",
+    "FREQ",
+    "BORROWERS_CTY",
+    "TC_BORROWERS",
+    "TC_LENDERS",
+    "VALUATION",
+    "UNIT_TYPE",
+    "TC_ADJUST",
+    "TIME_PERIOD",
+    "OBS_VALUE",
+    "COLLECTION",
+    "UNIT_MULT",
+    "UNIT_MEASURE",
+    "TITLE_TS",
+    "DECIMALS",
+    "OBS_STATUS",
+    "OBS_PRE_BREAK",
+    "OBS_CONF"
+   ],
+   "ghi_chu": "tep tron bo, vi API loi"
+  },
+  "bis_tin_dung_nh": {
+   "url": "https://data.bis.org/static/bulk/WS_TC_csv_flat.zip",
+   "ok": true,
+   "so_dong": 9862,
    "cot": [
     "STRUCTURE",
     "STRUCTURE_ID",
