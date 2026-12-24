@@ -14,6 +14,7 @@ BIS = {
   "bis_no": "https://stats.bis.org/api/v1/data/WS_TC/Q.US+CN+XM+JP+GB+KR+IN+TH+MY+ID+DE+BR+MX+TR+PH+5A+5R+4T.C+P+G+H+N.A.M.770.A?format=csv&startPeriod=1999-Q1",
   "bis_chenh_tin_dung": "https://stats.bis.org/api/v1/data/WS_CREDIT_GAP/Q..P.A.C?format=csv&startPeriod=1999-Q1",
   "bis_tin_dung_rong": "https://stats.bis.org/api/v1/data/WS_TC/Q..P+H.A.M.770.A?format=csv",   # moi nuoc, tu dau chuoi; dung cho nghien_cuu/tin_dung
+  "bis_tin_dung_nh": "https://stats.bis.org/api/v1/data/WS_TC/Q..P.B.M.770.A?format=csv",       # rieng ngan hang trong nuoc; dung cho nghien_cuu/tin_dung_ngan_hang
 }
 OECD = {
   "oecd_cli": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.LI...AA...H?startPeriod=1999-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
@@ -78,6 +79,8 @@ for s in FRED: lay("fred_" + s, f"https://fred.stlouisfed.org/graph/fredgraph.cs
 for k, u in {**BIS, **OECD}.items(): lay(k, u, 3)
 if not meta["nguon"]["bis_tin_dung_rong"]["ok"]:
     lay_bis_tron_bo("bis_tin_dung_rong", "WS_TC", {"FREQ": "Q", "TC_BORROWERS": ("P", "H"), "TC_LENDERS": "A", "VALUATION": "M", "UNIT_TYPE": "770", "TC_ADJUST": "A"}, 5000)
+if not meta["nguon"]["bis_tin_dung_nh"]["ok"]:
+    lay_bis_tron_bo("bis_tin_dung_nh", "WS_TC", {"FREQ": "Q", "TC_BORROWERS": ("P",), "TC_LENDERS": "B", "VALUATION": "M", "UNIT_TYPE": "770", "TC_ADJUST": "A"}, 3000)
 lay_wb("wb_gdp", "NY.GDP.MKTP.KD.ZG")
 json.dump(meta, open(f"{RAW}/meta.json", "w"), ensure_ascii=False, indent=1)
 hong = [k for k, v in meta["nguon"].items() if not v["ok"]]
