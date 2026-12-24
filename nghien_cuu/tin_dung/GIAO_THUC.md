@@ -30,4 +30,10 @@ Theo mô phỏng với 30 nước, nếu hiệu ứng thật bằng −0,27 thì
 P1 đến P7 trong `cham.py`. Chỉ để hiểu thêm, không thay được kết luận chính dù đẹp hơn hay xấu hơn.
 
 ## Sửa đổi sau khi chốt
-(chưa có)
+- Mã chấm: không sửa.
+- Đường tải: API của BIS báo lỗi 503, nên dùng tệp trọn bộ chính thức của BIS (`WS_TC_csv_flat.zip`), cùng một bộ số.
+
+## Kết quả (chấm một lần, 24/12/2026)
+**Xác nhận.** 30 nước mới, tương quan −0,230, p = 0,0018. Đầy đủ trong `KET_QUA.txt`.
+
+Thử phá sau khi chấm: tín dụng phản ứng với tăng trưởng cũ nên cách tính tự tạo ra tương quan giả khoảng −0,06; trừ phần này, p khoảng 0,01. Riêng nhóm mới nổi chưa đạt ý nghĩa (p = 0,14). Đi trước không có nghĩa là nguyên nhân.
