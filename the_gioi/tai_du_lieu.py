@@ -13,6 +13,7 @@ BIS = {
   "bis_lam_phat": "https://stats.bis.org/api/v1/data/WS_LONG_CPI/M..771?format=csv&startPeriod=1999-01",
   "bis_no": "https://stats.bis.org/api/v1/data/WS_TC/Q.US+CN+XM+JP+GB+KR+IN+TH+MY+ID+DE+BR+MX+TR+PH+5A+5R+4T.C+P+G+H+N.A.M.770.A?format=csv&startPeriod=1999-Q1",
   "bis_chenh_tin_dung": "https://stats.bis.org/api/v1/data/WS_CREDIT_GAP/Q..P.A.C?format=csv&startPeriod=1999-Q1",
+  "bis_tin_dung_rong": "https://stats.bis.org/api/v1/data/WS_TC/Q..P+H.A.M.770.A?format=csv",   # moi nuoc, tu dau chuoi; dung cho nghien_cuu/tin_dung
 }
 OECD = {
   "oecd_cli": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.LI...AA...H?startPeriod=1999-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
@@ -40,8 +41,23 @@ def lay(ten, url, lan=4):
     meta["nguon"][ten] = {"url": url, "ok": False, "loi": loi}
     print("LOI", ten, loi)
 
+def lay_wb(ten, ma, lan=3):      # World Bank tra JSON: ghi lai du moi truong ra csv, moi nuoc, moi nam
+    url = f"https://api.worldbank.org/v2/country/all/indicator/{ma}?format=json&per_page=20000"; loi = None
+    for i in range(lan):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 kinh-te-the-gioi-dashboard"}), timeout=120) as r: dau, dong = json.load(r)
+            if dau["pages"] != 1 or len(dong) < 5000: raise ValueError(f"thieu trang: {dau}")
+            cot = ["indicator_id", "indicator", "country_id", "country", "countryiso3code", "date", "value", "unit", "obs_status", "decimal"]
+            with open(f"{RAW}/{ten}.csv", "w", encoding="utf-8", newline="") as f:
+                w = csv.writer(f); w.writerow(cot)
+                for d in dong: w.writerow([d["indicator"]["id"], d["indicator"]["value"], d["country"]["id"], d["country"]["value"], d["countryiso3code"], d["date"], "" if d["value"] is None else repr(d["value"]), d["unit"], d["obs_status"], d["decimal"]])
+            meta["nguon"][ten] = {"url": url, "ok": True, "so_dong": len(dong), "cot": cot, "ban_cua_nguon": dau.get("lastupdated")}; print("ok ", ten, len(dong)); return
+        except Exception as e: loi = f"{type(e).__name__}: {e}"[:250]; time.sleep(5 * (i + 1))
+    meta["nguon"][ten] = {"url": url, "ok": False, "loi": loi}; print("LOI", ten, loi)
+
 for s in FRED: lay("fred_" + s, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}"); time.sleep(.4)
 for k, u in {**BIS, **OECD}.items(): lay(k, u, 3)
+lay_wb("wb_gdp", "NY.GDP.MKTP.KD.ZG")
 json.dump(meta, open(f"{RAW}/meta.json", "w"), ensure_ascii=False, indent=1)
 hong = [k for k, v in meta["nguon"].items() if not v["ok"]]
 print("hong:", hong)
