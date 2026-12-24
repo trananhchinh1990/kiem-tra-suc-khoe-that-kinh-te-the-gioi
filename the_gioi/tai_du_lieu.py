@@ -2,7 +2,7 @@
 """Nhanh 1 - Kinh te the gioi: tai du lieu goc tu nguon cong khai, mien phi, khong can khoa.
   python3 the_gioi/tai_du_lieu.py <thu_muc_raw>
 Moi nguon ghi nguyen ban (moi truong) ra file rieng; nguon nao loi thi ghi vao meta.json, khong uoc luong thay."""
-import sys, os, json, time, datetime, urllib.request, csv, io
+import sys, os, json, time, datetime, urllib.request, csv, io, zipfile
 RAW = sys.argv[1] if len(sys.argv) > 1 else "raw_tg"
 os.makedirs(RAW, exist_ok=True)
 
@@ -55,8 +55,29 @@ def lay_wb(ten, ma, lan=3):      # World Bank tra JSON: ghi lai du moi truong ra
         except Exception as e: loi = f"{type(e).__name__}: {e}"[:250]; time.sleep(5 * (i + 1))
     meta["nguon"][ten] = {"url": url, "ok": False, "loi": loi}; print("LOI", ten, loi)
 
+def loc_bis(f, giu):             # doc csv "phang" cua BIS: ten cot va ma co the kem chu thich "MA: giai thich", chi giu phan ma
+    r = csv.reader(f); cot = [c.split(":")[0].strip() for c in next(r)]; vt = {c: i for i, c in enumerate(cot)}; ma = [vt[c] for c in giu]; ra = []
+    boc = [vt[c] for c in ("FREQ","BORROWERS_CTY","TC_BORROWERS","TC_LENDERS","VALUATION","UNIT_TYPE","TC_ADJUST") if c in vt]
+    for d in r:
+        for i in boc: d[i] = d[i].split(":")[0].strip()
+        if all(d[i] in giu[cot[i]] for i in ma): ra.append(d)
+    return cot, ra
+def lay_bis_tron_bo(ten, bo, giu, toi_thieu):   # duong du phong khi API nghen: tep tron bo chinh thuc cua BIS
+    url = f"https://data.bis.org/static/bulk/{bo}_csv_flat.zip"
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 kinh-te-the-gioi-dashboard"}), timeout=180) as r: z = zipfile.ZipFile(io.BytesIO(r.read()))
+            with z.open(next(n for n in z.namelist() if n.endswith(".csv"))) as f: cot, dong = loc_bis(io.TextIOWrapper(f, "utf-8-sig", newline=""), giu)
+            if len(dong) < toi_thieu: raise ValueError(f"it dong: {len(dong)}, cot {cot[:14]}")
+            with open(f"{RAW}/{ten}.csv", "w", encoding="utf-8", newline="") as f: w = csv.writer(f); w.writerow(cot); w.writerows(dong)
+            meta["nguon"][ten] = {"url": url, "ok": True, "so_dong": len(dong), "cot": cot, "ghi_chu": "tep tron bo, vi API loi"}; print("ok ", ten, "tron bo", len(dong), dong[-1][:14]); return
+        except Exception as e: loi = f"{type(e).__name__}: {e}"[:250]; time.sleep(5 * (i + 1))
+    meta["nguon"][ten]["loi_tron_bo"] = loi; print("LOI", ten, "tron bo", loi)
+
 for s in FRED: lay("fred_" + s, f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}"); time.sleep(.4)
 for k, u in {**BIS, **OECD}.items(): lay(k, u, 3)
+if not meta["nguon"]["bis_tin_dung_rong"]["ok"]:
+    lay_bis_tron_bo("bis_tin_dung_rong", "WS_TC", {"FREQ": "Q", "TC_BORROWERS": ("P", "H"), "TC_LENDERS": "A", "VALUATION": "M", "UNIT_TYPE": "770", "TC_ADJUST": "A"}, 5000)
 lay_wb("wb_gdp", "NY.GDP.MKTP.KD.ZG")
 json.dump(meta, open(f"{RAW}/meta.json", "w"), ensure_ascii=False, indent=1)
 hong = [k for k, v in meta["nguon"].items() if not v["ok"]]
