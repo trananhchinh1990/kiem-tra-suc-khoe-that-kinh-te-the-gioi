@@ -1,5 +1,5 @@
 {
- "tai_luc": "2026-12-23T05:10:59+00:00",
+ "tai_luc": "2026-12-24T08:50:06+00:00",
  "nguon": {
   "fred_GDPC1": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
@@ -22,7 +22,7 @@
   "fred_PCEC96": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCEC96",
    "ok": true,
-   "so_dong": 238,
+   "so_dong": 239,
    "cot": [
     "observation_date",
     "PCEC96"
@@ -67,7 +67,7 @@
   "fred_T10Y3M": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
    "ok": true,
-   "so_dong": 11732,
+   "so_dong": 11733,
    "cot": [
     "observation_date",
     "T10Y3M"
@@ -76,7 +76,7 @@
   "fred_DFII10": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
    "ok": true,
-   "so_dong": 6253,
+   "so_dong": 6254,
    "cot": [
     "observation_date",
     "DFII10"
@@ -94,7 +94,7 @@
   "fred_NFCI": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NFCI",
    "ok": true,
-   "so_dong": 2919,
+   "so_dong": 2920,
    "cot": [
     "observation_date",
     "NFCI"
@@ -103,7 +103,7 @@
   "fred_BAA10Y": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
    "ok": true,
-   "so_dong": 10688,
+   "so_dong": 10689,
    "cot": [
     "observation_date",
     "BAA10Y"
@@ -112,7 +112,7 @@
   "fred_VIXCLS": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
    "ok": true,
-   "so_dong": 9645,
+   "so_dong": 9646,
    "cot": [
     "observation_date",
     "VIXCLS"
@@ -121,7 +121,7 @@
   "fred_DCOILBRENTEU": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU",
    "ok": true,
-   "so_dong": 10325,
+   "so_dong": 10330,
    "cot": [
     "observation_date",
     "DCOILBRENTEU"
@@ -156,93 +156,23 @@
   },
   "bis_lai_suat": {
    "url": "https://stats.bis.org/api/v1/data/WS_CBPOL/M..?format=csv&startPeriod=1999-01",
-   "ok": true,
-   "so_dong": 12911,
-   "cot": [
-    "FREQ",
-    "REF_AREA",
-    "UNIT_MEASURE",
-    "UNIT_MULT",
-    "TIME_FORMAT",
-    "COMPILATION",
-    "DECIMALS",
-    "SOURCE_REF",
-    "SUPP_INFO_BREAKS",
-    "TITLE",
-    "TIME_PERIOD",
-    "OBS_VALUE",
-    "OBS_STATUS",
-    "OBS_CONF",
-    "OBS_PRE_BREAK"
-   ]
+   "ok": false,
+   "loi": "HTTPError: HTTP Error 503: Service Unavailable | <html>\r\n  <head>\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\r\n    <style type=\"text/css\">\r\n      body {\r\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-s"
   },
   "bis_lam_phat": {
    "url": "https://stats.bis.org/api/v1/data/WS_LONG_CPI/M..771?format=csv&startPeriod=1999-01",
-   "ok": true,
-   "so_dong": 20648,
-   "cot": [
-    "FREQ",
-    "REF_AREA",
-    "UNIT_MEASURE",
-    "UNIT_MULT",
-    "TIME_FORMAT",
-    "BREAKS",
-    "COVERAGE",
-    "DECIMALS",
-    "TITLE_TS",
-    "TIME_PERIOD",
-    "OBS_VALUE",
-    "OBS_CONF",
-    "OBS_PRE_BREAK",
-    "OBS_STATUS"
-   ]
+   "ok": false,
+   "loi": "HTTPError: HTTP Error 503: Service Unavailable | <html>\r\n  <head>\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\r\n    <style type=\"text/css\">\r\n      body {\r\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-s"
   },
   "bis_no": {
    "url": "https://stats.bis.org/api/v1/data/WS_TC/Q.US+CN+XM+JP+GB+KR+IN+TH+MY+ID+DE+BR+MX+TR+PH+5A+5R+4T.C+P+G+H+N.A.M.770.A?format=csv&startPeriod=1999-Q1",
-   "ok": true,
-   "so_dong": 8054,
-   "cot": [
-    "FREQ",
-    "BORROWERS_CTY",
-    "TC_BORROWERS",
-    "TC_LENDERS",
-    "VALUATION",
-    "UNIT_TYPE",
-    "TC_ADJUST",
-    "COLLECTION",
-    "DECIMALS",
-    "UNIT_MULT",
-    "UNIT_MEASURE",
-    "TITLE_TS",
-    "TIME_PERIOD",
-    "OBS_VALUE",
-    "OBS_STATUS",
-    "OBS_PRE_BREAK",
-    "OBS_CONF"
-   ]
+   "ok": false,
+   "loi": "HTTPError: HTTP Error 503: Service Unavailable | <html>\r\n  <head>\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\r\n    <style type=\"text/css\">\r\n      body {\r\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-s"
   },
   "bis_chenh_tin_dung": {
    "url": "https://stats.bis.org/api/v1/data/WS_CREDIT_GAP/Q..P.A.C?format=csv&startPeriod=1999-Q1",
-   "ok": true,
-   "so_dong": 4641,
-   "cot": [
-    "FREQ",
-    "BORROWERS_CTY",
-    "TC_BORROWERS",
-    "TC_LENDERS",
-    "CG_DTYPE",
-    "COLLECTION",
-    "DECIMALS",
-    "UNIT_MEASURE",
-    "UNIT_MULT",
-    "TIME_FORMAT",
-    "TITLE_TS",
-    "TIME_PERIOD",
-    "OBS_VALUE",
-    "OBS_STATUS",
-    "OBS_CONF",
-    "OBS_PRE_BREAK"
-   ]
+   "ok": false,
+   "loi": "HTTPError: HTTP Error 503: Service Unavailable | <html>\r\n  <head>\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\r\n\r\n    <style type=\"text/css\">\r\n      body {\r\n        font-family: \"Helvetica Neue\", Helvetica, Arial, sans-s"
   },
   "oecd_cli": {
    "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,/.M.LI...AA...H?startPeriod=1999-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
