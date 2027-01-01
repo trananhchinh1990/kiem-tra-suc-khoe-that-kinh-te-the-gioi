@@ -1,5 +1,5 @@
 {
- "tai_luc": "2026-12-31T09:21:02+00:00",
+ "tai_luc": "2027-01-01T09:42:16+00:00",
  "nguon": {
   "fred_GDPC1": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
@@ -40,7 +40,7 @@
   "fred_ICSA": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ICSA",
    "ok": true,
-   "so_dong": 3129,
+   "so_dong": 3130,
    "cot": [
     "observation_date",
     "ICSA"
@@ -67,7 +67,7 @@
   "fred_T10Y3M": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y3M",
    "ok": true,
-   "so_dong": 11738,
+   "so_dong": 11739,
    "cot": [
     "observation_date",
     "T10Y3M"
@@ -76,7 +76,7 @@
   "fred_DFII10": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10",
    "ok": true,
-   "so_dong": 6259,
+   "so_dong": 6260,
    "cot": [
     "observation_date",
     "DFII10"
@@ -103,7 +103,7 @@
   "fred_BAA10Y": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAA10Y",
    "ok": true,
-   "so_dong": 10694,
+   "so_dong": 10695,
    "cot": [
     "observation_date",
     "BAA10Y"
@@ -112,7 +112,7 @@
   "fred_VIXCLS": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
    "ok": true,
-   "so_dong": 9650,
+   "so_dong": 9651,
    "cot": [
     "observation_date",
     "VIXCLS"
