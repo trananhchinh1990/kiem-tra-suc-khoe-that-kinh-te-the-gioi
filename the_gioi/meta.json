@@ -1,5 +1,5 @@
 {
- "tai_luc": "2027-01-01T09:42:16+00:00",
+ "tai_luc": "2027-01-02T09:04:48+00:00",
  "nguon": {
   "fred_GDPC1": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1",
@@ -148,7 +148,7 @@
   "fred_USREC": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC",
    "ok": true,
-   "so_dong": 2064,
+   "so_dong": 2065,
    "cot": [
     "observation_date",
     "USREC"
